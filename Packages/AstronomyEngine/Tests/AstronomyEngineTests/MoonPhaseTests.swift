@@ -17,10 +17,10 @@ import Testing
         /// UTC, rounded to the minute.
         let time: String
 
+        var date: String { String(format: "%04d-%02d-%02d", year, month, day) }
+
         var instant: Date {
-            get throws {
-                try Date(String(format: "%04d-%02d-%02dT", year, month, day) + "\(time):00Z", strategy: .iso8601)
-            }
+            get throws { try Date(utc: date, "\(time):00") }
         }
     }
 
@@ -32,15 +32,15 @@ import Testing
         let first = try #require(phases.first)
 
         var comparison = Comparison(event: "Moon Phase")
-        var calculated = Astronomy_SearchMoonQuarter(astro_time_t(try first.instant.addingTimeInterval(-86_400)))
+        var calculated = Astronomy_SearchMoonQuarter(astro_time_t(try first.instant.addingTimeInterval(-secondsPerDay)))
         for phase in phases {
-            #expect(calculated.status == ASTRO_SUCCESS)
+            try #require(calculated.status == ASTRO_SUCCESS)
             #expect(Self.names[Int(calculated.quarter)] == phase.phase)
             comparison.add(
                 reference: [try phase.instant],
                 calculated: [calculated.time.date],
-                label: "\(phase.phase) \(phase.year)-\(phase.month)-\(phase.day)",
-                decidesResult: true
+                place: nil,
+                date: phase.date
             )
             calculated = Astronomy_NextMoonQuarter(calculated)
         }

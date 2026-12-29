@@ -29,7 +29,7 @@ struct USNODay: Decodable {
 
     /// The 24 hours that USNO searched.
     var period: DateInterval {
-        get throws { DateInterval(start: try instant("00:00"), duration: 86_400) }
+        get throws { DateInterval(start: try instant("00:00"), duration: secondsPerDay) }
     }
 
     var illumination: Double {
@@ -41,7 +41,7 @@ struct USNODay: Decodable {
     }
 
     private func instant(_ time: String) throws -> Date {
-        try Date("\(date)T\(time):00Z", strategy: .iso8601).addingTimeInterval(-data.tz * 3600)
+        try Date(utc: date, "\(time):00").addingTimeInterval(-data.tz * 3600)
     }
 }
 
@@ -50,16 +50,16 @@ func compareWithUSNO(
     phenomenon: String,
     in list: KeyPath<USNODay.SkyData, [USNODay.Phenomenon]>,
     sourceLocation: SourceLocation = #_sourceLocation,
-    calculate: (TestCases.Place, DateInterval) -> [Date]
+    calculate: (TestCases.Place, DateInterval) throws -> [Date]
 ) throws {
     var comparison = Comparison(event: event)
     for day in try Reference.json("usno-days.json", as: [USNODay].self) {
         let place = try Reference.place(named: day.place)
         comparison.add(
             reference: try day.times(of: phenomenon, in: list),
-            calculated: calculate(place, try day.period),
-            label: "\(day.place) \(day.date)",
-            decidesResult: place.decidesResult
+            calculated: try calculate(place, day.period),
+            place: place,
+            date: day.date
         )
     }
     comparison.check(sourceLocation: sourceLocation)

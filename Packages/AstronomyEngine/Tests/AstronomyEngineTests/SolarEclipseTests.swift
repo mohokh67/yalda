@@ -6,26 +6,22 @@ import Testing
 /// Place. This includes the eclipses that a Place cannot see.
 @Suite struct SolarEclipseTests {
     @Test func solarEclipses() throws {
-        let moments: [(event: String, usnoName: String, time: KeyPath<astro_local_solar_eclipse_t, astro_time_t>)] = [
-            ("Solar Eclipse begins", "Eclipse Begins", \.partial_begin.time),
-            ("Solar Eclipse, maximum", "Maximum Eclipse", \.peak.time),
-            ("Solar Eclipse ends", "Eclipse Ends", \.partial_end.time),
+        let moments: [(event: String, usnoName: String, moment: KeyPath<astro_local_solar_eclipse_t, astro_eclipse_event_t>)] = [
+            ("Solar Eclipse begins", "Eclipse Begins", \.partial_begin),
+            ("Solar Eclipse, maximum", "Maximum Eclipse", \.peak),
+            ("Solar Eclipse ends", "Eclipse Ends", \.partial_end),
         ]
         let saved = try Reference.json("usno-solar-eclipses.json", as: [SavedSolarEclipse].self)
 
-        for moment in moments {
-            var comparison = Comparison(event: moment.event)
+        for (event, usnoName, moment) in moments {
+            var comparison = Comparison(event: event)
             for eclipse in saved {
                 let place = try Reference.place(named: eclipse.place)
-                let calculated = try visibleEclipse(on: eclipse.date, at: place)
-                let expected = try eclipse.time(of: moment.usnoName)
-                // USNO does not list a moment when the Sun is below the horizon.
-                if eclipse.isVisible, calculated != nil, expected == nil { continue }
                 comparison.add(
-                    reference: expected,
-                    calculated: calculated?[keyPath: moment.time].date,
-                    label: "\(eclipse.place) \(eclipse.date)",
-                    decidesResult: place.decidesResult
+                    reference: try eclipse.time(of: usnoName),
+                    calculated: try localEclipse(on: eclipse.date, at: place)?[keyPath: moment].visibleDate,
+                    place: place,
+                    date: eclipse.date
                 )
             }
             comparison.check()
@@ -33,12 +29,20 @@ import Testing
     }
 }
 
+extension astro_eclipse_event_t {
+    /// `nil` when the Sun is below the horizon. The top edge of the Sun decides, as for Sunrise and
+    /// Sunset. `altitude` is for the center, and the radius of the Sun is 16 arcminutes.
+    fileprivate var visibleDate: Date? {
+        altitude > -16.0 / 60 ? time.date : nil
+    }
+}
+
 /// The Solar Eclipse of this date, or `nil` if the Place cannot see it.
-private func visibleEclipse(on date: String, at place: TestCases.Place) throws -> astro_local_solar_eclipse_t? {
-    let day = try Date("\(date)T00:00:00Z", strategy: .iso8601)
-    let next = Astronomy_SearchLocalSolarEclipse(astro_time_t(day.addingTimeInterval(-86_400)), place.observer)
+private func localEclipse(on date: String, at place: TestCases.Place) throws -> astro_local_solar_eclipse_t? {
+    let day = try Date(utc: date)
+    let next = Astronomy_SearchLocalSolarEclipse(astro_time_t(day.addingTimeInterval(-secondsPerDay)), place.observer)
     try #require(next.status == ASTRO_SUCCESS)
-    return next.peak.time.date < day.addingTimeInterval(2 * 86_400) ? next : nil
+    return next.peak.time.date < day.addingTimeInterval(2 * secondsPerDay) ? next : nil
 }
 
 /// One saved answer of the USNO service "Solar Eclipse Calculator".
@@ -51,6 +55,7 @@ private struct SavedSolarEclipse: Decodable {
     struct Properties: Decodable {
         let year: Int
         let month: Int
+        /// USNO does not list a moment when the Sun is below the horizon.
         let localData: [Phenomenon]
     }
 
@@ -64,8 +69,6 @@ private struct SavedSolarEclipse: Decodable {
     let place: String
     let date: String
     let response: Response
-
-    var isVisible: Bool { response.properties != nil }
 
     func time(of phenomenon: String) throws -> Date? {
         guard let properties = response.properties,

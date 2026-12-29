@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 #
 # Runs all checks of this repo. This is the one source of truth: GitHub Actions
-# only calls this script, so a pass here is a pass there.
+# only calls this script. GitHub uses Linux, so a difference between macOS and
+# Linux shows only there.
 #
 # Usage:
 #   scripts/ci.sh

@@ -2,11 +2,11 @@
 """Fetch the saved reference values for the Astronomy Engine tests.
 
 Usage:
-    scripts/fetch-reference-data.py [OUTPUT_FOLDER]
+    scripts/fetch-reference-data.py
 
 The Places and days come from test-cases.json in the Reference folder of the
-tests. The default OUTPUT_FOLDER is that same Reference folder. The tests read
-only the saved files, so run this script only when test-cases.json changes.
+tests. The script replaces the other files in that folder. The tests read only
+the saved files, so run this script only when test-cases.json changes.
 It needs internet and takes about 8 minutes, because it waits between requests.
 
 Sources:
@@ -150,12 +150,11 @@ def nasa_lunar_eclipses():
 
 
 def main():
-    output = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else REFERENCE
     cases = json.loads((REFERENCE / "test-cases.json").read_text(encoding="utf-8"))
 
     def save(name, text):
-        (output / name).write_text(text, encoding="utf-8")
-        print("saved", output / name)
+        (REFERENCE / name).write_text(text, encoding="utf-8")
+        print("saved", name)
 
     def save_json(name, value):
         save(name, json.dumps(value, indent=1, ensure_ascii=False) + "\n")

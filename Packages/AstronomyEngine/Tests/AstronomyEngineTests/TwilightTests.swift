@@ -74,9 +74,9 @@ private func compare(
         for day in saved.days {
             comparison.add(
                 reference: reference(day),
-                calculated: try sunCrosses(altitude: altitude, half, of: day.date, at: place),
-                label: "\(saved.place) \(day.date)",
-                decidesResult: place.decidesResult
+                calculated: try altitudeCrossing(altitude, half, of: day.date, at: place),
+                place: place,
+                date: day.date
             )
         }
     }
@@ -85,16 +85,16 @@ private func compare(
 
 /// Searches from solar noon back to the night before, or on to the night after. The result
 /// thus belongs to this day, also when the time is after midnight. sunrise-sunset.org does the same.
-private func sunCrosses(
-    altitude: Double, _ half: HalfDay, of date: String, at place: TestCases.Place
+private func altitudeCrossing(
+    _ altitude: Double, _ half: HalfDay, of date: String, at place: TestCases.Place
 ) throws -> Date? {
     let noon = Astronomy_SearchHourAngleEx(BODY_SUN, place.observer, 0, astro_time_t(try midnight(date, at: place)), 1)
-    #expect(noon.status == ASTRO_SUCCESS)
-    let result = switch half {
+    try #require(noon.status == ASTRO_SUCCESS)
+    let crossing = switch half {
     case .morning: Astronomy_SearchAltitude(BODY_SUN, place.observer, DIRECTION_RISE, noon.time, -0.5, altitude)
     case .evening: Astronomy_SearchAltitude(BODY_SUN, place.observer, DIRECTION_SET, noon.time, 0.5, altitude)
     }
-    return result.status == ASTRO_SUCCESS ? result.time.date : nil
+    return try crossing.eventDate
 }
 
 private func midnight(_ date: String, at place: TestCases.Place) throws -> Date {

@@ -2,22 +2,23 @@ import AstronomyEngine
 import Foundation
 import Testing
 
-/// All partial and total Lunar Eclipses from 2001 to 2100, compared with the saved NASA table.
-/// The times are the same for all Places.
+/// All Lunar Eclipses from 2001 to 2100, compared with the saved NASA table. The times are the same
+/// for all Places. A penumbral eclipse has no partial phase and no total phase.
 ///
-/// This test fails for 5 eclipses in which the Moon moves along the edge of the shadow (2013, 2015,
-/// 2034, 2082 and 2097). The cause is a definition: NASA makes the shadow of the Earth larger with
-/// the rule of Danjon, and Astronomy Engine adds 88 km of atmosphere, which gives a radius that is
-/// 17 km larger. Each phase thus begins at least 17 s earlier and ends at least 17 s later, and much
-/// more in those 5 eclipses. The project owner decides what to do. See issue #2.
+/// This test fails for 6 eclipses in which the Moon moves along the edge of the shadow (2013, 2015,
+/// 2034, 2042, 2082 and 2097). The cause is a definition: NASA makes the shadow of the Earth larger
+/// with the rule of Danjon, and Astronomy Engine adds 88 km of atmosphere. Its shadow has a radius
+/// that is 17 km larger, so each phase is at least 34 s longer, and much longer in those 6 eclipses.
+/// The eclipse of 2042 is penumbral for NASA, but partial for Astronomy Engine. The project owner
+/// decides what to do. See issue #2.
 @Suite struct LunarEclipseTests {
     @Test func lunarEclipses() throws {
         let published = try Reference.text("nasa-lunar-eclipses.txt")
-            .split(separator: "\n").map(LunarEclipse.init(nasaRow:)).filter { !$0.isPenumbral }
-        #expect(published.count == 142, "the NASA page gives 57 partial and 85 total eclipses")
+            .split(separator: "\n").map(LunarEclipse.init(nasaRow:))
+        #expect(published.count == 228, "the NASA page gives 228 eclipses")
 
         let calculated = try published.map { eclipse in
-            let dayBefore = eclipse.greatest.addingTimeInterval(-86_400)
+            let dayBefore = eclipse.greatest.addingTimeInterval(-secondsPerDay)
             return try LunarEclipse(Astronomy_SearchLunarEclipse(astro_time_t(dayBefore)))
         }
 
@@ -28,14 +29,14 @@ import Testing
             ("Lunar Eclipse, total phase ends", \.totalPhaseEnds),
             ("Lunar Eclipse, partial phase ends", \.partialPhaseEnds),
         ]
-        for moment in moments {
-            var comparison = Comparison(event: moment.event)
+        for (event, time) in moments {
+            var comparison = Comparison(event: event)
             for (expected, actual) in zip(published, calculated) {
                 comparison.add(
-                    reference: expected[keyPath: moment.time],
-                    calculated: actual[keyPath: moment.time],
-                    label: expected.greatest.formatted(.iso8601.year().month().day()),
-                    decidesResult: true
+                    reference: expected[keyPath: time],
+                    calculated: actual[keyPath: time],
+                    place: nil,
+                    date: expected.greatest.formatted(.iso8601.year().month().day())
                 )
             }
             comparison.check()
@@ -49,7 +50,6 @@ private struct LunarEclipse {
     let partialSemiDuration: Double?
     let totalSemiDuration: Double?
 
-    var isPenumbral: Bool { partialSemiDuration == nil }
     var greatestMoment: Date? { greatest }
     var partialPhaseBegins: Date? { moment(-1, partialSemiDuration) }
     var totalPhaseBegins: Date? { moment(-1, totalSemiDuration) }
@@ -77,8 +77,8 @@ private struct LunarEclipse {
         let month = try #require(months.firstIndex(of: columns[2])) + 1
 
         let date = "\(columns[1])-\(String(format: "%02d", month))-\(columns[3])"
-        let terrestrialTime = try Date("\(date)T\(columns[4])Z", strategy: .iso8601)
-        greatest = terrestrialTime.addingTimeInterval(-(try #require(Double(columns[5]))))
+        let deltaT = try #require(Double(columns[5]))
+        greatest = try Date(utc: date, columns[4]).addingTimeInterval(-deltaT)
         partialSemiDuration = Double(columns[14]).map { $0 / 2 }
         totalSemiDuration = Double(columns[15]).map { $0 / 2 }
     }

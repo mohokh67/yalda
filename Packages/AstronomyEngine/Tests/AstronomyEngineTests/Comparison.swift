@@ -27,7 +27,11 @@ struct Comparison {
     }
 
     /// A day can have no event, one event or more than one, so both sides are lists.
-    mutating func add(reference: [Double], calculated: [Double], label: String, decidesResult: Bool) {
+    ///
+    /// - Parameter place: `nil` for an event that is the same for all Places.
+    mutating func add(reference: [Double], calculated: [Double], place: TestCases.Place?, date: String) {
+        let label = [place?.name, date].compactMap(\.self).joined(separator: " ")
+        let decidesResult = place?.decidesResult ?? true
         let details = "\(event), \(label): reference \(reference), calculated \(calculated)"
         guard reference.count == calculated.count else {
             results.append(Result(difference: nil, label: label, decidesResult: decidesResult, details: details))
@@ -40,22 +44,22 @@ struct Comparison {
         }
     }
 
-    mutating func add(reference: [Date], calculated: [Date], label: String, decidesResult: Bool) {
+    mutating func add(reference: [Date], calculated: [Date], place: TestCases.Place?, date: String) {
         add(
             reference: reference.map(\.timeIntervalSince1970),
             calculated: calculated.map(\.timeIntervalSince1970),
-            label: label,
-            decidesResult: decidesResult
+            place: place,
+            date: date
         )
     }
 
     /// For an event that occurs one time or not at all.
-    mutating func add(reference: Date?, calculated: Date?, label: String, decidesResult: Bool) {
+    mutating func add(reference: Date?, calculated: Date?, place: TestCases.Place?, date: String) {
         add(
             reference: [reference].compactMap(\.self),
             calculated: [calculated].compactMap(\.self),
-            label: label,
-            decidesResult: decidesResult
+            place: place,
+            date: date
         )
     }
 
@@ -76,12 +80,18 @@ struct Comparison {
     }
 
     private func largest(of results: [Result]) -> String {
-        guard let worst = results.max(by: { ($0.difference ?? .infinity) < ($1.difference ?? .infinity) }) else {
-            return "not applicable"
+        if results.isEmpty { return "not applicable" }
+
+        var parts: [String] = []
+        let measured = results.compactMap { result in result.difference.map { (difference: $0, label: result.label) } }
+        if let worst = measured.max(by: { $0.difference < $1.difference }) {
+            let value = String(format: "%.1f", worst.difference)
+            parts.append("\(value) \(unit) (\(worst.label); \(measured.count) compared)")
         }
-        guard let difference = worst.difference else {
-            return "different number of events (\(worst.label))"
+        let mismatches = results.filter { $0.difference == nil }.map(\.label)
+        if !mismatches.isEmpty {
+            parts.append("different number of events: \(mismatches.joined(separator: ", "))")
         }
-        return "\(String(format: "%.1f", difference)) \(unit) (\(worst.label); \(results.count) compared)"
+        return parts.joined(separator: "; ")
     }
 }
