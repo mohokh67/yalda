@@ -24,6 +24,16 @@ struct HorizonScreen: View {
             ScrollView {
                 VStack(spacing: 0) {
                     header(sky)
+                    if let place, let sun = report.sun {
+                        VStack(alignment: .leading, spacing: 10) {
+                            NextEventHeadline(sun: sun)
+                            timeDifference(at: place)
+                        }
+                        .foregroundStyle(sky.skyInk)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, Self.sideMargin)
+                        .padding(.top, 28)
+                    }
                     Spacer(minLength: 24)
                     if let sun = report.sun {
                         SunTimes(sun: sun, day: report.day, geometry: geometry, sky: sky)
@@ -40,13 +50,28 @@ struct HorizonScreen: View {
                 .padding(.bottom, 24)
                 .frame(minHeight: proxy.size.height)
                 .background(alignment: Alignment(horizontal: .center, vertical: .horizon)) {
-                    Landscape(sky: sky)
+                    Landscape(sky: sky, rise: geometry.rise)
                 }
             }
             .background { sky.ground.color.ignoresSafeArea() }
         }
         // `Text` shows dates in the time zone of the environment, and ignores the one of a format.
         .environment(\.timeZone, report.timeZone)
+    }
+
+    /// A label, so that nobody reads the times as times of the phone.
+    @ViewBuilder private func timeDifference(at place: Place) -> some View {
+        if report.timeDifference != 0 {
+            let length = abs(report.timeDifference).words([.hours, .minutes])
+            Label {
+                report.timeDifference > 0
+                    ? Text("\(place.name) time, \(length) ahead of your iPhone")
+                    : Text("\(place.name) time, \(length) behind your iPhone")
+            } icon: {
+                Image(systemName: "clock")
+            }
+            .font(.footnote)
+        }
     }
 
     private func header(_ sky: SkyColors) -> some View {

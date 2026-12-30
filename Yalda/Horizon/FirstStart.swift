@@ -13,10 +13,10 @@ struct FirstStart: View {
             Button(action: findPlace) {
                 Label("Add a place", systemImage: "plus")
                     .font(.headline)
-                    .foregroundStyle(RGB(0x2A1600).color)
+                    .foregroundStyle(RGB.accentInk.color)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 15)
-                    .background(RGB(0xFFC94A).color, in: .capsule)
+                    .background(RGB.accent.color, in: .capsule)
             }
         }
         .padding(.horizontal, HorizonScreen.sideMargin)

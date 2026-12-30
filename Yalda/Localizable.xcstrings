@@ -1,8 +1,29 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ longer than the day before" : {
+      "comment" : "VoiceOver reads this for the change of Daylight. The value is a length of time, such as 3 minutes, 58 seconds"
+    },
+    "%@ shorter than the day before" : {
+      "comment" : "VoiceOver reads this for the change of Daylight. The value is a length of time, such as 3 minutes, 58 seconds"
+    },
+    "%@ time, %@ ahead of your iPhone" : {
+      "comment" : "The times are not in the time zone of the phone. The values are the name of the place and a length of time, such as 9 hours"
+    },
+    "%@ time, %@ behind your iPhone" : {
+      "comment" : "The times are not in the time zone of the phone. The values are the name of the place and a length of time, such as 5 hours"
+    },
+    "%@%lld min %lld s" : {
+      "comment" : "The change of Daylight in minutes and seconds. The first value is + or −"
+    },
+    "%@%lld s" : {
+      "comment" : "The change of Daylight in seconds. The first value is + or −"
+    },
     "%lld h %lld min" : {
-      "comment" : "The length of Daylight in hours and minutes"
+      "comment" : "A length of time in hours and minutes, such as the length of Daylight"
+    },
+    "%lld min" : {
+      "comment" : "A length of time that is shorter than one hour, in minutes"
     },
     "Add a place" : {
       "comment" : "A button, and the title of the search screen"
@@ -19,17 +40,50 @@
     "Find a place" : {
       "comment" : "VoiceOver reads this for the button with the magnifying glass"
     },
+    "in %@" : {
+      "comment" : "The time until Sunrise or Sunset. The value is a length of time, such as 3 h 50 min"
+    },
+    "Next Event" : {
+      "comment" : "VoiceOver reads this after the Sunrise or the Sunset that is highlighted, because it is the next one"
+    },
+    "Next Sunrise" : {
+      "comment" : "The title when the next Sunrise is more than one day away. Its date is below it"
+    },
+    "Next Sunrise %@" : {
+      "comment" : "Below \"Sun stays down all day\". The value is a date"
+    },
+    "Next Sunset" : {
+      "comment" : "The title when the next Sunset is more than one day away. Its date is below it"
+    },
+    "Next Sunset %@" : {
+      "comment" : "Below \"Sun stays up all day\". The value is a date"
+    },
+    "No change" : {
+      "comment" : "Daylight is as long as on the day before"
+    },
     "None today" : {
       "comment" : "In the place of the time, on a day with no Sunrise or no Sunset"
     },
     "Search isn't available" : {
       "comment" : "There is no internet, or the search service does not answer"
     },
+    "Sun stays down all day" : {
+      "comment" : "The title on a day with no Sunrise, because the Sun stays below the horizon"
+    },
+    "Sun stays up all day" : {
+      "comment" : "The title on a day with no Sunset, because the Sun stays above the horizon"
+    },
     "Sunrise" : {
       "comment" : "The name of the event, above its time"
     },
+    "Sunrise tomorrow" : {
+      "comment" : "The title above the time of the next Sunrise"
+    },
     "Sunset" : {
       "comment" : "The name of the event, above its time"
+    },
+    "Sunset tomorrow" : {
+      "comment" : "The title above the time of the next Sunset"
     },
     "This place isn't available now" : {
       "comment" : "The title of an alert, after the user selects a place in the list"

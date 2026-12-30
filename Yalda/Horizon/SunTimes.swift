@@ -10,7 +10,7 @@ struct SunTimes: View {
     let sky: SkyColors
 
     /// The room that Daylight needs above the horizon.
-    @ScaledMetric private var daylightHeight = 50
+    @ScaledMetric private var daylightHeight = 66
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
@@ -25,17 +25,26 @@ struct SunTimes: View {
                 values(alignment: .center).fixedSize().frame(maxWidth: .infinity)
             }
             .modifier(BelowArc(geometry: geometry, sky: sky))
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 8) {
                 values(alignment: .leading).frame(maxWidth: .infinity, alignment: .leading)
             }
+            .padding(.horizontal, -SunValueStyle.padding.leading)
             .modifier(BelowArc(geometry: geometry, sky: sky))
         }
     }
 
     @ViewBuilder private func values(alignment: HorizontalAlignment) -> some View {
-        SunValue(name: "Sunrise", alignment: alignment) { time(sun.sunrise) }
-        SunValue(name: "Daylight", alignment: alignment) { daylight }
-        SunValue(name: "Sunset", alignment: alignment) { time(sun.sunset) }
+        // On a Polar Night or a day with Midnight Sun, the headline says why there are no times.
+        if sun.allDay == nil {
+            SunValue(name: "Sunrise", alignment: alignment, isNext: sun.isSunriseNext) { time(sun.sunrise) }
+        }
+        SunValue(name: "Daylight", alignment: alignment) {
+            Text(hoursAndMinutes: sun.daylight)
+            Text(daylightChange: sun.daylightChange).font(.caption)
+        }
+        if sun.allDay == nil {
+            SunValue(name: "Sunset", alignment: alignment, isNext: sun.isSunsetNext) { time(sun.sunset) }
+        }
     }
 
     @ViewBuilder private func time(_ time: Date?) -> some View {
@@ -44,13 +53,6 @@ struct SunTimes: View {
         } else {
             Text("None today", comment: "In the place of the time, on a day with no Sunrise or no Sunset")
         }
-    }
-
-    private var daylight: some View {
-        let length = Duration.seconds(sun.daylight)
-        let (hours, minutes) = Int(sun.daylight / 60).quotientAndRemainder(dividingBy: 60)
-        return Text("\(hours) h \(minutes) min", comment: "The length of Daylight in hours and minutes")
-            .accessibilityLabel(Text(length, format: .units(allowed: [.hours, .minutes], width: .wide)))
     }
 
     /// The parts of the width that are free, from 0 to 1: before Sunrise, below the arc, and after Sunset.
@@ -70,15 +72,39 @@ struct SunTimes: View {
 private struct SunValue<Value: View>: View {
     let name: LocalizedStringKey
     let alignment: HorizontalAlignment
+    var isNext = false
     @ViewBuilder let value: Value
 
     var body: some View {
         VStack(alignment: alignment, spacing: 1) {
-            Text(name).font(.caption)
+            Text(name).font(.caption.weight(isNext ? .semibold : .regular))
             value.font(.headline).monospacedDigit()
         }
+        .padding(SunValueStyle.padding)
+        .modifier(Highlight(isOn: isNext))
         .accessibilityElement(children: .combine)
+        .accessibilityValue(isNext ? Text("Next Event") : Text(verbatim: ""))
     }
+}
+
+/// The Next Event has a yellow background.
+private struct Highlight: ViewModifier {
+    let isOn: Bool
+
+    func body(content: Content) -> some View {
+        if isOn {
+            content
+                .foregroundStyle(RGB.accentInk.color)
+                .background(RGB.accent.color, in: .rect(cornerRadius: 12))
+        } else {
+            content
+        }
+    }
+}
+
+nonisolated private enum SunValueStyle {
+    /// Also without a background, so that the values stay in one line.
+    static let padding = EdgeInsets(top: 6, leading: 10, bottom: 6, trailing: 10)
 }
 
 private struct BelowArc: ViewModifier {
@@ -99,8 +125,8 @@ private struct ColumnLayout: Layout {
     /// Parts of the full width, from 0 to 1.
     let columns: [ClosedRange<Double>]
 
-    /// The Sun must not cover the text when it goes through the horizon.
-    private static let margin = ArcGeometry.sunSize / 2 + 1
+    /// The Sun must not touch the text when it goes through the horizon. The text already has some room around it.
+    private static let margin = ArcGeometry.sunSize / 2 + 1 - SunValueStyle.padding.leading
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let sizes = subviews.map { $0.sizeThatFits(.unspecified) }

@@ -3,11 +3,13 @@ import SwiftUI
 /// The sky and the ground behind the content. The content sets the position of the horizon.
 struct Landscape: View {
     let sky: SkyColors
+    /// The height of the arc above the horizon.
+    let rise: CGFloat
 
     var body: some View {
         VStack(spacing: 0) {
             sky.zenith.color.frame(height: 2000)
-            sky.gradient.frame(height: 620)
+            sky.gradient.frame(height: rise / (1 - SkyColors.middleLocation))
             VStack(spacing: 0) {
                 sky.groundInk.opacity(0.55).frame(height: 1)
                 LinearGradient(
