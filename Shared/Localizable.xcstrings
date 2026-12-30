@@ -1,6 +1,10 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@" : {
+      "comment" : "The name of a place, in the settings of a widget",
+      "shouldTranslate" : false
+    },
     "%@ longer than the day before" : {
       "comment" : "VoiceOver reads this for the change of Daylight. The value is a length of time, such as 3 minutes, 58 seconds"
     },
@@ -44,7 +48,7 @@
       "comment" : "The percentage of the visible face of the Moon that has light"
     },
     "Add a place" : {
-      "comment" : "A button at the first start. It opens the list of places"
+      "comment" : "A button at the first start. It opens the list of places. Also in a widget, when there is no place: a tap opens the app"
     },
     "Add a place to see its Sunrise, Sunset and Daylight." : {
       "comment" : "At the first start, above the button"
@@ -77,7 +81,7 @@
       "comment" : "The title of the list with the next Solstice and eclipses, when there is no place. The eclipses are the next ones on Earth"
     },
     "Current Location" : {
-      "comment" : "The place where the phone is now. It is the title when its name is not known, the line below its name in the list, and VoiceOver reads it after the name"
+      "comment" : "The place where the phone is now. It is the title when its name is not known, the line below its name in the list and in the settings of a widget, and VoiceOver reads it after the name"
     },
     "Current Location shows the last known position." : {
       "comment" : "In the list of places, above the reason why the phone gives no new position"
@@ -86,7 +90,7 @@
       "comment" : "VoiceOver reads this for the calendar in which the user selects a date"
     },
     "Daylight" : {
-      "comment" : "The length of time from Sunrise to Sunset"
+      "comment" : "The length of time from Sunrise to Sunset. In a widget, there is room for about 9 characters"
     },
     "Daylight %@" : {
       "comment" : "The length of time from Sunrise to Sunset, in the list of the next 7 days. The value is a length of time, such as 7 h 55 min"
@@ -173,7 +177,7 @@
       "comment" : "The title of the list with Today and the 6 days after it"
     },
     "Next Event" : {
-      "comment" : "VoiceOver reads this after the Sunrise or the Sunset that is highlighted, because it is the next one"
+      "comment" : "VoiceOver reads this after the Sunrise or the Sunset that is highlighted or in large text, because it is the next one"
     },
     "Next Full Moon" : {
       "comment" : "The title above the date and the time of the next Full Moon, when there is no place"
@@ -185,13 +189,13 @@
       "comment" : "The title above the date and the time of the next Moonset, on a day when the Moon stays above the horizon"
     },
     "Next Sunrise" : {
-      "comment" : "The title when the next Sunrise is more than one day away. Its date is below it"
+      "comment" : "The title when the next Sunrise is more than one day away. Its date is below it, also in a widget"
     },
     "Next Sunrise %@" : {
       "comment" : "Below \"Sun stays down all day\". The value is a date"
     },
     "Next Sunset" : {
-      "comment" : "The title when the next Sunset is more than one day away. Its date is below it"
+      "comment" : "The title when the next Sunset is more than one day away. Its date is below it, also in a widget"
     },
     "Next Sunset %@" : {
       "comment" : "Below \"Sun stays up all day\". The value is a date"
@@ -208,11 +212,14 @@
     "No Sunset" : {
       "comment" : "In the list of the next 7 days, in the place of the time of Sunset"
     },
+    "None" : {
+      "comment" : "In a narrow column of a widget, below Sunrise or Sunset, on a day with no Sunrise or no Sunset"
+    },
     "None on this day" : {
       "comment" : "The same as \"None today\", when the user looks at a different date"
     },
     "None today" : {
-      "comment" : "In the place of the time, on a day with no Sunrise, Sunset, Moonrise or Moonset"
+      "comment" : "In the place of the time, on a day with no Sunrise, Sunset, Moonrise or Moonset. In a widget, only VoiceOver reads it"
     },
     "None, because the Sun stays too high" : {
       "comment" : "In the place of the times, when a period such as Blue Hour does not occur"
@@ -238,6 +245,9 @@
     "Pick a date" : {
       "comment" : "The title of the screen with the calendar. VoiceOver also reads it for the button that opens this screen"
     },
+    "Place" : {
+      "comment" : "The setting of a widget: the place that it shows"
+    },
     "Places" : {
       "comment" : "The title of the list of saved places. VoiceOver also reads it for the button that opens the list"
     },
@@ -254,13 +264,13 @@
       "comment" : "The name of the event, above its date"
     },
     "Sun stays down all day" : {
-      "comment" : "The title on a day with no Sunrise, because the Sun stays below the horizon. Also in the list of the next 7 days, in the place of the times"
+      "comment" : "The title on a day with no Sunrise, because the Sun stays below the horizon. Also in the list of the next 7 days, in the place of the times, and in a widget"
     },
     "Sun stays up all day" : {
-      "comment" : "The title on a day with no Sunset, because the Sun stays above the horizon. Also in the list of the next 7 days, in the place of the times"
+      "comment" : "The title on a day with no Sunset, because the Sun stays above the horizon. Also in the list of the next 7 days, in the place of the times, and in a widget"
     },
     "Sunrise" : {
-      "comment" : "The name of the event, above its time"
+      "comment" : "The name of the event, above its time. In a widget, there is room for about 9 characters"
     },
     "Sunrise %@" : {
       "comment" : "In the list of the next 7 days. The value is the time"
@@ -268,8 +278,11 @@
     "Sunrise tomorrow" : {
       "comment" : "The title above the time of the next Sunrise"
     },
+    "Sunrise, Sunset and Daylight for one place." : {
+      "comment" : "The description of the widget \"Today\", when the user adds a widget"
+    },
     "Sunset" : {
-      "comment" : "The name of the event, above its time"
+      "comment" : "The name of the event, above its time. In a widget, there is room for about 9 characters"
     },
     "Sunset %@" : {
       "comment" : "In the list of the next 7 days. The value is the time"
@@ -311,7 +324,7 @@
       "comment" : "The title of an alert, after the user selects a place in the list"
     },
     "Today" : {
-      "comment" : "The name of the first day in the list of the next 7 days"
+      "comment" : "The name of the first day in the list of the next 7 days. Also the name of a widget"
     },
     "Total" : {
       "comment" : "The type of an eclipse: all of the Sun or the Moon is covered"

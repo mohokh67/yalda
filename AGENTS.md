@@ -16,8 +16,12 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the root. See `docs/agents/
 
 - `Packages/AstronomyEngine`: the C library, and its comparison with USNO and NASA.
 - `Packages/SkyReports`: the Sky Report, the only source of Sun data for screens and widgets. It has no user interface and no network.
-- `Yalda`: the app. Xcode finds new files in this folder by itself, so do not add them to `project.pbxproj`.
-- `Config`: all build settings, also the bundle ID.
+- `Yalda`: the app.
+- `YaldaWidget`: the widgets. The app contains them, so a build of the app also builds them.
+- `Shared`: the code and the texts that the app and the widgets use, such as the list of Places and the colors of the sky.
+- `Config`: all build settings. The bundle IDs and the App Group come from `APP_ID` in `Yalda.xcconfig`.
+
+Xcode finds new files in these folders by itself, so do not add them to `project.pbxproj`.
 
 ### Build and checks
 

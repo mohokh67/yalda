@@ -88,16 +88,11 @@ final class CurrentLocationFinder: NSObject {
     private func found(_ position: CLLocation) {
         let isNew = isSearching && isAdding
         stop(nil)
-        // At the same position, the saved name and time zone are correct, also without internet.
-        let known = store.currentLocation.flatMap {
-            $0.name != nil && $0.isNear(position) ? $0 : nil
-        }
-        // Until the name comes, the time zone is the one of the phone. It is correct, because the phone is there now.
-        let place = known ?? Place(name: nil, at: position, timeZone: .current)
+        let place = Place(currentLocationAt: position, known: store.currentLocation)
         // The answer can take some seconds. If the user selected a different Place in that time, that one stays.
         if isNew { store.add(SavedPlace(currentLocation: place), isShown: store.selectedID == startID) }
         store.updateCurrentLocation(place)
-        if known == nil { Task { await findName(of: place) } }
+        if place.name == nil { Task { await findName(of: place) } }
     }
 
     /// Asks Apple for the name and the time zone. Without internet, there is no answer. The next update then tries again.
@@ -134,14 +129,5 @@ extension CurrentLocationFinder: @MainActor CLLocationManagerDelegate {
         guard isWaiting else { return }
         // When the user changes the permission during the search, `findPosition` knows the reason.
         if isAllowed { stop(.notFound) } else { findPosition() }
-    }
-}
-
-private extension Place {
-    init(name: String?, at position: CLLocation, timeZone: TimeZone) {
-        self.init(
-            name: name, latitude: position.coordinate.latitude, longitude: position.coordinate.longitude,
-            timeZone: timeZone
-        )
     }
 }

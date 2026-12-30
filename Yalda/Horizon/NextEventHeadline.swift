@@ -18,26 +18,20 @@ struct NextEventHeadline: View {
                     sentence(allDay.text, details: Text("Next Sunset \(nextSunset, format: Self.date)"))
                 }
             } else if let next = sun.nextEvent {
-                headline(for: next)
+                // For an event that is more than one day away, the date is more important than the time.
+                if next.isFarAway {
+                    sentence(next.title, details: Text(next.time, format: Self.date))
+                } else {
+                    time(next)
+                }
             }
         }
         .accessibilityElement(children: .combine)
     }
 
-    @ViewBuilder private func headline(for next: SkyReport.NextEvent) -> some View {
-        switch (next.kind, next.daysFromToday) {
-        case (.sunrise, 0): time("Sunrise", next)
-        case (.sunset, 0): time("Sunset", next)
-        case (.sunrise, 1): time("Sunrise tomorrow", next)
-        case (.sunset, 1): time("Sunset tomorrow", next)
-        case (.sunrise, _): sentence("Next Sunrise", details: Text(next.time, format: Self.date))
-        case (.sunset, _): sentence("Next Sunset", details: Text(next.time, format: Self.date))
-        }
-    }
-
-    private func time(_ name: LocalizedStringKey, _ next: SkyReport.NextEvent) -> some View {
+    private func time(_ next: SkyReport.NextEvent) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(name)
+            Text(next.title)
                 .font(.title3.weight(.semibold))
             Text(next.time, format: .dateTime.hour().minute())
                 .font(.system(size: timeSize, weight: .light))
@@ -50,7 +44,6 @@ struct NextEventHeadline: View {
         }
     }
 
-    /// For an event that is more than one day away, the date is more important than the time.
     private func sentence(_ text: LocalizedStringResource, details: Text) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(text)
@@ -73,13 +66,4 @@ struct NextEventHeadline: View {
         formatter.dateTimeStyle = .named
         return formatter
     }()
-}
-
-extension SkyReport.AllDay {
-    var text: LocalizedStringResource {
-        switch self {
-        case .polarNight: "Sun stays down all day"
-        case .midnightSun: "Sun stays up all day"
-        }
-    }
 }

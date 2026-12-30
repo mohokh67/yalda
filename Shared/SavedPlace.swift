@@ -1,7 +1,7 @@
 import CoreLocation
 import SkyReports
 
-/// A Place in the list of the user.
+/// A Place in the list of the user. The app and the widgets read the same list, and only the app changes it.
 struct SavedPlace: Codable, Identifiable, Equatable {
     /// Stays the same after a restart and after a change of the order. Use it to find the Place again, because two
     /// Places can have the same name.
@@ -25,10 +25,20 @@ struct SavedPlace: Codable, Identifiable, Equatable {
     var isCurrentLocation: Bool { id == Self.currentLocationID }
 
     var name: String { place.name ?? String(localized: "Current Location") }
+
+    /// A tap on a widget opens the app with this link. iOS gives it to the app of the widget without a registered
+    /// scheme, so other apps cannot use it.
+    var link: URL { URL(string: "yalda://place/\(id)")! }
+
+    static func id(in link: URL) -> ID { link.lastPathComponent }
 }
 
 extension [SavedPlace] {
-    private static let defaults = UserDefaults.standard
+    /// The storage of the App Group. Its name comes from `Config/Yalda.xcconfig`.
+    private static var defaults: UserDefaults {
+        let group = Bundle.main.object(forInfoDictionaryKey: "AppGroup") as! String
+        return UserDefaults(suiteName: group)!
+    }
     private static let key = "places"
 
     /// Reads the list from the phone. A damaged Place does not remove the other ones.
@@ -55,6 +65,26 @@ extension [SavedPlace] {
 }
 
 extension Place {
+    /// Current Location at a new position.
+    ///
+    /// - Parameter known: The last known one. At the same position, its name and time zone are correct, also without
+    ///   internet. At a new position there is no name, and the time zone is the one of the phone. It is correct,
+    ///   because the phone is there now.
+    init(currentLocationAt position: CLLocation, known: Place?) {
+        if let known, known.name != nil, known.isNear(position) {
+            self = known
+        } else {
+            self.init(name: nil, at: position, timeZone: .current)
+        }
+    }
+
+    init(name: String?, at position: CLLocation, timeZone: TimeZone) {
+        self.init(
+            name: name, latitude: position.coordinate.latitude, longitude: position.coordinate.longitude,
+            timeZone: timeZone
+        )
+    }
+
     var position: CLLocation { CLLocation(latitude: latitude, longitude: longitude) }
 
     /// Whether it is less than 1 km away. The times there are usually only some seconds different.

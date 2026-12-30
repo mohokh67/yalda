@@ -10,6 +10,7 @@ struct MainScreen: View {
     /// `nil` for Today. It is a date and not a moment, so it stays the same date when the user changes the Place.
     @State private var selectedDate: CalendarDate?
     @State private var isShowingPlaces = false
+    @State private var isPickingDate = false
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
@@ -27,6 +28,11 @@ struct MainScreen: View {
         .onChange(of: scenePhase) {
             if scenePhase == .active { finder.update() }
         }
+        // A tap on a widget. It shows the same day at the same Place, also when a sheet is open.
+        .onOpenURL { link in
+            store.select(SavedPlace.id(in: link))
+            (selectedDate, isShowingPlaces, isPickingDate) = (nil, false, false)
+        }
         // After the user deletes the last Place, the app is as at the first start.
         .onChange(of: store.places.isEmpty) { _, isEmpty in
             if isEmpty { selectedDate = nil }
@@ -36,7 +42,7 @@ struct MainScreen: View {
     private func page(for place: SavedPlace?, now: Date) -> some View {
         PlacePage(
             store: store, place: place, isLastKnown: place?.isCurrentLocation == true && finder.problem != nil,
-            now: now, selectedDate: $selectedDate, showPlaces: { isShowingPlaces = true }
+            now: now, selectedDate: $selectedDate, isPickingDate: $isPickingDate, showPlaces: { isShowingPlaces = true }
         )
     }
 }
@@ -48,9 +54,8 @@ private struct PlacePage: View {
     let isLastKnown: Bool
     let now: Date
     @Binding var selectedDate: CalendarDate?
+    @Binding var isPickingDate: Bool
     let showPlaces: () -> Void
-
-    @State private var isPickingDate = false
 
     var body: some View {
         let report = SkyReport(
@@ -70,7 +75,8 @@ private struct PlacePage: View {
         .onChange(of: today) { oldToday, _ in
             if selectedDate == oldToday, store.isOnScreen(place) { selectedDate = nil }
         }
-        .sheet(isPresented: $isPickingDate) {
+        // Only the page on the screen opens it, and not the pages next to it.
+        .sheet(isPresented: Binding { isPickingDate && store.isOnScreen(place) } set: { isPickingDate = $0 }) {
             DatePickerScreen(report: report, selectedDate: $selectedDate)
         }
     }

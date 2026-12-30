@@ -57,7 +57,7 @@ Only the standards that no linter or formatter enforces.
 - **Build settings are only in `Config/*.xcconfig`**, not in the project file.
 - **User text is in `Localizable.xcstrings`**, with a comment for the translator. If you use a text in
   a second location, change its comment, also the one in the code. Only the reason for a permission is in
-  `Config/Yalda.xcconfig`. Xcode includes it when it exports the texts for translation.
+  `Config/App.xcconfig`. Xcode includes it when it exports the texts for translation.
 - **Colors that change with light and dark mode** are in `SkyColors` or `LightColors`, not in a view.
 - **Check text next to a picture on a narrow screen too**: 375 points wide, 12-hour time, and the
   largest text size that is not an accessibility size. The largest size has a different layout, so it
@@ -95,3 +95,12 @@ Only the standards that no linter or formatter enforces.
   sky at dawn, because a new start of the app does not show the fault.
 - **A page next to the page on the screen is alive too.** It must not change the status bar, the date or what
   VoiceOver reads. Use `PlaceStore.isOnScreen`. VoiceOver reads a button in a `safeAreaBar` also when its page is hidden, so remove it.
+- **A widget gets the moments of its entries from `SkyReport.outOfDateAt`.** Use `SkyReportTimeline` and `PlaceSelection`
+  for each new widget. A widget does not calculate when it must change.
+- **Only the app changes the list of Places.** A widget reads it. If both write, one of them can remove a Place that the
+  other one added.
+- **Put the colors of the sky and the ground of a widget only in its `containerBackground`.** On a tinted or clear Home
+  Screen, iOS removes the background and makes all other colors white, so text on a colored shape disappears. Show what is
+  important with size and position, not only with a color.
+- **Do not put a flexible frame around text in a `ViewThatFits` without `fixedSize` or a layout priority.** The view then
+  fits, but its text is cut off. Check a widget at 148 points, the size on the smallest iPhone, with 12-hour time.
