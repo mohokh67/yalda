@@ -45,7 +45,7 @@ extension SkyReport {
 }
 
 extension SkyReport.Moon {
-    init(place: Place?, calendar: Calendar, day: DateInterval, now: Date, isToday: Bool) {
+    init(place: Place?, calendar: Calendar, day: DateInterval, now: Date, isToday: Bool, start: Date) {
         let next = MoonPhases.quarter(after: day.start)
         phase = next.time < day.end ? next.quarter.phases.onItsDay : next.quarter.phases.before
 
@@ -54,8 +54,7 @@ extension SkyReport.Moon {
         phaseAngle = light.angle
         isUpsideDown = place.map { $0.latitude < 0 } ?? false
 
-        // In full minutes, as the user sees it. A Full Moon at 00:00 is also after the start of the day.
-        let start = isToday ? now : day.start - 1
+        // In full minutes, as the user sees it.
         let fullMoons = sequence(first: MoonPhases.time(of: .fullMoon, after: start - 60)) {
             MoonPhases.time(of: .fullMoon, after: $0 + 24 * 3600)
         }

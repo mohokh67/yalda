@@ -25,11 +25,20 @@
     "%@, %@" : {
       "comment" : "VoiceOver reads this for a period on a different day. The first value is the times, the second is \"on the next day\" or \"on the day before\""
     },
+    "%@, %@ of the Moon covered at %@" : {
+      "comment" : "Below the date of a Lunar Eclipse. The values are the type, a percentage and the time when most is covered, such as \"Partial, 3% of the Moon covered at 04:13\""
+    },
+    "%@, %@ of the Sun covered at %@" : {
+      "comment" : "Below the date of a Solar Eclipse. The values are the type, a percentage and the time when most is covered, such as \"Partial, 42% of the Sun covered at 10:00\""
+    },
     "%lld h %lld min" : {
       "comment" : "A length of time in hours and minutes, such as the length of Daylight"
     },
     "%lld min" : {
       "comment" : "A length of time that is shorter than one hour, in minutes"
+    },
+    "%lld%%" : {
+      "comment" : "The percentage of the Sun or the Moon that is covered in an eclipse. It is in the text \"Partial, 42% of the Sun covered at 10:00\""
     },
     "%lld%% lit" : {
       "comment" : "The percentage of the visible face of the Moon that has light"
@@ -43,6 +52,9 @@
     "all day" : {
       "comment" : "In the place of the times, when a period such as Golden Hour goes on all day"
     },
+    "Annular" : {
+      "comment" : "The type of a Solar Eclipse: the Moon is in front of the Sun, and a ring of the Sun stays visible"
+    },
     "Astronomical" : {
       "comment" : "The third stage of Twilight. In the list, the title above it is \"Twilight\". In the picture of the Sun, it is a label with no title"
     },
@@ -54,6 +66,12 @@
     },
     "Civil" : {
       "comment" : "The first stage of Twilight. In the list, the title above it is \"Twilight\". In the picture of the Sun, it is a label with no title"
+    },
+    "Coming up" : {
+      "comment" : "The title of the list with the next Full Moon, Solstice and eclipses"
+    },
+    "Coming up worldwide" : {
+      "comment" : "The title of the list with the next Solstice and eclipses, when there is no place. The eclipses are the next ones on Earth"
     },
     "Daylight" : {
       "comment" : "The length of time from Sunrise to Sunset"
@@ -74,10 +92,10 @@
       "comment" : "A period that goes on all night, until the next morning. The value is the time when it starts"
     },
     "from %@ to %@" : {
-      "comment" : "VoiceOver reads this for a period. The values are the times when it starts and ends"
+      "comment" : "VoiceOver reads this for a period. The values are the times when it starts and ends. They can have a date, such as \"Monday 2 August 2027 at 09:04\""
     },
     "Full Moon" : {
-      "comment" : "A Moon Phase: all of the Moon has light"
+      "comment" : "A Moon Phase: all of the Moon has light. Also the name of the event, above its date"
     },
     "Fully dark" : {
       "comment" : "The name of the time after the three stages of Twilight, when the Sun gives no light"
@@ -93,6 +111,15 @@
     },
     "Last Quarter" : {
       "comment" : "A Moon Phase: half of the Moon has light, and it becomes less"
+    },
+    "less than 1%" : {
+      "comment" : "In the place of the percentage in the text \"Partial, 42% of the Sun covered at 10:00\""
+    },
+    "Longest Daylight of the year" : {
+      "comment" : "Below the date of the Solstice"
+    },
+    "Lunar Eclipse" : {
+      "comment" : "The name of the event, above its date"
     },
     "Moon Phase, %@" : {
       "comment" : "VoiceOver reads this for the name of the Moon Phase. The value is the name, such as Waxing Gibbous"
@@ -125,7 +152,7 @@
       "comment" : "VoiceOver reads this after the Sunrise or the Sunset that is highlighted, because it is the next one"
     },
     "Next Full Moon" : {
-      "comment" : "The title above the date and the time of the next Full Moon"
+      "comment" : "The title above the date and the time of the next Full Moon, when there is no place"
     },
     "Next Moonrise" : {
       "comment" : "The title above the date and the time of the next Moonrise, on a day when the Moon stays below the horizon"
@@ -169,8 +196,20 @@
     "One period, from morning to evening" : {
       "comment" : "Below the times of a period such as Golden Hour, when it does not stop at noon"
     },
+    "Partial" : {
+      "comment" : "The type of an eclipse: only a part of the Sun or the Moon is covered"
+    },
     "Search isn't available" : {
       "comment" : "There is no internet, or the search service does not answer"
+    },
+    "Shortest Daylight of the year" : {
+      "comment" : "Below the date of the Solstice"
+    },
+    "Solar Eclipse" : {
+      "comment" : "The name of the event, above its date"
+    },
+    "Solstice" : {
+      "comment" : "The name of the event, above its date"
     },
     "Sun stays down all day" : {
       "comment" : "The title on a day with no Sunrise, because the Sun stays below the horizon"
@@ -190,14 +229,35 @@
     "Sunset tomorrow" : {
       "comment" : "The title above the time of the next Sunset"
     },
+    "The Moon rises during the eclipse" : {
+      "comment" : "Below the times of a Lunar Eclipse that starts before Moonrise. The times are only for the part after Moonrise"
+    },
+    "The Moon sets during the eclipse" : {
+      "comment" : "Below the times of a Lunar Eclipse that ends after Moonset. The times are only for the part before Moonset"
+    },
     "The Moon today" : {
       "comment" : "The title of the main screen when there is no Place"
     },
     "The sky does not get fully dark" : {
       "comment" : "In the place of the times when the sky is fully dark, on a summer night"
     },
+    "The Sun is farthest north" : {
+      "comment" : "Below the date of the Solstice in June, when it does not give the longest or the shortest Daylight at this place, or when there is no place"
+    },
+    "The Sun is farthest south" : {
+      "comment" : "Below the date of the Solstice in December, when it does not give the longest or the shortest Daylight at this place, or when there is no place"
+    },
+    "The Sun rises during the eclipse" : {
+      "comment" : "Below the times of a Solar Eclipse that starts before Sunrise. The times are only for the part after Sunrise"
+    },
+    "The Sun sets during the eclipse" : {
+      "comment" : "Below the times of a Solar Eclipse that ends after Sunset. The times are only for the part before Sunset"
+    },
     "This place isn't available now" : {
       "comment" : "The title of an alert, after the user selects a place in the list"
+    },
+    "Total" : {
+      "comment" : "The type of an eclipse: all of the Sun or the Moon is covered"
     },
     "Try again" : {
       "comment" : "A button that repeats the search"
@@ -228,6 +288,9 @@
     },
     "Yalda needs the internet to find a place. Check your connection, then try again." : {
       "comment" : "Below \"Search isn't available\""
+    },
+    "You can see an eclipse from only a part of the Earth." : {
+      "comment" : "Below \"Coming up worldwide\""
     }
   },
   "version" : "1.0"

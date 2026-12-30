@@ -98,5 +98,79 @@
     }
   },
   "moonPhaseYear": 2026,
-  "solarEclipseYears": [2017, 2026]
+  "solsticeYears": [1900, 1950, 2000, 2026, 2027, 2050, 2100],
+  "solarEclipseYears": [2017, 2026],
+  "solarEclipses": {
+    "places": [
+      { "name": "Dallas", "latitude": 32.7767, "longitude": -96.7970, "timeZone": "America/Chicago" },
+      { "name": "Albuquerque", "latitude": 35.0844, "longitude": -106.6504, "timeZone": "America/Denver" },
+      { "name": "Palma", "latitude": 39.5696, "longitude": 2.6502, "timeZone": "Europe/Madrid" },
+      { "name": "Rome", "latitude": 41.9028, "longitude": 12.4964, "timeZone": "Europe/Rome" },
+      { "name": "Kiruna", "latitude": 67.8558, "longitude": 20.2253, "timeZone": "Europe/Stockholm" },
+      { "name": "Srednekolymsk", "latitude": 67.4500, "longitude": 153.7000, "timeZone": "Asia/Srednekolymsk" },
+      { "name": "El Pardo", "latitude": 40.5190, "longitude": -3.7760, "timeZone": "Europe/Madrid" },
+      { "name": "Alcobendas", "latitude": 40.5475, "longitude": -3.6419, "timeZone": "Europe/Madrid" }
+    ],
+    "usnoDays": {
+      "Dallas": [
+        { "date": "2024-04-08", "reason": "Total" }
+      ],
+      "Albuquerque": [
+        { "date": "2023-10-14", "reason": "Annular" }
+      ],
+      "Palma": [
+        { "date": "2026-08-12", "reason": "Total, and the Sun sets before the end" }
+      ],
+      "Rome": [
+        { "date": "2026-08-12", "reason": "The Sun sets before the maximum" }
+      ],
+      "Kiruna": [
+        { "date": "2011-01-04", "reason": "The Sun rises 3 minutes before the end, and its center stays below the horizon" }
+      ],
+      "Srednekolymsk": [
+        { "date": "2019-01-06", "reason": "The Sun rises after the start and sets before the end" }
+      ],
+      "El Pardo": [
+        { "date": "2026-08-12", "reason": "Partial, less than 5 km from the edge of the total shadow" }
+      ],
+      "Alcobendas": [
+        { "date": "2026-08-12", "reason": "Total, less than 10 km from the edge of the total shadow" }
+      ]
+    },
+    "nasaDays": {
+      "London": [
+        { "date": "2027-08-02", "type": "T", "reason": "A total eclipse that is partial in London" }
+      ],
+      "Tromsø": [
+        { "date": "2027-08-02", "type": "T", "reason": "Not visible" }
+      ],
+      "Tokyo": [
+        { "date": "2027-08-02", "type": "T", "reason": "Not visible" }
+      ],
+      "Rome": [
+        { "date": "2026-08-12", "type": "T", "coverageAt": "18:15", "reason": "Sunset is before the maximum" }
+      ],
+      "Sydney": [
+        { "date": "2025-09-21", "type": "P", "coverageAt": "19:45", "reason": "Sunrise is after the maximum" }
+      ],
+      "worldwide": [
+        { "date": "2027-02-06", "type": "A", "reason": "Annular" },
+        { "date": "2027-08-02", "type": "T", "reason": "Total" },
+        { "date": "2029-01-14", "type": "P", "reason": "Partial" }
+      ]
+    }
+  },
+  "lunarEclipseDays": {
+    "London": [
+      { "date": "2025-09-07", "reason": "Moonrise in the total phase, after the maximum" },
+      { "date": "2026-08-28", "reason": "Moonset after the maximum" },
+      { "date": "2028-12-31", "reason": "Moonrise before the total phase" }
+    ],
+    "Tokyo": [
+      { "date": "2026-03-03", "reason": "All of a total eclipse is above the horizon" }
+    ],
+    "Sydney": [
+      { "date": "2025-03-14", "reason": "Moonrise after the total phase, so the eclipse is only partial" }
+    ]
+  }
 }

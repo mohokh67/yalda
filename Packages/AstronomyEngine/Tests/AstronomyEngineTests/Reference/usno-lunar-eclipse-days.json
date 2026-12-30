@@ -1,0 +1,353 @@
+[
+ {
+  "place": "London",
+  "date": "2025-09-07",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     -0.1278,
+     51.5074
+    ],
+    "type": "Point"
+   },
+   "properties": {
+    "data": {
+     "closestphase": {
+      "day": 7,
+      "month": 9,
+      "phase": "Full Moon",
+      "time": "19:09",
+      "year": 2025
+     },
+     "curphase": "Full Moon",
+     "day": 7,
+     "day_of_week": "Sunday",
+     "fracillum": "100%",
+     "isdst": false,
+     "label": null,
+     "month": 9,
+     "moondata": [
+      {
+       "phen": "Upper Transit",
+       "time": "00:22"
+      },
+      {
+       "phen": "Set",
+       "time": "05:42"
+      },
+      {
+       "phen": "Rise",
+       "time": "19:30"
+      }
+     ],
+     "sundata": [
+      {
+       "phen": "Begin Civil Twilight",
+       "time": "05:49"
+      },
+      {
+       "phen": "Rise",
+       "time": "06:23"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "12:58"
+      },
+      {
+       "phen": "Set",
+       "time": "19:33"
+      },
+      {
+       "phen": "End Civil Twilight",
+       "time": "20:07"
+      }
+     ],
+     "tz": 1.0,
+     "year": 2025
+    }
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "London",
+  "date": "2026-08-28",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     -0.1278,
+     51.5074
+    ],
+    "type": "Point"
+   },
+   "properties": {
+    "data": {
+     "closestphase": {
+      "day": 28,
+      "month": 8,
+      "phase": "Full Moon",
+      "time": "05:18",
+      "year": 2026
+     },
+     "curphase": "Full Moon",
+     "day": 28,
+     "day_of_week": "Friday",
+     "fracillum": "100%",
+     "isdst": false,
+     "label": null,
+     "month": 8,
+     "moondata": [
+      {
+       "phen": "Upper Transit",
+       "time": "00:53"
+      },
+      {
+       "phen": "Set",
+       "time": "06:16"
+      },
+      {
+       "phen": "Rise",
+       "time": "19:57"
+      }
+     ],
+     "sundata": [
+      {
+       "phen": "Begin Civil Twilight",
+       "time": "05:31"
+      },
+      {
+       "phen": "Rise",
+       "time": "06:07"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "13:02"
+      },
+      {
+       "phen": "Set",
+       "time": "19:56"
+      },
+      {
+       "phen": "End Civil Twilight",
+       "time": "20:31"
+      }
+     ],
+     "tz": 1.0,
+     "year": 2026
+    }
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "London",
+  "date": "2028-12-31",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     -0.1278,
+     51.5074
+    ],
+    "type": "Point"
+   },
+   "properties": {
+    "data": {
+     "closestphase": {
+      "day": 31,
+      "month": 12,
+      "phase": "Full Moon",
+      "time": "16:48",
+      "year": 2028
+     },
+     "curphase": "Full Moon",
+     "day": 31,
+     "day_of_week": "Sunday",
+     "fracillum": "100%",
+     "isdst": false,
+     "label": null,
+     "month": 12,
+     "moondata": [
+      {
+       "phen": "Set",
+       "time": "07:59"
+      },
+      {
+       "phen": "Rise",
+       "time": "15:51"
+      }
+     ],
+     "sundata": [
+      {
+       "phen": "Begin Civil Twilight",
+       "time": "07:26"
+      },
+      {
+       "phen": "Rise",
+       "time": "08:06"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "12:04"
+      },
+      {
+       "phen": "Set",
+       "time": "16:01"
+      },
+      {
+       "phen": "End Civil Twilight",
+       "time": "16:41"
+      }
+     ],
+     "tz": 0.0,
+     "year": 2028
+    }
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Tokyo",
+  "date": "2026-03-03",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     139.6503,
+     35.6762
+    ],
+    "type": "Point"
+   },
+   "properties": {
+    "data": {
+     "closestphase": {
+      "day": 3,
+      "month": 3,
+      "phase": "Full Moon",
+      "time": "20:38",
+      "year": 2026
+     },
+     "curphase": "Full Moon",
+     "day": 3,
+     "day_of_week": "Tuesday",
+     "fracillum": "100%",
+     "isdst": false,
+     "label": null,
+     "month": 3,
+     "moondata": [
+      {
+       "phen": "Set",
+       "time": "05:54"
+      },
+      {
+       "phen": "Rise",
+       "time": "17:27"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "23:59"
+      }
+     ],
+     "sundata": [
+      {
+       "phen": "Begin Civil Twilight",
+       "time": "05:44"
+      },
+      {
+       "phen": "Rise",
+       "time": "06:09"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "11:53"
+      },
+      {
+       "phen": "Set",
+       "time": "17:38"
+      },
+      {
+       "phen": "End Civil Twilight",
+       "time": "18:03"
+      }
+     ],
+     "tz": 9.0,
+     "year": 2026
+    }
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2025-03-14",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     151.2093,
+     -33.8688
+    ],
+    "type": "Point"
+   },
+   "properties": {
+    "data": {
+     "closestphase": {
+      "day": 14,
+      "month": 3,
+      "phase": "Full Moon",
+      "time": "17:55",
+      "year": 2025
+     },
+     "curphase": "Full Moon",
+     "day": 14,
+     "day_of_week": "Friday",
+     "fracillum": "100%",
+     "isdst": false,
+     "label": null,
+     "month": 3,
+     "moondata": [
+      {
+       "phen": "Upper Transit",
+       "time": "00:37"
+      },
+      {
+       "phen": "Set",
+       "time": "06:31"
+      },
+      {
+       "phen": "Rise",
+       "time": "19:14"
+      }
+     ],
+     "sundata": [
+      {
+       "phen": "Begin Civil Twilight",
+       "time": "06:28"
+      },
+      {
+       "phen": "Rise",
+       "time": "06:53"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "13:04"
+      },
+      {
+       "phen": "Set",
+       "time": "19:15"
+      },
+      {
+       "phen": "End Civil Twilight",
+       "time": "19:40"
+      }
+     ],
+     "tz": 11.0,
+     "year": 2025
+    }
+   },
+   "type": "Feature"
+  }
+ }
+]

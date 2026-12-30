@@ -12,6 +12,10 @@ public struct SkyReport: Equatable, Sendable {
     /// `nil` when there is no Place.
     public let sun: Sun?
     public let moon: Moon
+    let place: Place?
+    /// An event that comes up is after this moment. For Today it is the present moment, and for another
+    /// day it is just before the start of the day, so that an event at 00:00 is also on the day.
+    let start: Date
 
     public struct Sun: Equatable, Sendable {
         /// `nil` on a day with no Sunrise.
@@ -123,17 +127,18 @@ public struct SkyReport: Equatable, Sendable {
     ///   - day: Any moment of the day that the report is about. For Today, use the same value as `now`.
     ///   - now: The present moment.
     public init(place: Place?, day: Date, now: Date, phoneTimeZone: TimeZone) {
+        self.place = place
         timeZone = place?.timeZone ?? phoneTimeZone
         timeDifference = TimeInterval(timeZone.secondsFromGMT(for: now) - phoneTimeZone.secondsFromGMT(for: now))
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = timeZone
+        let calendar = Calendar(gregorianIn: timeZone)
         let day = calendar.day(of: day)
         self.day = day
         let isToday = day.start <= now && now < day.end
-        sun = place.map { [calendar] in
+        start = isToday ? now : day.start - 1
+        sun = place.map {
             Sun(calculator: SunCalculator(place: $0), calendar: calendar, day: day, now: now, isToday: isToday)
         }
-        moon = Moon(place: place, calendar: calendar, day: day, now: now, isToday: isToday)
+        moon = Moon(place: place, calendar: calendar, day: day, now: now, isToday: isToday, start: start)
     }
 }
 
@@ -254,6 +259,11 @@ private extension [HorizonCrossing] {
 }
 
 extension Calendar {
+    init(gregorianIn timeZone: TimeZone) {
+        self.init(identifier: .gregorian)
+        self.timeZone = timeZone
+    }
+
     /// From midnight to midnight.
     func day(of date: Date) -> DateInterval {
         dateInterval(of: .day, for: date)!

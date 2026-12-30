@@ -19,7 +19,6 @@ struct MoonBand: View {
                 if let riseAndSet = moon.riseAndSet {
                     MoonriseAndMoonset(riseAndSet: riseAndSet)
                 }
-                NextTime(name: "Next Full Moon", time: moon.nextFullMoon, alignment: .leading)
             }
             // Next to the picture, a long date needs two lines. Without this, its end can be cut off.
             .fixedSize(horizontal: false, vertical: true)
@@ -89,9 +88,7 @@ private struct NextTime: View {
     var body: some View {
         VStack(alignment: alignment, spacing: 1) {
             Text(name).font(.subheadline)
-            Text(time, format: .moonDate)
-                .font(.headline)
-                .accessibilityLabel(Text(time, format: .spokenMoonDate))
+            DayAndTime(time: time).font(.headline)
         }
         .accessibilityElement(children: .combine)
     }
@@ -123,9 +120,9 @@ private struct MoonriseAndMoonset: View {
                 VStack(alignment: .leading, spacing: 1) { nameAndTime(name, event) }
             }
             if case .notOnThisDay(let time) = event {
-                Text("Next: \(time, format: .moonDate)")
+                Text("Next: \(time, format: .dayAndTime)")
                     .font(.footnote)
-                    .accessibilityLabel(Text("Next: \(time, format: .spokenMoonDate)"))
+                    .accessibilityLabel(Text("Next: \(time, format: .spokenDayAndTime)"))
             }
         }
         .accessibilityElement(children: .combine)
@@ -155,13 +152,6 @@ private struct MoonriseAndMoonset: View {
         }
         .accessibilityElement(children: .combine)
     }
-}
-
-private extension FormatStyle where Self == Date.FormatStyle {
-    /// Such as "Mon 6 Apr at 00:15". It is less than a month away, so it needs no year.
-    static var moonDate: Self { .dateTime.weekday().day().month().hour().minute() }
-    /// The same with full words, for VoiceOver.
-    static var spokenMoonDate: Self { .dateTime.weekday(.wide).day().month(.wide).hour().minute() }
 }
 
 private extension SkyReport.Moon.Phase {

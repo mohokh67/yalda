@@ -59,7 +59,7 @@ A day when the Sun stays above the horizon all day. It has no Sunrise and no Sun
 _Avoid_: polar day
 
 **Solstice**:
-The moment when the Sun is at its farthest point north or south. It gives the longest or the shortest Daylight of the year.
+The moment when the Sun is at its farthest point north or south. It gives the longest or the shortest Daylight of the year, but not close to the equator, and not where it is in a Midnight Sun or a Polar Night of many days.
 
 ### Days and events
 
@@ -96,4 +96,8 @@ An event when the Moon covers all or part of the Sun. It is visible from only pa
 An event when the dark inner shadow of the Earth covers all or part of the Moon. An eclipse where only the faint outer shadow touches the Moon (a penumbral eclipse) is not a Lunar Eclipse in Yalda.
 
 **Visible Eclipse**:
-An eclipse that a person at the Place can see, if the sky is clear.
+An eclipse that a person at the Place can see, if the sky is clear. At least a part of it is above the horizon. Its type is the one that the person sees: a total eclipse is only partial in many Places.
+
+**Coverage**:
+The percentage of the visible area of the Sun or the Moon that is covered in an eclipse. NASA also gives a magnitude, which is a part of the diameter and not of the area.
+_Avoid_: magnitude, obscuration

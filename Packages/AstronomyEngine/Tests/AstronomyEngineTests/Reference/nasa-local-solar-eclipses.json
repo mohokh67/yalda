@@ -1,0 +1,77 @@
+[
+ {
+  "place": "London",
+  "date": "2027-08-02",
+  "eclipse": {
+   "begins": "2027-08-02T08:03:34Z",
+   "maximum": "2027-08-02T09:00:06Z",
+   "ends": "2027-08-02T09:59:26Z",
+   "coverage": 41.9
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2027-08-02",
+  "eclipse": null
+ },
+ {
+  "place": "Tokyo",
+  "date": "2027-08-02",
+  "eclipse": null
+ },
+ {
+  "place": "Rome",
+  "date": "2026-08-12",
+  "eclipse": {
+   "begins": "2026-08-12T17:32:45Z",
+   "maximum": "2026-08-12T18:24:34Z",
+   "ends": "2026-08-12T19:13:43Z",
+   "coverage": 95.5,
+   "coverageAt": {
+    "time": "2026-08-12T18:15:00Z",
+    "coverage": 77.4
+   }
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2025-09-21",
+  "eclipse": {
+   "begins": "2025-09-21T17:58:25Z",
+   "maximum": "2025-09-21T18:52:26Z",
+   "ends": "2025-09-21T19:50:48Z",
+   "coverage": 54.5,
+   "coverageAt": {
+    "time": "2025-09-21T19:45:00Z",
+    "coverage": 2.7
+   }
+  }
+ },
+ {
+  "place": "worldwide",
+  "date": "2027-02-06",
+  "eclipse": {
+   "begins": "2027-02-06T12:57:39Z",
+   "maximum": "2027-02-06T15:59:40Z",
+   "ends": "2027-02-06T19:01:36Z"
+  }
+ },
+ {
+  "place": "worldwide",
+  "date": "2027-08-02",
+  "eclipse": {
+   "begins": "2027-08-02T07:30:12Z",
+   "maximum": "2027-08-02T10:06:39Z",
+   "ends": "2027-08-02T12:43:07Z"
+  }
+ },
+ {
+  "place": "worldwide",
+  "date": "2029-01-14",
+  "eclipse": {
+   "begins": "2029-01-14T15:01:59Z",
+   "maximum": "2029-01-14T17:12:23Z",
+   "ends": "2029-01-14T19:22:52Z"
+  }
+ }
+]
