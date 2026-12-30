@@ -18,3 +18,12 @@ Only the standards that no linter or formatter enforces.
   checksums. Mark each approved change with a comment in the source and describe it in `ORIGIN.md`.
 - **`scripts/ci.sh` is the one source of truth for checks.** The GitHub workflow only calls it.
   Pin each GitHub Action to a commit.
+  It must show each check that a system skips.
+- **The Sky Report has the rules.** A screen or a widget shows only values of a Sky Report. If it
+  must compare times or heights to know what to say, that rule goes into the Sky Report.
+- **All automatic tests use the Sky Report.** Do not test its internal types, and do not add UI
+  tests. Check screens by hand in the simulator.
+- **The time zone of times on the screen** comes from `.environment(\.timeZone, report.timeZone)`.
+  `Text` ignores the time zone of a date format, and then shows the time of the phone.
+- **Build settings are only in `Config/*.xcconfig`**, not in the project file.
+- **User text is in `Localizable.xcstrings`**, with a comment for the translator.
