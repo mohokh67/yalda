@@ -163,8 +163,7 @@ private struct PeriodText {
         let spoken: String
         switch (period.start, period.end) {
         case let (start?, end?):
-            var calendar = Calendar.current
-            calendar.timeZone = timeZone
+            let calendar = Calendar.current(in: timeZone)
             // The interval style writes "AM" only one time. But it adds the dates when midnight is in the period.
             visible = calendar.isDate(start, inSameDayAs: end)
                 ? (start..<end).formatted(Date.IntervalFormatStyle(calendar: calendar, timeZone: timeZone).hour().minute())

@@ -4,6 +4,7 @@ import SwiftUI
 /// The Moon on this day at the Place: a strip of night sky, also in light mode.
 struct MoonBand: View {
     let moon: SkyReport.Moon
+    let isToday: Bool
     let sky: SkyColors
 
     @Environment(\.dynamicTypeSize) private var textSize
@@ -17,7 +18,7 @@ struct MoonBand: View {
             VStack(alignment: .leading, spacing: 12) {
                 MoonPhaseName(moon: moon, alignment: .leading, font: .title3.weight(.semibold), detailsFont: .subheadline)
                 if let riseAndSet = moon.riseAndSet {
-                    MoonriseAndMoonset(riseAndSet: riseAndSet)
+                    MoonriseAndMoonset(riseAndSet: riseAndSet, isToday: isToday)
                 }
             }
             // Next to the picture, a long date needs two lines. Without this, its end can be cut off.
@@ -97,6 +98,7 @@ private struct NextTime: View {
 /// The two times of this day, or the reason why there is none and the time of the next one.
 private struct MoonriseAndMoonset: View {
     let riseAndSet: SkyReport.Moon.RiseAndSet
+    let isToday: Bool
 
     var body: some View {
         switch riseAndSet {
@@ -141,7 +143,7 @@ private struct MoonriseAndMoonset: View {
         case .onThisDay(let time):
             Text(time, format: .dateTime.hour().minute()).font(.headline).monospacedDigit()
         case .notOnThisDay:
-            Text("None today").font(.headline)
+            NoEvent(isToday: isToday).font(.headline)
         }
     }
 
@@ -154,7 +156,7 @@ private struct MoonriseAndMoonset: View {
     }
 }
 
-private extension SkyReport.Moon.Phase {
+extension SkyReport.Moon.Phase {
     var name: LocalizedStringResource {
         switch self {
         case .newMoon: "New Moon"

@@ -71,7 +71,9 @@ def utc_offset_hours(place, date):
     # The offset at noon. On a day when the clocks change, this is the new offset.
     noon = datetime.datetime.fromisoformat(date + "T12:00")
     offset = noon.replace(tzinfo=zoneinfo.ZoneInfo(place["timeZone"])).utcoffset()
-    return offset.total_seconds() / 3600
+    hours = offset.total_seconds() / 3600
+    # USNO accepts only full quarters of an hour. For old clocks with a different offset, use UTC.
+    return hours if (hours * 4).is_integer() else 0
 
 
 def usno_days(cases):
@@ -102,7 +104,7 @@ def usno_days_of_each_place(cases, days):
 
 
 def place_named(cases, name):
-    groups = [cases] + [cases[group] for group in ("shortDaysAndNights", "lightPeriods", "solarEclipses")]
+    groups = [cases] + [cases[group] for group in ("shortDaysAndNights", "lightPeriods", "solarEclipses", "firstAndLastYears")]
     return next(place for group in groups for place in group["places"] if place["name"] == name)
 
 
@@ -329,6 +331,8 @@ def main():
     save_json("usno-next-events.json", usno_days_of_each_place(cases, cases["nextEvents"]))
     save_json("usno-moon-days.json", usno_days_of_each_place(cases, cases["moonDays"]))
     save_json("usno-lunar-eclipse-days.json", usno_days_of_each_place(cases, cases["lunarEclipseDays"]))
+    save_json("usno-week-days.json", usno_days_of_each_place(cases, cases["weekDays"]))
+    save_json("usno-first-and-last-years.json", usno_days_of_each_place(cases, cases["firstAndLastYears"]["days"]))
     save_json("usno-moon-phases.json", usno_moon_phases(cases))
     save_json("usno-solstices.json", usno_solstices(cases))
     save_json("usno-solar-eclipses.json", usno_solar_eclipses(cases))

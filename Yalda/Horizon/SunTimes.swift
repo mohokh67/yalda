@@ -6,6 +6,7 @@ import SwiftUI
 struct SunTimes: View {
     let sun: SkyReport.Sun
     let day: DateInterval
+    let isToday: Bool
     let geometry: ArcGeometry
     let sky: SkyColors
 
@@ -51,7 +52,7 @@ struct SunTimes: View {
         if let time {
             Text(time, format: .dateTime.hour().minute())
         } else {
-            Text("None today", comment: "In the place of the time, on a day with no Sunrise, Sunset, Moonrise or Moonset")
+            NoEvent(isToday: isToday)
         }
     }
 

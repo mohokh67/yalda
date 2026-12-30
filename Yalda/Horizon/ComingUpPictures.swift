@@ -15,7 +15,17 @@ struct FullMoonPicture: View {
     let isUpsideDown: Bool
 
     var body: some View {
-        MoonPicture(phaseAngle: 180, isUpsideDown: isUpsideDown)
+        SmallMoonPicture(phaseAngle: 180, isUpsideDown: isUpsideDown)
+    }
+}
+
+/// A Moon that is not in the night sky.
+struct SmallMoonPicture: View {
+    let phaseAngle: Double
+    let isUpsideDown: Bool
+
+    var body: some View {
+        MoonPicture(phaseAngle: phaseAngle, isUpsideDown: isUpsideDown)
             // In light mode, the ground is almost as bright as the Moon.
             .overlay { Circle().strokeBorder(.primary.opacity(0.25), lineWidth: 0.5) }
     }

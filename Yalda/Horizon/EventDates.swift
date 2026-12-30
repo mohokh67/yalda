@@ -16,6 +16,24 @@ struct DayAndTime: View {
     }
 }
 
+/// In the place of the time, on a day with no Sunrise, Sunset, Moonrise or Moonset.
+struct NoEvent: View {
+    let isToday: Bool
+
+    var body: some View {
+        isToday ? Text("None today") : Text("None on this day")
+    }
+}
+
+extension Calendar {
+    /// The calendar of the user, with the days of a different time zone.
+    static func current(in timeZone: TimeZone) -> Calendar {
+        var calendar = Calendar.current
+        calendar.timeZone = timeZone
+        return calendar
+    }
+}
+
 /// A period that can be years away, such as "Mon, 2 Aug 2027, 09:04 – 10:59". After midnight, it has two dates.
 struct DatedPeriodText {
     let visible: String
@@ -23,8 +41,7 @@ struct DatedPeriodText {
     let spoken: String
 
     init(_ period: DateInterval, in timeZone: TimeZone) {
-        var calendar = Calendar.current
-        calendar.timeZone = timeZone
+        let calendar = Calendar.current(in: timeZone)
         visible = (period.start..<period.end).formatted(
             Date.IntervalFormatStyle(calendar: calendar, timeZone: timeZone).weekday().day().month().year().hour().minute()
         )

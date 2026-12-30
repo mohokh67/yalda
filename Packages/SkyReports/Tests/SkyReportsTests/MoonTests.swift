@@ -133,6 +133,13 @@ private let fullMoonLimit = 60.0
         }
     }
 
+    /// In 2100, the difference is 1 or 2 minutes. The time that the Earth needs to turn changes slowly, and
+    /// nobody can know how much. For 2100, Astronomy Engine and USNO expect values that are about 90 s apart.
+    @Test(arguments: USNODay.all.filter { usno in usno.nearestFullMoon.map { $0 > usno.noon } ?? false })
+    func isInsideTheLimitForTimesInAllYears(usno: USNODay) throws {
+        #expect(isClose(report(for: usno.place, at: usno.noon).moon.nextFullMoon, usno.nearestFullMoon))
+    }
+
     /// There are two Full Moons in May 2026. They are the same moments for all Places.
     @Test(arguments: ["London", "Sydney"])
     func isTheFirstOneAfterThePresentMoment(place: String) throws {
@@ -188,7 +195,7 @@ private let fullMoonLimit = 60.0
             }
         case .staysUp(let next), .staysDown(let next): [next]
         }
-        for time in times { #expect(time.timeIntervalSince1970.truncatingRemainder(dividingBy: 60) == 0) }
+        for time in times { #expect(isFullMinute(time, in: usno.place.timeZone)) }
     }
 
     /// The Moon is up for only 29 minutes. With these clocks, the day starts a few minutes before that.

@@ -52,8 +52,10 @@ struct SunArc: View {
                 style: StrokeStyle(lineWidth: 7.5, lineJoin: .round)
             )
             arc.stroke(light, style: StrokeStyle(lineWidth: 5, lineJoin: .round))
-            SunDisc(altitude: sun.now.altitude)
-                .position(point(for: sun.now, width: proxy.size.width))
+            if let now = sun.now {
+                SunDisc(altitude: now.altitude)
+                    .position(point(for: now, width: proxy.size.width))
+            }
         }
         .frame(height: geometry.height)
         // The times next to the picture say the same in words.

@@ -3,9 +3,8 @@ import SwiftUI
 extension Text {
     /// "7 h 54 min", or "54 min" when it is less than one hour. VoiceOver reads the full words.
     init(hoursAndMinutes seconds: TimeInterval) {
-        let (hours, minutes) = Int(seconds / 60).quotientAndRemainder(dividingBy: 60)
-        let text = hours == 0 ? Text("\(minutes) min") : Text("\(hours) h \(minutes) min")
-        self = text.accessibilityLabel(Text(verbatim: seconds.hoursAndMinutesInWords))
+        self = Text(verbatim: seconds.hoursAndMinutes)
+            .accessibilityLabel(Text(verbatim: seconds.hoursAndMinutesInWords))
     }
 
     /// The change of Daylight, such as "+3 min 58 s".
@@ -26,6 +25,12 @@ extension Text {
 }
 
 extension TimeInterval {
+    /// "7 h 54 min", or "54 min" when it is less than one hour.
+    var hoursAndMinutes: String {
+        let (hours, minutes) = Int(self / 60).quotientAndRemainder(dividingBy: 60)
+        return hours == 0 ? String(localized: "\(minutes) min") : String(localized: "\(hours) h \(minutes) min")
+    }
+
     /// Such as "3 hours, 50 minutes".
     var hoursAndMinutesInWords: String { words([.hours, .minutes]) }
 

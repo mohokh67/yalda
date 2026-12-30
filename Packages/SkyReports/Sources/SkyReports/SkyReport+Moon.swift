@@ -45,11 +45,12 @@ extension SkyReport {
 }
 
 extension SkyReport.Moon {
-    init(place: Place?, calendar: Calendar, day: DateInterval, now: Date, isToday: Bool, start: Date) {
+    /// - Parameter moment: The moment that the picture shows.
+    init(place: Place?, calendar: Calendar, day: DateInterval, moment: Date, start: Date) {
         let next = MoonPhases.quarter(after: day.start)
         phase = next.time < day.end ? next.quarter.phases.onItsDay : next.quarter.phases.before
 
-        let light = MoonPhases.light(at: isToday ? now : calendar.noon(of: day.start))
+        let light = MoonPhases.light(at: moment)
         illumination = Int((light.illumination * 100).rounded())
         phaseAngle = light.angle
         isUpsideDown = place.map { $0.latitude < 0 } ?? false
