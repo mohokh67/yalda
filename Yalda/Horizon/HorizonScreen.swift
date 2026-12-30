@@ -55,6 +55,8 @@ struct HorizonScreen: View {
                             .foregroundStyle(sky.groundInk)
                             .alignmentGuide(.horizon) { $0[.top] }
                     }
+                    ComingUp(report: report, sky: sky)
+                        .padding(.top, 34)
                 }
                 .padding(.bottom, 24)
                 .frame(minHeight: proxy.size.height)
