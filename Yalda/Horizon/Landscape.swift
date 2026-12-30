@@ -9,7 +9,7 @@ struct Landscape: View {
     var body: some View {
         VStack(spacing: 0) {
             sky.zenith.color.frame(height: 2000)
-            sky.gradient.frame(height: rise / (1 - SkyColors.middleLocation))
+            sky.gradient().frame(height: rise / (1 - SkyColors.middleLocation))
             VStack(spacing: 0) {
                 sky.groundInk.opacity(0.55).frame(height: 1)
                 LinearGradient(

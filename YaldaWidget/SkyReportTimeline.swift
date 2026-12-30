@@ -17,7 +17,7 @@ struct SkyReportEntry: TimelineEntry {
 /// Prepares the entries of a widget on the phone, so that it stays correct without internet and without the app.
 struct SkyReportTimeline: AppIntentTimelineProvider {
     func placeholder(in context: Context) -> SkyReportEntry {
-        SkyReportEntry(place: [SavedPlace].load().first, date: .now)
+        SkyReportEntry(place: PlaceSelection().savedPlace(), date: .now)
     }
 
     func snapshot(for selection: PlaceSelection, in context: Context) -> SkyReportEntry {
@@ -27,7 +27,10 @@ struct SkyReportTimeline: AppIntentTimelineProvider {
     func timeline(for selection: PlaceSelection, in context: Context) async -> Timeline<SkyReportEntry> {
         var place = selection.savedPlace()
         if let known = place, known.isCurrentLocation, let position = await PositionRequest.position() {
-            place = SavedPlace(currentLocation: Place(currentLocationAt: position, known: known.place))
+            let found = SavedPlace(currentLocation: Place(currentLocationAt: position, known: known.place))
+            // The next time, the phone can give no position. This is then the last known one.
+            [SavedPlace].saveFoundByWidget(found)
+            place = found
         }
         return Self.timeline(for: place, from: .now)
     }

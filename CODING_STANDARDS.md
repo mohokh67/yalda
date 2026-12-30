@@ -65,7 +65,8 @@ Only the standards that no linter or formatter enforces.
 - **Text on a color that changes** is white or black, the one with more contrast. Only this pair
   always has the 4.5:1 of WCAG AA. For text on a gradient, compare with the colors at both ends of
   the text, and select the colors so that one of the two fits both ends for each height of the Sun.
-  Check steps of 0.01°, because the lowest contrast is between two rows of the color table.
+  Check steps of 0.01°, because the lowest contrast is between two rows of the color table. `skyInk` fits only the
+  sky above `middleLocation`, so measure where the text ends.
 - **Count days from noon to noon.** In some time zones, for example in Santiago, a day can start at
   01:00. A difference between two midnights is then one day too small.
 - **Round a time to the minute on the clock of the Place**, not to the minute in UTC. Before 1972, some
@@ -96,9 +97,14 @@ Only the standards that no linter or formatter enforces.
 - **A page next to the page on the screen is alive too.** It must not change the status bar, the date or what
   VoiceOver reads. Use `PlaceStore.isOnScreen`. VoiceOver reads a button in a `safeAreaBar` also when its page is hidden, so remove it.
 - **A widget gets the moments of its entries from `SkyReport.outOfDateAt`.** Use `SkyReportTimeline` and `PlaceSelection`
-  for each new widget. A widget does not calculate when it must change.
+  for each new widget. A widget does not calculate when it must change. If you add a value to the Sky Report that depends
+  on the present moment, make `outOfDateAt` include the moment when it changes.
 - **Only the app changes the list of Places.** A widget reads it. If both write, one of them can remove a Place that the
-  other one added.
+  other one added. A widget keeps the position that it finds under its own key, and `load()` puts it into the list.
+- **Set a time limit when a widget waits for iOS**, such as for a position. With no answer, the widget must show what it
+  knows, or it stays on its old entries.
+- **Do not use `CLLocationManager.location` for Current Location.** It can be a position from before a flight, but the
+  time zone is the present one of the phone.
 - **Put the colors of the sky and the ground of a widget only in its `containerBackground`.** On a tinted or clear Home
   Screen, iOS removes the background and makes all other colors white, so text on a colored shape disappears. Show what is
   important with size and position, not only with a color.

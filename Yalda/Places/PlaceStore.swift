@@ -8,8 +8,9 @@ import WidgetKit
 final class PlaceStore {
     private(set) var places: [SavedPlace] {
         didSet {
-            // Each update of Current Location sets it, also at the same position.
-            guard places != oldValue else { return }
+            // Each update of Current Location sets the list, also at the same position. Compare with the phone and not
+            // with the old value, because a widget can have found a different position after that.
+            guard places != .load() else { return }
             places.save()
             WidgetCenter.shared.reloadAllTimelines()
         }

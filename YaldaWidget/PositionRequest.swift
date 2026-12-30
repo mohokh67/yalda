@@ -2,7 +2,8 @@ import CoreLocation
 
 /// Asks the phone one time where it is.
 @MainActor final class PositionRequest: NSObject {
-    /// `nil` when the user did not let widgets use the position. A widget cannot ask for this permission.
+    /// `nil` when the phone gives no position, or when the user did not let widgets use it. A widget cannot ask for
+    /// this permission.
     static func position() async -> CLLocation? {
         await PositionRequest().find()
     }
@@ -14,6 +15,12 @@ import CoreLocation
         guard manager.isAuthorizedForWidgetUpdates else { return nil }
         manager.desiredAccuracy = kCLLocationAccuracyKilometer
         manager.delegate = self
+        // iOS can give no answer when the user did not see the widget for some time. It must then show the known Place.
+        let timeLimit = Task {
+            try await Task.sleep(for: .seconds(10))
+            finish(nil)
+        }
+        defer { timeLimit.cancel() }
         return await withCheckedContinuation {
             answer = $0
             manager.requestLocation()
@@ -33,7 +40,6 @@ extension PositionRequest: @MainActor CLLocationManagerDelegate {
     }
 
     func locationManager(_ manager: CLLocationManager, didFailWithError error: any Error) {
-        // The last position that the phone knows. It can be newer than the one that the app saved.
-        finish(manager.location)
+        finish(nil)
     }
 }

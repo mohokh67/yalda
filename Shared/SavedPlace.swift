@@ -40,17 +40,37 @@ extension [SavedPlace] {
         return UserDefaults(suiteName: group)!
     }
     private static let key = "places"
+    /// A list with only Current Location, when a widget found a newer position than the app. It is not in the list of
+    /// the app, because two processes that write one list can remove a Place that the other one added.
+    private static let foundByWidgetKey = "current-location-found-by-widget"
 
-    /// Reads the list from the phone. A damaged Place does not remove the other ones.
+    /// Reads the list from the phone, with the last known position of Current Location.
     static func load() -> [SavedPlace] {
+        let found = load(foundByWidgetKey).first
+        return load(key).map { $0.isCurrentLocation ? found ?? $0 : $0 }
+    }
+
+    /// A damaged Place does not remove the other ones.
+    private static func load(_ key: String) -> [SavedPlace] {
         guard let data = defaults.data(forKey: key) else { return [] }
         let rows = try? JSONDecoder().decode([Row].self, from: data)
         return rows?.compactMap(\.place) ?? []
     }
 
+    /// Only the app calls this.
     func save() {
+        save(Self.key)
+        Self.defaults.removeObject(forKey: Self.foundByWidgetKey)
+    }
+
+    /// Only a widget calls this.
+    static func saveFoundByWidget(_ currentLocation: SavedPlace) {
+        [currentLocation].save(foundByWidgetKey)
+    }
+
+    private func save(_ key: String) {
         // A list of strings and numbers always has a JSON form.
-        Self.defaults.set(try! JSONEncoder().encode(self), forKey: Self.key)
+        Self.defaults.set(try! JSONEncoder().encode(self), forKey: key)
     }
 
     private struct Row: Decodable {

@@ -39,7 +39,7 @@ struct TodayWidgetView: View {
                     TodayPicture(place: place, report: entry.report, sun: sun, sky: sky, skyInk: skyInk, groundInk: groundInk)
                 }
             } else {
-                AddPlace(moon: entry.report.moon, hasBackground: hasBackground)
+                NoPlace(moon: entry.report.moon, hasBackground: hasBackground)
             }
         }
         // `Text` shows times in the time zone of the environment.
@@ -59,14 +59,15 @@ struct TodayWidgetBackground: View {
         if entry.place == nil {
             VStack(spacing: 0) {
                 LinearGradient(colors: sky.moonBand.map(\.color), startPoint: .top, endPoint: .bottom)
-                RGB.accent.color.frame(height: AddPlace.buttonHeight)
+                RGB.accent.color.frame(height: NoPlace.buttonHeight)
             }
         } else if textSize.isTooLargeForPicture {
             // `skyInk` fits only this part of the sky.
             LinearGradient(colors: [sky.zenith.color, sky.middle.color], startPoint: .top, endPoint: .bottom)
         } else {
             VStack(spacing: 0) {
-                sky.gradient
+                // On a small iPhone, the time ends at 85% of the sky.
+                sky.gradient(middleLocation: 0.85)
                 sky.ground.color.frame(height: TodayPicture.groundHeight)
             }
         }
@@ -88,7 +89,7 @@ private struct TodayPicture: View {
         VStack(alignment: .leading, spacing: 0) {
             VStack(alignment: .leading, spacing: 0) {
                 PlaceName(place: place, report: report).font(.caption)
-                NextEvent(sun: sun, timeFont: .largeTitle.weight(.light))
+                NextEventText(sun: sun, timeFont: .largeTitle.weight(.light))
             }
             .foregroundStyle(skyInk)
             .padding([.top, .horizontal], 13)
@@ -128,7 +129,7 @@ private struct TodayPicture: View {
     /// The ground hides the arc, because the times are there. On a Polar Night, all of the arc is below the horizon,
     /// so it stays visible next to the date.
     private func arc(rise: CGFloat) -> some View {
-        let isPolarNight = sun.allDay != nil && sun.daylight == 0
+        let isPolarNight = if case .polarNight = sun.allDay { true } else { false }
         return SunArc(sun: sun, day: report.day, geometry: .widget(rise: rise), sky: sky)
             .frame(height: rise + (isPolarNight ? Self.groundHeight : 0), alignment: .top)
             .clipped()
@@ -161,7 +162,7 @@ private struct TodayList: View {
                 .font(.caption2)
                 // A long name must not make all the text smaller.
                 .frame(minWidth: 0, idealWidth: 0, maxWidth: .infinity, alignment: .leading)
-            NextEvent(sun: sun, timeFont: .title.weight(.medium))
+            NextEventText(sun: sun, timeFont: .title.weight(.medium))
             Spacer(minLength: 2)
             if sun.allDay == nil {
                 SunValues(sun: sun, isNextHidden: true) { name, value in
@@ -204,7 +205,7 @@ private struct PlaceName: View {
 }
 
 /// The Next Event in large text. On a Polar Night or a day with Midnight Sun, it says why there is none on this day.
-private struct NextEvent: View {
+private struct NextEventText: View {
     let sun: SkyReport.Sun
     let timeFont: Font
 
@@ -270,7 +271,7 @@ private struct SunValues<Row: View>: View {
             if !(isNextHidden && sun.isSunriseNext) { row(Text("Sunrise"), time(sun.sunrise)) }
             row(
                 Text("Daylight"),
-                Text(verbatim: sun.daylight.shortHoursAndMinutes)
+                Text(verbatim: sun.daylight.narrowHoursAndMinutes)
                     .accessibilityLabel(Text(verbatim: sun.daylight.hoursAndMinutesInWords))
             )
             if !(isNextHidden && sun.isSunsetNext) { row(Text("Sunset"), time(sun.sunset)) }
@@ -286,19 +287,28 @@ private struct SunValues<Row: View>: View {
 }
 
 /// The Moon, because it needs no Place, and what the user must do.
-private struct AddPlace: View {
+private struct NoPlace: View {
     let moon: SkyReport.Moon
     let hasBackground: Bool
 
     static let buttonHeight: CGFloat = 38
 
+    @Environment(\.dynamicTypeSize) private var textSize
     @Environment(\.widgetRenderingMode) private var renderingMode
 
     var body: some View {
         VStack(spacing: 0) {
             VStack(spacing: 6) {
                 picture.frame(width: 62, height: 62)
-                Text(moon.phase.name).font(.footnote.weight(.semibold))
+                VStack(spacing: 0) {
+                    Text(moon.phase.name)
+                        .font(.footnote.weight(.semibold))
+                        .accessibilityLabel(Text("Moon Phase, \(String(localized: moon.phase.name))"))
+                    if !textSize.isTooLargeForPicture {
+                        Text("\(moon.illumination)% lit").font(.caption2)
+                    }
+                }
+                .accessibilityElement(children: .combine)
             }
             .foregroundStyle(hasBackground ? .white : .primary)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -334,16 +344,11 @@ private extension SkyColors {
 }
 
 private extension DynamicTypeSize {
-    /// The times of the picture have room only for the standard size. For larger text, there is a list.
+    /// The text of the picture has room only for the standard size. For larger text, there is a list.
     var isTooLargeForPicture: Bool { self > .large }
 }
 
 private extension TimeInterval {
-    /// Such as "7h 54m". The columns are too narrow for the text of the app.
-    var shortHoursAndMinutes: String {
-        Duration.seconds(self).formatted(.units(allowed: [.hours, .minutes], width: .narrow))
-    }
-
     /// Such as "+9h" or "−5h 30m".
-    var signedHours: String { (self < 0 ? "\u{2212}" : "+") + abs(self).shortHoursAndMinutes }
+    var signedHours: String { (self < 0 ? "\u{2212}" : "+") + abs(self).narrowHoursAndMinutes }
 }
