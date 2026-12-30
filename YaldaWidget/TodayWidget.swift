@@ -337,9 +337,11 @@ private struct NoPlace: View {
 private extension SkyColors {
     /// The sky changes only with the entry, so it shows the middle of the day or of the night.
     init(_ entry: SkyReportEntry, scheme: ColorScheme) {
-        self.init(
-            altitude: entry.report.sun?.skyAltitudeUntilNextEvent ?? SkyReport.TwilightDepth.astronomical, scheme: scheme
-        )
+        let altitude = entry.report.sun?.skyAltitudeUntilNextEvent ?? SkyReport.TwilightDepth.astronomical
+        self.init(altitude: altitude, scheme: scheme)
+        // On the Home Screen of iOS 27, a layer of glass makes the sky up to 13% lighter. White text is then hard to
+        // read on the brightest skies that have it, so these have the color of -3.5°.
+        if !isDarkMode, isSkyDark { self.init(altitude: min(altitude, -3.5), scheme: scheme) }
     }
 }
 

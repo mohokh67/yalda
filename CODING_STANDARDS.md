@@ -108,5 +108,9 @@ Only the standards that no linter or formatter enforces.
 - **Put the colors of the sky and the ground of a widget only in its `containerBackground`.** On a tinted or clear Home
   Screen, iOS removes the background and makes all other colors white, so text on a colored shape disappears. Show what is
   important with size and position, not only with a color.
+- **Calculate the contrast of a widget with a lighter background too.** On the Home Screen of iOS 27, a layer of glass
+  adds white to the background: about 13% at the top and 6% at the bottom. White text loses contrast, black text does not.
+- **To test a new timeline in the simulator, install the app again.** iOS then asks each widget, also when the app is
+  closed. After a change of the Place in the widget, iOS can show an old timeline from its cache.
 - **Do not put a flexible frame around text in a `ViewThatFits` without `fixedSize` or a layout priority.** The view then
   fits, but its text is cut off. Check a widget at 148 points, the size on the smallest iPhone, with 12-hour time.
