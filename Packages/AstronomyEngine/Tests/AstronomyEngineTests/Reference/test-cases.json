@@ -44,6 +44,32 @@
       { "date": "2027-01-15", "reason": "The first Sunrise after the Polar Night" }
     ]
   },
+  "moonDays": {
+    "London": [
+      { "date": "2026-04-06", "reason": "The Moonrise after 2026-04-05, a day with no Moonrise" },
+      { "date": "2026-04-20", "reason": "No Moonset" },
+      { "date": "2026-04-21", "reason": "The Moonset after a day with no Moonset" }
+    ],
+    "Sydney": [
+      { "date": "2026-06-09", "reason": "The Moonrise after 2026-06-08, a day with no Moonrise" },
+      { "date": "2026-06-22", "reason": "No Moonset" },
+      { "date": "2026-06-23", "reason": "The Moonset after a day with no Moonset" }
+    ],
+    "Tromsø": [
+      { "date": "2026-04-12", "reason": "The first Moonrise after the Moon stays down for 8 days" },
+      { "date": "2026-12-26", "reason": "The first Moonset after the Moon stays up for 6 days" },
+      { "date": "2026-06-11", "reason": "Two Moonrises, at 00:25 and 23:39" },
+      { "date": "2026-06-22", "reason": "Two Moonsets, at 00:14 and 23:50" },
+      { "date": "2026-09-29", "reason": "The Moon is down for only 34 minutes" },
+      { "date": "2027-12-02", "reason": "The Moon is up for only 42 minutes" }
+    ],
+    "Inuvik": [
+      { "date": "2026-01-04", "reason": "The Moon is down for only 22 minutes" }
+    ],
+    "Longyearbyen": [
+      { "date": "2027-02-07", "reason": "The Moon is up for only 29 minutes" }
+    ]
+  },
   "lightPeriods": {
     "places": [
       { "name": "Trondheim", "latitude": 63.4305, "longitude": 10.3951, "timeZone": "Europe/Oslo" },

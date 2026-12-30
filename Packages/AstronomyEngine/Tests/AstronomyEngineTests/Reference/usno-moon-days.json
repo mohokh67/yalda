@@ -1,0 +1,952 @@
+[
+ {
+  "place": "London",
+  "date": "2026-04-06",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     -0.1278,
+     51.5074
+    ],
+    "type": "Point"
+   },
+   "properties": {
+    "data": {
+     "closestphase": {
+      "day": 10,
+      "month": 4,
+      "phase": "Last Quarter",
+      "time": "05:51",
+      "year": 2026
+     },
+     "curphase": "Waning Gibbous",
+     "day": 6,
+     "day_of_week": "Monday",
+     "fracillum": "83%",
+     "isdst": false,
+     "label": null,
+     "month": 4,
+     "moondata": [
+      {
+       "phen": "Rise",
+       "time": "00:15"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "03:57"
+      },
+      {
+       "phen": "Set",
+       "time": "07:32"
+      }
+     ],
+     "sundata": [
+      {
+       "phen": "Begin Civil Twilight",
+       "time": "05:50"
+      },
+      {
+       "phen": "Rise",
+       "time": "06:25"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "13:03"
+      },
+      {
+       "phen": "Set",
+       "time": "19:42"
+      },
+      {
+       "phen": "End Civil Twilight",
+       "time": "20:17"
+      }
+     ],
+     "tz": 1.0,
+     "year": 2026
+    }
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "London",
+  "date": "2026-04-20",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     -0.1278,
+     51.5074
+    ],
+    "type": "Point"
+   },
+   "properties": {
+    "data": {
+     "closestphase": {
+      "day": 17,
+      "month": 4,
+      "phase": "New Moon",
+      "time": "12:52",
+      "year": 2026
+     },
+     "curphase": "Waxing Crescent",
+     "day": 20,
+     "day_of_week": "Monday",
+     "fracillum": "13%",
+     "isdst": false,
+     "label": null,
+     "month": 4,
+     "moondata": [
+      {
+       "phen": "Rise",
+       "time": "06:55"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "15:54"
+      }
+     ],
+     "sundata": [
+      {
+       "phen": "Begin Civil Twilight",
+       "time": "05:18"
+      },
+      {
+       "phen": "Rise",
+       "time": "05:54"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "12:59"
+      },
+      {
+       "phen": "Set",
+       "time": "20:05"
+      },
+      {
+       "phen": "End Civil Twilight",
+       "time": "20:42"
+      }
+     ],
+     "tz": 1.0,
+     "year": 2026
+    }
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "London",
+  "date": "2026-04-21",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     -0.1278,
+     51.5074
+    ],
+    "type": "Point"
+   },
+   "properties": {
+    "data": {
+     "closestphase": {
+      "day": 24,
+      "month": 4,
+      "phase": "First Quarter",
+      "time": "03:32",
+      "year": 2026
+     },
+     "curphase": "Waxing Crescent",
+     "day": 21,
+     "day_of_week": "Tuesday",
+     "fracillum": "22%",
+     "isdst": false,
+     "label": null,
+     "month": 4,
+     "moondata": [
+      {
+       "phen": "Set",
+       "time": "01:04"
+      },
+      {
+       "phen": "Rise",
+       "time": "07:47"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "16:59"
+      }
+     ],
+     "sundata": [
+      {
+       "phen": "Begin Civil Twilight",
+       "time": "05:16"
+      },
+      {
+       "phen": "Rise",
+       "time": "05:52"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "12:59"
+      },
+      {
+       "phen": "Set",
+       "time": "20:07"
+      },
+      {
+       "phen": "End Civil Twilight",
+       "time": "20:44"
+      }
+     ],
+     "tz": 1.0,
+     "year": 2026
+    }
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2026-06-09",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     151.2093,
+     -33.8688
+    ],
+    "type": "Point"
+   },
+   "properties": {
+    "data": {
+     "closestphase": {
+      "day": 8,
+      "month": 6,
+      "phase": "Last Quarter",
+      "time": "20:00",
+      "year": 2026
+     },
+     "curphase": "Waning Crescent",
+     "day": 9,
+     "day_of_week": "Tuesday",
+     "fracillum": "43%",
+     "isdst": false,
+     "label": null,
+     "month": 6,
+     "moondata": [
+      {
+       "phen": "Rise",
+       "time": "00:01"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "06:19"
+      },
+      {
+       "phen": "Set",
+       "time": "12:28"
+      }
+     ],
+     "sundata": [
+      {
+       "phen": "Begin Civil Twilight",
+       "time": "06:28"
+      },
+      {
+       "phen": "Rise",
+       "time": "06:56"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "11:54"
+      },
+      {
+       "phen": "Set",
+       "time": "16:53"
+      },
+      {
+       "phen": "End Civil Twilight",
+       "time": "17:20"
+      }
+     ],
+     "tz": 10.0,
+     "year": 2026
+    }
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2026-06-22",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     151.2093,
+     -33.8688
+    ],
+    "type": "Point"
+   },
+   "properties": {
+    "data": {
+     "closestphase": {
+      "day": 22,
+      "month": 6,
+      "phase": "First Quarter",
+      "time": "07:55",
+      "year": 2026
+     },
+     "curphase": "Waxing Gibbous",
+     "day": 22,
+     "day_of_week": "Monday",
+     "fracillum": "52%",
+     "isdst": false,
+     "label": null,
+     "month": 6,
+     "moondata": [
+      {
+       "phen": "Rise",
+       "time": "11:51"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "18:10"
+      }
+     ],
+     "sundata": [
+      {
+       "phen": "Begin Civil Twilight",
+       "time": "06:32"
+      },
+      {
+       "phen": "Rise",
+       "time": "07:00"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "11:57"
+      },
+      {
+       "phen": "Set",
+       "time": "16:54"
+      },
+      {
+       "phen": "End Civil Twilight",
+       "time": "17:22"
+      }
+     ],
+     "tz": 10.0,
+     "year": 2026
+    }
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2026-06-23",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     151.2093,
+     -33.8688
+    ],
+    "type": "Point"
+   },
+   "properties": {
+    "data": {
+     "closestphase": {
+      "day": 22,
+      "month": 6,
+      "phase": "First Quarter",
+      "time": "07:55",
+      "year": 2026
+     },
+     "curphase": "Waxing Gibbous",
+     "day": 23,
+     "day_of_week": "Tuesday",
+     "fracillum": "62%",
+     "isdst": false,
+     "label": null,
+     "month": 6,
+     "moondata": [
+      {
+       "phen": "Set",
+       "time": "00:39"
+      },
+      {
+       "phen": "Rise",
+       "time": "12:17"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "18:53"
+      }
+     ],
+     "sundata": [
+      {
+       "phen": "Begin Civil Twilight",
+       "time": "06:33"
+      },
+      {
+       "phen": "Rise",
+       "time": "07:00"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "11:57"
+      },
+      {
+       "phen": "Set",
+       "time": "16:54"
+      },
+      {
+       "phen": "End Civil Twilight",
+       "time": "17:22"
+      }
+     ],
+     "tz": 10.0,
+     "year": 2026
+    }
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2026-04-12",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     18.9553,
+     69.6492
+    ],
+    "type": "Point"
+   },
+   "properties": {
+    "data": {
+     "closestphase": {
+      "day": 10,
+      "month": 4,
+      "phase": "Last Quarter",
+      "time": "06:51",
+      "year": 2026
+     },
+     "curphase": "Waning Crescent",
+     "day": 12,
+     "day_of_week": "Sunday",
+     "fracillum": "29%",
+     "isdst": false,
+     "label": null,
+     "month": 4,
+     "moondata": [
+      {
+       "phen": "Rise",
+       "time": "06:50"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "08:38"
+      },
+      {
+       "phen": "Set",
+       "time": "10:47"
+      }
+     ],
+     "sundata": [
+      {
+       "phen": "Begin Civil Twilight",
+       "time": "03:43"
+      },
+      {
+       "phen": "Rise",
+       "time": "04:57"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "12:45"
+      },
+      {
+       "phen": "Set",
+       "time": "20:35"
+      },
+      {
+       "phen": "End Civil Twilight",
+       "time": "21:51"
+      }
+     ],
+     "tz": 2.0,
+     "year": 2026
+    }
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2026-12-26",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     18.9553,
+     69.6492
+    ],
+    "type": "Point"
+   },
+   "properties": {
+    "data": {
+     "closestphase": {
+      "day": 24,
+      "month": 12,
+      "phase": "Full Moon",
+      "time": "02:28",
+      "year": 2026
+     },
+     "curphase": "Waning Gibbous",
+     "day": 26,
+     "day_of_week": "Saturday",
+     "fracillum": "92%",
+     "isdst": false,
+     "label": null,
+     "month": 12,
+     "moondata": [
+      {
+       "phen": "Upper Transit",
+       "time": "01:46"
+      },
+      {
+       "phen": "Set",
+       "time": "12:41"
+      },
+      {
+       "phen": "Rise",
+       "time": "16:11"
+      }
+     ],
+     "sundata": [
+      {
+       "phen": "Object continuously below the Horizon",
+       "time": null
+      },
+      {
+       "phen": "Begin Civil Twilight",
+       "time": "09:32"
+      },
+      {
+       "phen": "End Civil Twilight",
+       "time": "13:58"
+      }
+     ],
+     "tz": 1.0,
+     "year": 2026
+    }
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2026-06-11",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     18.9553,
+     69.6492
+    ],
+    "type": "Point"
+   },
+   "properties": {
+    "data": {
+     "closestphase": {
+      "day": 8,
+      "month": 6,
+      "phase": "Last Quarter",
+      "time": "12:00",
+      "year": 2026
+     },
+     "curphase": "Waning Crescent",
+     "day": 11,
+     "day_of_week": "Thursday",
+     "fracillum": "19%",
+     "isdst": false,
+     "label": null,
+     "month": 6,
+     "moondata": [
+      {
+       "phen": "Rise",
+       "time": "00:24"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "08:59"
+      },
+      {
+       "phen": "Set",
+       "time": "18:48"
+      },
+      {
+       "phen": "Rise",
+       "time": "23:39"
+      }
+     ],
+     "sundata": [
+      {
+       "phen": "Object continuously above the Horizon",
+       "time": null
+      },
+      {
+       "phen": "Object continuously above the Twilight Limit",
+       "time": null
+      },
+      {
+       "phen": "Lower Transit",
+       "time": "00:44"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "12:44"
+      }
+     ],
+     "tz": 2.0,
+     "year": 2026
+    }
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2026-06-22",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     18.9553,
+     69.6492
+    ],
+    "type": "Point"
+   },
+   "properties": {
+    "data": {
+     "closestphase": {
+      "day": 21,
+      "month": 6,
+      "phase": "First Quarter",
+      "time": "23:55",
+      "year": 2026
+     },
+     "curphase": "Waxing Gibbous",
+     "day": 22,
+     "day_of_week": "Monday",
+     "fracillum": "55%",
+     "isdst": false,
+     "label": null,
+     "month": 6,
+     "moondata": [
+      {
+       "phen": "Set",
+       "time": "00:14"
+      },
+      {
+       "phen": "Rise",
+       "time": "14:13"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "19:15"
+      },
+      {
+       "phen": "Set",
+       "time": "23:49"
+      }
+     ],
+     "sundata": [
+      {
+       "phen": "Object continuously above the Horizon",
+       "time": null
+      },
+      {
+       "phen": "Object continuously above the Twilight Limit",
+       "time": null
+      },
+      {
+       "phen": "Lower Transit",
+       "time": "00:46"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "12:46"
+      }
+     ],
+     "tz": 2.0,
+     "year": 2026
+    }
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2026-09-29",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     18.9553,
+     69.6492
+    ],
+    "type": "Point"
+   },
+   "properties": {
+    "data": {
+     "closestphase": {
+      "day": 26,
+      "month": 9,
+      "phase": "Full Moon",
+      "time": "18:49",
+      "year": 2026
+     },
+     "curphase": "Waning Gibbous",
+     "day": 29,
+     "day_of_week": "Tuesday",
+     "fracillum": "91%",
+     "isdst": false,
+     "label": null,
+     "month": 9,
+     "moondata": [
+      {
+       "phen": "Upper Transit",
+       "time": "02:20"
+      },
+      {
+       "phen": "Set",
+       "time": "14:20"
+      },
+      {
+       "phen": "Rise",
+       "time": "14:54"
+      }
+     ],
+     "sundata": [
+      {
+       "phen": "Begin Civil Twilight",
+       "time": "05:51"
+      },
+      {
+       "phen": "Rise",
+       "time": "06:51"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "12:35"
+      },
+      {
+       "phen": "Set",
+       "time": "18:16"
+      },
+      {
+       "phen": "End Civil Twilight",
+       "time": "19:15"
+      }
+     ],
+     "tz": 2.0,
+     "year": 2026
+    }
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2027-12-02",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     18.9553,
+     69.6492
+    ],
+    "type": "Point"
+   },
+   "properties": {
+    "data": {
+     "closestphase": {
+      "day": 6,
+      "month": 12,
+      "phase": "First Quarter",
+      "time": "06:22",
+      "year": 2027
+     },
+     "curphase": "Waxing Crescent",
+     "day": 2,
+     "day_of_week": "Thursday",
+     "fracillum": "17%",
+     "isdst": false,
+     "label": null,
+     "month": 12,
+     "moondata": [
+      {
+       "phen": "Rise",
+       "time": "14:58"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "15:12"
+      },
+      {
+       "phen": "Set",
+       "time": "15:41"
+      }
+     ],
+     "sundata": [
+      {
+       "phen": "Object continuously below the Horizon",
+       "time": null
+      },
+      {
+       "phen": "Begin Civil Twilight",
+       "time": "08:52"
+      },
+      {
+       "phen": "End Civil Twilight",
+       "time": "14:14"
+      }
+     ],
+     "tz": 1.0,
+     "year": 2027
+    }
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Inuvik",
+  "date": "2026-01-04",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     -133.723,
+     68.3607
+    ],
+    "type": "Point"
+   },
+   "properties": {
+    "data": {
+     "closestphase": {
+      "day": 3,
+      "month": 1,
+      "phase": "Full Moon",
+      "time": "04:03",
+      "year": 2026
+     },
+     "curphase": "Waning Gibbous",
+     "day": 4,
+     "day_of_week": "Sunday",
+     "fracillum": "97%",
+     "isdst": false,
+     "label": null,
+     "month": 1,
+     "moondata": [
+      {
+       "phen": "Upper Transit",
+       "time": "04:01"
+      },
+      {
+       "phen": "Set",
+       "time": "16:29"
+      },
+      {
+       "phen": "Rise",
+       "time": "16:50"
+      }
+     ],
+     "sundata": [
+      {
+       "phen": "Object continuously below the Horizon",
+       "time": null
+      },
+      {
+       "phen": "Begin Civil Twilight",
+       "time": "12:13"
+      },
+      {
+       "phen": "End Civil Twilight",
+       "time": "17:48"
+      }
+     ],
+     "tz": -6.0,
+     "year": 2026
+    }
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Longyearbyen",
+  "date": "2027-02-07",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     15.6267,
+     78.2232
+    ],
+    "type": "Point"
+   },
+   "properties": {
+    "data": {
+     "closestphase": {
+      "day": 6,
+      "month": 2,
+      "phase": "New Moon",
+      "time": "16:56",
+      "year": 2027
+     },
+     "curphase": "Waxing Crescent",
+     "day": 7,
+     "day_of_week": "Sunday",
+     "fracillum": "1%",
+     "isdst": false,
+     "label": null,
+     "month": 2,
+     "moondata": [
+      {
+       "phen": "Rise",
+       "time": "12:49"
+      },
+      {
+       "phen": "Set",
+       "time": "13:18"
+      }
+     ],
+     "sundata": [
+      {
+       "phen": "Object continuously below the Horizon",
+       "time": null
+      },
+      {
+       "phen": "Begin Civil Twilight",
+       "time": "09:38"
+      },
+      {
+       "phen": "End Civil Twilight",
+       "time": "14:47"
+      }
+     ],
+     "tz": 1.0,
+     "year": 2027
+    }
+   },
+   "type": "Feature"
+  }
+ }
+]

@@ -8,6 +8,7 @@ Places and days from `test-cases.json`. The tests read only these files.
 | `usno-days.json` | [USNO API](https://aa.usno.navy.mil/data/api), Complete Sun and Moon Data for One Day | Local time at the offset `tz`, rounded to the minute. Illumination is a full percent, at noon. |
 | `usno-short-days.json` | The same as `usno-days.json`, saved on 2026-12-30. Only the Sky Report tests use it: the search of Astronomy Engine does not find these short days. | The same as `usno-days.json` |
 | `usno-next-events.json` | The same as `usno-days.json`, saved on 2026-12-30. Only the Sky Report tests use it, for the Next Event. | The same as `usno-days.json` |
+| `usno-moon-days.json` | The same as `usno-days.json`, saved on 2026-12-30. Only the Sky Report tests use it, for days with no Moonrise or no Moonset, with two of them, and with a very short time between them. | The same as `usno-days.json` |
 | `usno-moon-phases.json` | USNO API, Phases of the Moon | UTC, rounded to the minute |
 | `usno-solar-eclipses.json` | USNO API, Solar Eclipse Calculator | UT1, to 0.1 second. The response has an `error` when the Place cannot see the eclipse. |
 | `sunrise-sunset-days.json` | [sunrise-sunset.org API v2](https://sunrise-sunset.org/api) | Local time with offset, to the second |
