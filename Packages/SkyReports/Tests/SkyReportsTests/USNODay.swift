@@ -92,7 +92,7 @@ struct USNODay: Sendable, CustomTestStringConvertible {
         let moment = try data.closestphase.time(offset: data.tz)
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = place.timeZone
-        phase = try #require(phases[calendar.isDate(moment, inSameDayAs: noon) ? data.closestphase.phase : data.curphase])
+        phase = try #require(phasesByUSNOName[calendar.isDate(moment, inSameDayAs: noon) ? data.closestphase.phase : data.curphase])
 
         // The Sun is up before each Sunset, and after a Sunrise that is the last event of the day.
         let horizonEvents = self.events.filter { ["Rise", "Set"].contains($0.name) }
@@ -154,8 +154,8 @@ private struct SavedSeconds: Decodable {
     let seconds: [String: TimeInterval]
 }
 
-/// The names of USNO. It has two names for the Last Quarter.
-let phases: [String: SkyReport.Moon.Phase] = [
+/// USNO has two names for the Last Quarter.
+let phasesByUSNOName: [String: SkyReport.Moon.Phase] = [
     "New Moon": .newMoon, "Waxing Crescent": .waxingCrescent, "First Quarter": .firstQuarter,
     "Waxing Gibbous": .waxingGibbous, "Full Moon": .fullMoon, "Waning Gibbous": .waningGibbous,
     "Last Quarter": .lastQuarter, "Third Quarter": .lastQuarter, "Waning Crescent": .waningCrescent,

@@ -43,7 +43,12 @@ Only the standards that no linter or formatter enforces.
 - **A test does not skip a case because of the value under test.** Decide with the reference value
   if a check applies. A wrong value can else skip its own check.
 - **Build settings are only in `Config/*.xcconfig`**, not in the project file.
-- **User text is in `Localizable.xcstrings`**, with a comment for the translator.
+- **User text is in `Localizable.xcstrings`**, with a comment for the translator. If you use a text in
+  a second location, change its comment, also the one in the code.
+- **Colors that change with light and dark mode** are in `SkyColors` or `LightColors`, not in a view.
+- **Check text next to a picture on a narrow screen too**: 375 points wide, 12-hour time, and the
+  largest text size that is not an accessibility size. The largest size has a different layout, so it
+  does not show words that break or times that are cut off.
 - **Text on a color that changes** is white or black, the one with more contrast. Only this pair
   always has the 4.5:1 of WCAG AA. For text on a gradient, compare with the colors at both ends of
   the text, and select the colors so that one of the two fits both ends for each height of the Sun.

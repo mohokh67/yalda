@@ -2,28 +2,37 @@ import Foundation
 import SkyReports
 import Testing
 
+/// In percent. USNO and the Sky Report give full percents, so a small difference can change the number by
+/// one. The project owner set no limit for the Illumination.
+private let illuminationLimit = 1
+
+/// In seconds. USNO and the Sky Report give full minutes, so a difference of some seconds can change the
+/// minute by one. The project owner set 2 minutes for all times, but the correction for the Full Moon is
+/// only 40 s, so that limit does not find an error in it.
+private let fullMoonLimit = 60.0
+
 @Suite struct IlluminationTests {
     /// USNO gives the Illumination at noon.
     @Test(arguments: USNODay.all)
     func agreesWithUSNO(usno: USNODay) throws {
         let moon = report(for: usno.place, at: usno.noon).moon
-        #expect(abs(moon.illumination - usno.illumination) <= 1)
+        #expect(abs(moon.illumination - usno.illumination) <= illuminationLimit)
     }
 
     /// The Illumination in Sydney is 52% at noon on 22 June and 62% at noon on 23 June.
     @Test func ofTodayIsTheOneAtThePresentMoment() throws {
         let (day, nextDay) = (try USNODay.at("Sydney", "2026-06-22"), try USNODay.at("Sydney", "2026-06-23"))
         let moon = report(for: day.place, at: try day.time("23:59")).moon
-        #expect(abs(moon.illumination - (day.illumination + nextDay.illumination) / 2) <= 1)
+        #expect(abs(moon.illumination - (day.illumination + nextDay.illumination) / 2) <= illuminationLimit)
     }
 
     @Test(arguments: ["00:00", "23:59"])
-    func ofAnOtherDayIsTheOneAtNoon(clock: String) throws {
+    func ofAnotherDayIsTheOneAtNoon(clock: String) throws {
         let day = try USNODay.at("Sydney", "2026-06-22")
         let moon = SkyReport(
             place: day.place, day: try day.time(clock), now: day.noon - 24 * 3600, phoneTimeZone: phoneTimeZone
         ).moon
-        #expect(abs(moon.illumination - day.illumination) <= 1)
+        #expect(abs(moon.illumination - day.illumination) <= illuminationLimit)
     }
 }
 
@@ -36,7 +45,7 @@ import Testing
     /// `clocks` shows midnight a short time before or after the moment that USNO gives.
     @Test(arguments: MoonPhaseMoment.all)
     func theDayWithTheMomentHasItsName(usno: MoonPhaseMoment) throws {
-        let phase = try #require(phases[usno.phase])
+        let phase = try #require(phasesByUSNOName[usno.phase])
         func phaseOfTheDay(thatStartsAt midnight: Date) throws -> SkyReport.Moon.Phase {
             let secondsOfTheDay = Int(midnight.timeIntervalSince1970) % (24 * 3600)
             let clocks = try #require(TimeZone(secondsFromGMT: (secondsOfTheDay < 12 * 3600 ? 0 : 24 * 3600) - secondsOfTheDay))
@@ -59,7 +68,7 @@ import Testing
     @Test(arguments: USNODay.all)
     func theAngleAgreesWithTheIlluminationOfUSNO(usno: USNODay) throws {
         let angle = report(for: usno.place, at: usno.noon).moon.phaseAngle
-        #expect(abs((1 - cos(angle * .pi / 180)) / 2 * 100 - Double(usno.illumination)) <= 1)
+        #expect(abs((1 - cos(angle * .pi / 180)) / 2 * 100 - Double(usno.illumination)) <= Double(illuminationLimit))
     }
 
     /// The Moon is lit on one side before the Full Moon and on the other side after it.
@@ -67,7 +76,7 @@ import Testing
     func theAngleIsFrom0To180BeforeAFullMoonAndFrom180To360AfterIt(usno: MoonPhaseMoment) throws {
         let time = try usno.time(offset: 0)
         let (dayBefore, dayAfter) = (angle(at: time - 24 * 3600), angle(at: time + 24 * 3600))
-        switch try #require(phases[usno.phase]) {
+        switch try #require(phasesByUSNOName[usno.phase]) {
         case .newMoon: #expect(330 < dayBefore && dayBefore < 360 && 0 < dayAfter && dayAfter < 30)
         case .firstQuarter: #expect(60 < dayBefore && dayBefore < 90 && 90 < dayAfter && dayAfter < 120)
         case .fullMoon: #expect(150 < dayBefore && dayBefore < 180 && 180 < dayAfter && dayAfter < 210)
@@ -92,7 +101,7 @@ import Testing
         let (noPlace, london) = (report(for: nil, at: usno.noon).moon, report(for: usno.place, at: usno.noon).moon)
         #expect(noPlace.phase == usno.phase)
         #expect(noPlace.phaseAngle == london.phaseAngle)
-        #expect(abs(noPlace.illumination - usno.illumination) <= 1)
+        #expect(abs(noPlace.illumination - usno.illumination) <= illuminationLimit)
         #expect(noPlace.nextFullMoon == london.nextFullMoon)
         #expect(!noPlace.isUpsideDown)
         #expect(london.riseAndSet != nil && noPlace.riseAndSet == nil)
@@ -120,7 +129,7 @@ import Testing
         let fullMoon = try usno.time(offset: 0)
         for now in [fullMoon - 25 * 24 * 3600, fullMoon - 3600] {
             let next = report(for: nil, at: now).moon.nextFullMoon
-            #expect(abs(next.timeIntervalSince(fullMoon)) <= 60)
+            #expect(abs(next.timeIntervalSince(fullMoon)) <= fullMoonLimit)
         }
     }
 
@@ -130,7 +139,7 @@ import Testing
         let place = try TestCases.place(named: place)
         let (first, second) = (try Self.fullMoon("2026-05-01"), try Self.fullMoon("2026-05-31"))
         for (now, fullMoon) in [(first - 120, first), (first + 120, second)] {
-            #expect(abs(report(for: place, at: now).moon.nextFullMoon.timeIntervalSince(fullMoon)) <= 60)
+            #expect(abs(report(for: place, at: now).moon.nextFullMoon.timeIntervalSince(fullMoon)) <= fullMoonLimit)
         }
     }
 
@@ -144,11 +153,11 @@ import Testing
 
     /// The present moment has no meaning for that day.
     @Test(arguments: ["2025-12-30T12:00:00Z", "2026-05-02T12:00:00Z"])
-    func ofAnOtherDayIsTheFirstOneAfterTheStartOfThatDay(now: String) throws {
+    func ofAnotherDayIsTheFirstOneAfterTheStartOfThatDay(now: String) throws {
         let first = try Self.fullMoon("2026-05-01")
         let report = SkyReport(place: nil, day: first + 5 * 3600, now: try instant(now), phoneTimeZone: phoneTimeZone)
         #expect(report.moon.phase == .fullMoon)
-        #expect(abs(report.moon.nextFullMoon.timeIntervalSince(first)) <= 60)
+        #expect(abs(report.moon.nextFullMoon.timeIntervalSince(first)) <= fullMoonLimit)
     }
 
     private static func fullMoon(_ date: String) throws -> Date {

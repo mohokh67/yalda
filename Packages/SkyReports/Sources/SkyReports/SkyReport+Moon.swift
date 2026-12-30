@@ -47,7 +47,7 @@ extension SkyReport {
 extension SkyReport.Moon {
     init(place: Place?, calendar: Calendar, day: DateInterval, now: Date, isToday: Bool) {
         let next = MoonPhases.quarter(after: day.start)
-        phase = next.time < day.end ? next.quarter.phase : next.quarter.phaseBefore
+        phase = next.time < day.end ? next.quarter.phases.onItsDay : next.quarter.phases.before
 
         let light = MoonPhases.light(at: isToday ? now : calendar.noon(of: day.start))
         illumination = Int((light.illumination * 100).rounded())
@@ -69,7 +69,7 @@ private extension SkyReport.Moon.RiseAndSet {
     init(calculator: MoonCalculator, calendar: Calendar, day: DateInterval) {
         // All events of the day, and the ones after it until there is a Moonrise and a Moonset.
         var events: [HorizonCrossing] = []
-        // The search starts one day earlier, so that it goes through a highest or lowest point before the day starts.
+        // The search starts one day early, because its first half day can miss events.
         for crossing in calculator.horizonCrossings(from: day.start - 24 * 3600) {
             // In full minutes, as the user sees them.
             let event = HorizonCrossing(isRise: crossing.isRise, time: calendar.nearestMinute(to: crossing.time))
@@ -77,8 +77,8 @@ private extension SkyReport.Moon.RiseAndSet {
             if event.time >= day.end, events.contains(where: { $0.isRise }), events.contains(where: { !$0.isRise }) { break }
         }
 
-        // North of about 61° or south of it, a day can have two Moonrises or two Moonsets. The Moon is up
-        // between the first Moonrise and the last Moonset.
+        // North of about 61° N and south of about 61° S, a day can have two Moonrises or two Moonsets. The
+        // Moon is up between the first Moonrise and the last Moonset.
         func event(isRise: Bool) -> SkyReport.Moon.Event {
             let times = events.filter { $0.isRise == isRise }.map(\.time)
             let timesOnThisDay = times.filter { $0 < day.end }
@@ -95,22 +95,13 @@ private extension SkyReport.Moon.RiseAndSet {
 }
 
 private extension MoonQuarter {
-    var phase: SkyReport.Moon.Phase {
+    /// The name of the day with this moment, and of the days before it.
+    var phases: (onItsDay: SkyReport.Moon.Phase, before: SkyReport.Moon.Phase) {
         switch self {
-        case .newMoon: .newMoon
-        case .firstQuarter: .firstQuarter
-        case .fullMoon: .fullMoon
-        case .lastQuarter: .lastQuarter
-        }
-    }
-
-    /// The name of the days before this moment.
-    var phaseBefore: SkyReport.Moon.Phase {
-        switch self {
-        case .newMoon: .waningCrescent
-        case .firstQuarter: .waxingCrescent
-        case .fullMoon: .waxingGibbous
-        case .lastQuarter: .waningGibbous
+        case .newMoon: (.newMoon, .waningCrescent)
+        case .firstQuarter: (.firstQuarter, .waxingCrescent)
+        case .fullMoon: (.fullMoon, .waxingGibbous)
+        case .lastQuarter: (.lastQuarter, .waningGibbous)
         }
     }
 }

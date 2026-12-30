@@ -5,16 +5,18 @@ protocol BodyCalculator {
     /// The altitude at a rise and at a set.
     static var altitudeAtHorizon: Double { get }
 
-    /// The height in degrees. It is negative below the horizon.
+    /// The height in degrees, of the center or of the top edge. It is negative below the horizon.
     func altitude(at date: Date) -> Double
 
-    /// The next moment when the altitude is the highest or the lowest one of the day.
+    /// The next moment when the altitude is the highest or the lowest one of the day. It can be `start`
+    /// itself when that moment was only a short time before.
     func turningPoint(isHighest: Bool, after start: Date) -> Date
 }
 
 extension BodyCalculator {
     /// The moments when the top edge crosses the horizon, in time order. There is no last one: also at
-    /// the poles, the Sun rises and sets each year, and the Moon each month.
+    /// the poles, the Sun rises and sets each year, and the Moon each month. Start one day early, as for
+    /// `halfDays`.
     func horizonCrossings(from start: Date) -> some Sequence<HorizonCrossing> {
         halfDays(from: start).lazy.compactMap { half in
             crossing(of: Self.altitudeAtHorizon, in: half).map {
@@ -29,6 +31,9 @@ extension BodyCalculator {
     /// In a half day, the Sun or the Moon crosses each height one time or not at all. The search of
     /// Astronomy Engine does not use these points. Near the poles, it can miss two crossings that are
     /// less than about 2 hours apart.
+    ///
+    /// Start one day before the time that you need. The first half day can go across a highest or a lowest
+    /// point of the Moon, and then it can miss two crossings.
     func halfDays(from start: Date) -> some Sequence<HalfDay> {
         let isRising = turningPoint(isHighest: true, after: start) < turningPoint(isHighest: false, after: start)
         return sequence(state: (HalfDay.Point(start, altitude(at: start)), isRising)) { state in

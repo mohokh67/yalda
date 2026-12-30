@@ -31,6 +31,9 @@
     "%lld min" : {
       "comment" : "A length of time that is shorter than one hour, in minutes"
     },
+    "%lld%% lit" : {
+      "comment" : "The percentage of the visible face of the Moon that has light"
+    },
     "Add a place" : {
       "comment" : "A button, and the title of the search screen"
     },
@@ -149,7 +152,7 @@
       "comment" : "Daylight is as long as on the day before"
     },
     "None today" : {
-      "comment" : "In the place of the time, on a day with no Sunrise or no Sunset"
+      "comment" : "In the place of the time, on a day with no Sunrise, Sunset, Moonrise or Moonset"
     },
     "None, because the Sun stays too high" : {
       "comment" : "In the place of the times, when a period such as Blue Hour does not occur"
@@ -225,9 +228,6 @@
     },
     "Yalda needs the internet to find a place. Check your connection, then try again." : {
       "comment" : "Below \"Search isn't available\""
-    },
-    "%lld%% lit" : {
-      "comment" : "The percentage of the visible face of the Moon that has light"
     }
   },
   "version" : "1.0"

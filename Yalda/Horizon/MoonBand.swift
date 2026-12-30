@@ -21,15 +21,14 @@ struct MoonBand: View {
                 }
                 NextTime(name: "Next Full Moon", time: moon.nextFullMoon, alignment: .leading)
             }
+            // Next to the picture, a long date needs two lines. Without this, its end can be cut off.
+            .fixedSize(horizontal: false, vertical: true)
         }
         .foregroundStyle(.white)
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, HorizonScreen.sideMargin)
         .padding(.vertical, 28)
-        .background(LinearGradient(
-            colors: (sky.isDarkMode ? [RGB(0x0A1024), RGB(0x141D3C)] : [RGB(0x16204A), RGB(0x34457C)]).map(\.color),
-            startPoint: .top, endPoint: .bottom
-        ))
+        .background(LinearGradient(colors: sky.moonBand.map(\.color), startPoint: .top, endPoint: .bottom))
     }
 }
 
@@ -102,8 +101,6 @@ private struct NextTime: View {
 private struct MoonriseAndMoonset: View {
     let riseAndSet: SkyReport.Moon.RiseAndSet
 
-    @Environment(\.dynamicTypeSize) private var textSize
-
     var body: some View {
         switch riseAndSet {
         case .risesOrSets(let moonrise, let moonset):
@@ -119,24 +116,11 @@ private struct MoonriseAndMoonset: View {
     }
 
     private func row(_ name: LocalizedStringKey, _ event: SkyReport.Moon.Event) -> some View {
-        let layout = textSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 1))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 12))
-        return VStack(alignment: .leading, spacing: 1) {
-            layout {
-                ZStack(alignment: .leading) {
-                    // Both names have the width of the longer one, so the times are in one column.
-                    Text("Moonrise").hidden()
-                    Text("Moonset").hidden()
-                    Text(name)
-                }
-                .font(.subheadline)
-                switch event {
-                case .onThisDay(let time):
-                    Text(time, format: .dateTime.hour().minute()).font(.headline).monospacedDigit()
-                case .notOnThisDay:
-                    Text("None today").font(.headline)
-                }
+        VStack(alignment: .leading, spacing: 1) {
+            // On a small screen or with large text, the time goes below the name.
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .firstTextBaseline, spacing: 12) { nameAndTime(name, event) }
+                VStack(alignment: .leading, spacing: 1) { nameAndTime(name, event) }
             }
             if case .notOnThisDay(let time) = event {
                 Text("Next: \(time, format: .moonDate)")
@@ -145,6 +129,23 @@ private struct MoonriseAndMoonset: View {
             }
         }
         .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder
+    private func nameAndTime(_ name: LocalizedStringKey, _ event: SkyReport.Moon.Event) -> some View {
+        ZStack(alignment: .leading) {
+            // Both names have the width of the longer one, so the times are in one column.
+            Text("Moonrise").hidden()
+            Text("Moonset").hidden()
+            Text(name)
+        }
+        .font(.subheadline)
+        switch event {
+        case .onThisDay(let time):
+            Text(time, format: .dateTime.hour().minute()).font(.headline).monospacedDigit()
+        case .notOnThisDay:
+            Text("None today").font(.headline)
+        }
     }
 
     private func allDay(_ text: LocalizedStringKey, next name: LocalizedStringKey, _ time: Date) -> some View {
