@@ -16,6 +16,12 @@ public struct SkyReport: Equatable, Sendable {
     /// `nil` when there is no Place.
     public let sun: Sun?
     public let moon: Moon
+    /// The first moment when a report for that moment has a different Next Event or a different day. It is the
+    /// time of the Next Event, or midnight if that is earlier. `nil` when the day is not Today, because such a
+    /// report has no present moment.
+    public var outOfDateAt: Date? {
+        isToday ? min(sun?.nextEvent?.time ?? day.end, day.end) : nil
+    }
     let place: Place?
     /// An event that comes up is after this moment. For Today it is the present moment, and for another
     /// day it is just before the start of the day, so that an event at 00:00 is also on the day.
@@ -58,6 +64,13 @@ public struct SkyReport: Equatable, Sendable {
         /// The height of the Sun that gives the color of the sky, in degrees: the one at the present moment, or
         /// at noon when the day is not Today.
         public let skyAltitude: Double
+        /// The same for a picture that stays until the Next Event: the lowest height of this day when the Sun is
+        /// down, and the highest one when it is up. On a Polar Night, it is also the highest one, because the
+        /// Twilight around noon is the only light.
+        public var skyAltitudeUntilNextEvent: Double {
+            let heights = path.map(\.altitude)
+            return nextEvent?.kind == .sunrise && allDay == nil ? heights.min()! : heights.max()!
+        }
         /// Where the Sun is during the day, from midnight to midnight, in steps of about 10 minutes.
         public let path: [SunPosition]
     }

@@ -139,6 +139,8 @@ import Testing
 
 /// In Apia, 30 December 2011 does not exist.
 let apia = Place(name: "Apia", latitude: -13.83, longitude: -171.77, timeZone: TimeZone(identifier: "Pacific/Apia")!)
+/// In Santiago, 6 September 2026 starts at 01:00.
+let santiago = Place(name: "Santiago", latitude: -33.45, longitude: -70.67, timeZone: TimeZone(identifier: "America/Santiago")!)
 
 private func reportOfAnotherDay(_ usno: USNODay) -> SkyReport {
     SkyReport(place: usno.place, day: usno.noon, now: halfAYear(before: usno), phoneTimeZone: phoneTimeZone)

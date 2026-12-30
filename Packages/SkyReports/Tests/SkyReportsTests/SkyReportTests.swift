@@ -204,8 +204,6 @@ import Testing
 
     /// In Santiago, the clocks go forward at midnight, so this day starts at 01:00 and has 23 hours.
     @Test func afterSunsetItIsTomorrowAlsoOnADayWithNoMidnight() throws {
-        let clocks = try #require(TimeZone(identifier: "America/Santiago"))
-        let santiago = Place(name: "Santiago", latitude: -33.45, longitude: -70.67, timeZone: clocks)
         let evening = report(for: santiago, at: try instant("2026-09-07T01:00:00Z"))
         #expect(evening.day.duration == 23 * 3600)
         #expect(evening.sun?.nextEvent?.daysFromToday == 1)
@@ -513,6 +511,21 @@ import Testing
         let usno = try USNODay.at(place, "2026-06-21")
         let sun = try #require(report(for: usno.place, at: usno.noon).sun)
         #expect(abs(try #require(sun.path.map(\.altitude).max()) - altitude) <= altitudeLimit)
+    }
+
+    /// On a Solstice, the lowest point is 90° minus the distance to latitude 23.44° on the other side of the Earth.
+    @Test(arguments: [
+        ("London", "2026-06-21", "00:30", -15.05), ("London", "2026-06-21", "12:00", 61.93),
+        ("London", "2026-06-21", "23:30", -15.05),
+        // On a Polar Night and a day with Midnight Sun, it is the highest point, also at midnight.
+        ("Tromsø", "2026-12-21", "00:00", -3.09), ("Tromsø", "2026-06-21", "00:00", 43.79),
+    ])
+    func theSkyUntilTheNextEventIsTheMiddleOfTheDayOrOfTheNight(
+        place: String, date: String, clock: String, altitude: Double
+    ) throws {
+        let usno = try USNODay.at(place, date)
+        let sun = try #require(report(for: usno.place, at: usno.time(clock)).sun)
+        #expect(abs(sun.skyAltitudeUntilNextEvent - altitude) <= altitudeLimit)
     }
 }
 
