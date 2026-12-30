@@ -1,0 +1,358 @@
+[
+ {
+  "place": "Dallas",
+  "date": "2024-04-08",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     -96.797,
+     32.7767
+    ],
+    "height": "0m",
+    "type": "Point"
+   },
+   "properties": {
+    "day": 8,
+    "delta_t": "72.8s",
+    "description": "Sun in Total Eclipse at this Location",
+    "duration": "2h 39m 21.0s",
+    "duration_of_totality": "3m 52.6s",
+    "event": "Solar Eclipse of 2024 April 08",
+    "local_data": [
+     {
+      "altitude": "60.6",
+      "azimuth": "145.3",
+      "day": "8",
+      "phenomenon": "Eclipse Begins",
+      "position_angle": "226.2",
+      "time": "17:23:14.6",
+      "vertex_angle": "255.4"
+     },
+     {
+      "altitude": "64.7",
+      "azimuth": "186.9",
+      "day": "8",
+      "phenomenon": "Totality Begins",
+      "position_angle": "19.1",
+      "time": "18:40:37.6",
+      "vertex_angle": "13.7"
+     },
+     {
+      "altitude": "64.6",
+      "azimuth": "188.0",
+      "day": "8",
+      "phenomenon": "Maximum Eclipse",
+      "time": "18:42:32.9"
+     },
+     {
+      "altitude": "64.6",
+      "azimuth": "189.1",
+      "day": "8",
+      "phenomenon": "Totality Ends",
+      "position_angle": "255.5",
+      "time": "18:44:30.2",
+      "vertex_angle": "248.2"
+     },
+     {
+      "altitude": "56.8",
+      "azimuth": "226.0",
+      "day": "8",
+      "phenomenon": "Eclipse Ends",
+      "position_angle": "49.2",
+      "time": "20:02:35.6",
+      "vertex_angle": "11.8"
+     }
+    ],
+    "magnitude": "1.015",
+    "month": 4,
+    "obscuration": "100.0%",
+    "year": 2024
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Albuquerque",
+  "date": "2023-10-14",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     -106.6504,
+     35.0844
+    ],
+    "height": "0m",
+    "type": "Point"
+   },
+   "properties": {
+    "day": 14,
+    "delta_t": "72.5s",
+    "description": "Sun in Annular Eclipse at this Location",
+    "duration": "2h 56m 09.9s",
+    "duration_of_annularity": "4m 47.0s",
+    "event": "Solar Eclipse of 2023 Oct. 14",
+    "local_data": [
+     {
+      "altitude": "22.6",
+      "azimuth": "118.8",
+      "day": "14",
+      "phenomenon": "Eclipse Begins",
+      "position_angle": "310.9",
+      "time": "15:13:13.5",
+      "vertex_angle": "357.4"
+     },
+     {
+      "altitude": "35.8",
+      "azimuth": "136.2",
+      "day": "14",
+      "phenomenon": "Annularity Begins",
+      "position_angle": "139.4",
+      "time": "16:34:31.7",
+      "vertex_angle": "174.4"
+     },
+     {
+      "altitude": "36.1",
+      "azimuth": "136.8",
+      "day": "14",
+      "phenomenon": "Maximum Eclipse",
+      "time": "16:36:54.2"
+     },
+     {
+      "altitude": "36.5",
+      "azimuth": "137.5",
+      "day": "14",
+      "phenomenon": "Annularity Ends",
+      "position_angle": "306.0",
+      "time": "16:39:18.7",
+      "vertex_angle": "340.1"
+     },
+     {
+      "altitude": "45.5",
+      "azimuth": "164.7",
+      "day": "14",
+      "phenomenon": "Eclipse Ends",
+      "position_angle": "133.9",
+      "time": "18:09:23.4",
+      "vertex_angle": "146.8"
+     }
+    ],
+    "magnitude": "0.970",
+    "month": 10,
+    "obscuration": "89.7%",
+    "year": 2023
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Palma",
+  "date": "2026-08-12",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     2.6502,
+     39.5696
+    ],
+    "height": "0m",
+    "type": "Point"
+   },
+   "properties": {
+    "day": 12,
+    "delta_t": "74.0s",
+    "description": "Sun in Total Eclipse at this Location",
+    "duration": "1h 11m 20.9s",
+    "duration_of_totality": "1m 38.0s",
+    "event": "Solar Eclipse of 2026 Aug. 12",
+    "local_data": [
+     {
+      "altitude": "12.5",
+      "azimuth": "279.0",
+      "day": "12",
+      "phenomenon": "Eclipse Begins",
+      "position_angle": "298.0",
+      "time": "17:38:01.0",
+      "vertex_angle": "246.1"
+     },
+     {
+      "altitude": "2.5",
+      "azimuth": "287.2",
+      "day": "12",
+      "phenomenon": "Totality Begins",
+      "position_angle": "114.4",
+      "time": "18:31:00.8",
+      "vertex_angle": "64.7"
+     },
+     {
+      "altitude": "2.4",
+      "azimuth": "287.3",
+      "day": "12",
+      "phenomenon": "Maximum Eclipse",
+      "time": "18:31:48.9"
+     },
+     {
+      "altitude": "2.2",
+      "azimuth": "287.4",
+      "day": "12",
+      "phenomenon": "Totality Ends",
+      "position_angle": "299.6",
+      "time": "18:32:38.9",
+      "vertex_angle": "250.1"
+     },
+     {
+      "altitude": "----",
+      "azimuth": "290.1",
+      "day": "12",
+      "phenomenon": "Sunset",
+      "time": "18:49"
+     }
+    ],
+    "magnitude": "1.015",
+    "month": 8,
+    "obscuration": "100.0%",
+    "year": 2026
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Rome",
+  "date": "2026-08-12",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     12.4964,
+     41.9028
+    ],
+    "height": "0m",
+    "type": "Point"
+   },
+   "properties": {
+    "day": 12,
+    "delta_t": "74.0s",
+    "description": "Sun in Partial Eclipse at this Location",
+    "duration": "0h 41m 53.7s",
+    "event": "Solar Eclipse of 2026 Aug. 12",
+    "local_data": [
+     {
+      "altitude": "6.6",
+      "azimuth": "284.0",
+      "day": "12",
+      "phenomenon": "Eclipse Begins",
+      "position_angle": "293.5",
+      "time": "17:32:43.9",
+      "vertex_angle": "245.1"
+     },
+     {
+      "altitude": "----",
+      "azimuth": "290.9",
+      "day": "12",
+      "phenomenon": "Sunset",
+      "time": "18:15"
+     }
+    ],
+    "magnitude": "0.959",
+    "month": 8,
+    "obscuration": "95.5%",
+    "year": 2026
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Kiruna",
+  "date": "2011-01-04",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     20.2253,
+     67.8558
+    ],
+    "height": "0m",
+    "type": "Point"
+   },
+   "properties": {
+    "day": 4,
+    "delta_t": "66.3s",
+    "description": "Sun in Partial Eclipse at this Location",
+    "duration": "0h 02m 56.0s",
+    "event": "Solar Eclipse of 2011 Jan. 04",
+    "local_data": [
+     {
+      "altitude": "----",
+      "azimuth": "171.7",
+      "day": "4",
+      "phenomenon": "Sunrise",
+      "time": "10:08"
+     },
+     {
+      "altitude": "-0.8",
+      "azimuth": "172.4",
+      "day": "4",
+      "phenomenon": "Eclipse Ends",
+      "position_angle": "70.7",
+      "time": "10:10:44.7",
+      "vertex_angle": "73.9"
+     }
+    ],
+    "magnitude": "0.855",
+    "month": 1,
+    "obscuration": "79.5%",
+    "year": 2011
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Srednekolymsk",
+  "date": "2019-01-06",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     153.7,
+     67.45
+    ],
+    "height": "0m",
+    "type": "Point"
+   },
+   "properties": {
+    "day": 6,
+    "delta_t": "70.1s",
+    "description": "Sun in Partial Eclipse at this Location",
+    "event": "Solar Eclipse of 2019 Jan. 06",
+    "local_data": [
+     {
+      "altitude": "----",
+      "azimuth": "164.8",
+      "day": "6",
+      "phenomenon": "Sunrise",
+      "time": "00:45"
+     },
+     {
+      "altitude": "-0.0",
+      "azimuth": "177.9",
+      "day": "6",
+      "phenomenon": "Maximum Eclipse",
+      "time": "01:41:33.7"
+     },
+     {
+      "altitude": "----",
+      "azimuth": "195.3",
+      "day": "6",
+      "phenomenon": "Sunset",
+      "time": "02:57"
+     }
+    ],
+    "magnitude": "0.715",
+    "month": 1,
+    "obscuration": "62.0%",
+    "year": 2019
+   },
+   "type": "Feature"
+  }
+ }
+]
