@@ -22,6 +22,9 @@
     "%@%lld s" : {
       "comment" : "The change of Daylight in seconds. The first value is + or −"
     },
+    "%@, %@" : {
+      "comment" : "VoiceOver reads this for a period on a different day. The first value is the times, the second is \"on the next day\" or \"on the day before\""
+    },
     "%lld h %lld min" : {
       "comment" : "A length of time in hours and minutes, such as the length of Daylight"
     },
@@ -38,7 +41,7 @@
       "comment" : "In the place of the times, when a period such as Golden Hour goes on all day"
     },
     "Astronomical" : {
-      "comment" : "The third stage of Twilight. The title above it is \"Twilight\""
+      "comment" : "The third stage of Twilight. In the list, the title above it is \"Twilight\". In the picture of the Sun, it is a label with no title"
     },
     "Blue Hour" : {
       "comment" : "The time before the morning Golden Hour and after the evening Golden Hour"
@@ -47,13 +50,13 @@
       "comment" : "The hint in the search field"
     },
     "Civil" : {
-      "comment" : "The first stage of Twilight. The title above it is \"Twilight\""
+      "comment" : "The first stage of Twilight. In the list, the title above it is \"Twilight\". In the picture of the Sun, it is a label with no title"
     },
     "Daylight" : {
       "comment" : "The length of time from Sunrise to Sunset"
     },
     "Evening" : {
-      "comment" : "The title of the column with the periods in the evening"
+      "comment" : "The title of the periods in the evening. It is above a column, or above one period when the text is very large"
     },
     "Evening, %@" : {
       "comment" : "VoiceOver reads this for a period in the evening. The value is a period, such as \"from 17:26 to 18:30\", or the reason why there is none"
@@ -80,13 +83,13 @@
       "comment" : "The time until Sunrise or Sunset. The value is a length of time, such as 3 h 50 min"
     },
     "Morning" : {
-      "comment" : "The title of the column with the periods in the morning"
+      "comment" : "The title of the periods in the morning. It is above a column, or above one period when the text is very large"
     },
     "Morning, %@" : {
       "comment" : "VoiceOver reads this for a period in the morning. The value is a period, such as \"from 05:48 to 06:53\", or the reason why there is none"
     },
     "Nautical" : {
-      "comment" : "The second stage of Twilight. The title above it is \"Twilight\""
+      "comment" : "The second stage of Twilight. In the list, the title above it is \"Twilight\". In the picture of the Sun, it is a label with no title"
     },
     "Next Event" : {
       "comment" : "VoiceOver reads this after the Sunrise or the Sunset that is highlighted, because it is the next one"
@@ -114,6 +117,12 @@
     },
     "None, because the Sun stays too low" : {
       "comment" : "In the place of the times, when a period such as Golden Hour does not occur"
+    },
+    "on the day before" : {
+      "comment" : "Below the times of a period, when all of it is before midnight on the day before. VoiceOver reads it after the times"
+    },
+    "on the next day" : {
+      "comment" : "Below the times of a period, when all of it is after midnight on the next day. VoiceOver reads it after the times"
     },
     "One period, from morning to evening" : {
       "comment" : "Below the times of a period such as Golden Hour, when it does not stop at noon"

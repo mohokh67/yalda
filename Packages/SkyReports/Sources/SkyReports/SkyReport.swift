@@ -68,13 +68,21 @@ public struct SkyReport: Equatable, Sendable {
         public let timeLeft: TimeInterval
     }
 
+    /// The lowest height of the center of the Sun in each stage of Twilight, in degrees.
+    public enum TwilightDepth {
+        public static let civil = -6.0
+        public static let nautical = -12.0
+        public static let astronomical = -18.0
+    }
+
     /// When the center of the Sun is at the heights of one kind of light, for example Golden Hour.
     ///
     /// For these periods, the day goes from the lowest point of the Sun in the night before to its
     /// lowest point in the night after. So it has one morning and one evening, and an evening that
     /// goes on after midnight stays with the day on which it started.
     public enum LightPeriods: Equatable, Sendable {
-        /// One of them can be `nil`, because the Sun does not go low enough in that night.
+        /// One of them can be `nil`, because the Sun does not go low enough in that night. Only less
+        /// than about 50 km from a pole, the reason can also be that it does not go high enough.
         case morningAndEvening(morning: Period?, evening: Period?)
         /// One period around noon, because the Sun does not go higher. It can have a Sunrise and a Sunset in it.
         case unbroken(Period)
@@ -95,6 +103,13 @@ public struct SkyReport: Equatable, Sendable {
         public let end: Date?
         /// In seconds. When the period goes on all night, it is the part before or after the lowest point of the Sun.
         public let duration: TimeInterval
+        /// Set when no part of the period is on the calendar day of the report. Show it, because the
+        /// times look like times of this day. In London, the evening of 21 May gets fully dark at 00:36.
+        public let otherDay: OtherDay?
+    }
+
+    public enum OtherDay: Sendable {
+        case dayBefore, nextDay
     }
 
     public struct SunPosition: Equatable, Sendable {
@@ -169,15 +184,16 @@ private extension SkyReport.Sun {
         )
         func periods(_ heights: Range<Double>) -> SkyReport.LightPeriods {
             SkyReport.LightPeriods(
-                heights: heights, morning: halfDays[0], evening: halfDays[1], calculator: calculator, calendar: calendar
+                heights: heights, morning: halfDays[0], evening: halfDays[1], day: day, calculator: calculator, calendar: calendar
             )
         }
+        typealias Depth = SkyReport.TwilightDepth
         goldenHour = periods(-4..<6)
-        blueHour = periods(-6 ..< -4)
-        civilTwilight = periods(-6..<SunCalculator.horizon)
-        nauticalTwilight = periods(-12 ..< -6)
-        astronomicalTwilight = periods(-18 ..< -12)
-        fullDarkness = periods(-90 ..< -18)
+        blueHour = periods(Depth.civil ..< -4)
+        civilTwilight = periods(Depth.civil..<SunCalculator.altitudeAtSunrise)
+        nauticalTwilight = periods(Depth.nautical..<Depth.civil)
+        astronomicalTwilight = periods(Depth.astronomical..<Depth.nautical)
+        fullDarkness = periods(-90..<Depth.astronomical)
 
         self.now = calculator.position(at: now)
         let steps = 144
@@ -187,17 +203,28 @@ private extension SkyReport.Sun {
 
 private extension SkyReport.LightPeriods {
     /// - Parameter heights: The heights of the center of the Sun in degrees, as in `GLOSSARY.md`.
-    init(heights: Range<Double>, morning: HalfDay, evening: HalfDay, calculator: SunCalculator, calendar: Calendar) {
+    init(
+        heights: Range<Double>, morning: HalfDay, evening: HalfDay, day: DateInterval,
+        calculator: SunCalculator, calendar: Calendar
+    ) {
         func period(from start: Date, to end: Date) -> SkyReport.Period {
             let (firstMinute, lastMinute) = (calendar.nearestMinute(to: start), calendar.nearestMinute(to: end))
+            let otherDay: SkyReport.OtherDay? = if lastMinute < day.start {
+                .dayBefore
+            } else if firstMinute >= day.end {
+                .nextDay
+            } else {
+                nil
+            }
             return SkyReport.Period(
                 start: start == morning.start.time ? nil : firstMinute,
                 end: end == evening.end.time ? nil : lastMinute,
-                duration: lastMinute.timeIntervalSince(firstMinute)
+                duration: lastMinute.timeIntervalSince(firstMinute),
+                otherDay: otherDay
             )
         }
 
-        switch (calculator.time(in: heights, of: morning), calculator.time(in: heights, of: evening)) {
+        switch (calculator.interval(in: heights, of: morning), calculator.interval(in: heights, of: evening)) {
         case let (morningTime?, eveningTime?) where heights.contains(morning.end.altitude):
             self = .unbroken(period(from: morningTime.start, to: eveningTime.end))
         case (nil, nil):

@@ -29,14 +29,15 @@ struct USNODay: Sendable, CustomTestStringConvertible {
     }
 
     /// `nil` when the event does not occur on this day.
-    var sunrise: Date? { time(of: "Rise") }
+    var sunrise: Date? { times(of: "Rise").first }
     /// A day can have two Sunsets. This is the one in the evening.
     var sunset: Date? { sunsets.last }
-    var sunsets: [Date] { events.filter { $0.name == "Set" }.map(\.time) }
+    var sunsets: [Date] { times(of: "Set") }
     /// The center of the Sun is 6° below the horizon.
-    var civilTwilightBegins: Date? { time(of: "Begin Civil Twilight") }
+    var civilTwilightBegins: [Date] { times(of: "Begin Civil Twilight") }
+    var civilTwilightEnds: [Date] { times(of: "End Civil Twilight") }
     /// The Sun is at its highest point.
-    var upperTransit: Date? { time(of: "Upper Transit") }
+    var upperTransit: Date? { times(of: "Upper Transit").first }
 
     /// How long the Sun is up between the first and the last minute of the day, in seconds.
     let daylight: TimeInterval
@@ -86,10 +87,9 @@ struct USNODay: Sendable, CustomTestStringConvertible {
         try Date("\(date)T\(clock):00Z", strategy: .iso8601).addingTimeInterval(-offset * 3600)
     }
 
-    private func time(of event: String) -> Date? {
-        events.first { $0.name == event }?.time
+    private func times(of event: String) -> [Date] {
+        events.filter { $0.name == event }.map(\.time)
     }
-
 }
 
 /// The change of Daylight from the day before, from the saved sunrise-sunset.org values.
@@ -147,8 +147,10 @@ struct TestCases: Decodable {
     private let shortDaysAndNights: Group
     private let lightPeriods: Group
 
+    private static let saved = Result { try read("test-cases.json", as: TestCases.self) }
+
     static func place(named name: String) throws -> SkyReports.Place {
-        let cases = try read("test-cases.json", as: TestCases.self)
+        let cases = try saved.get()
         let places = cases.places + cases.shortDaysAndNights.places + cases.lightPeriods.places
         let place = try #require(places.first { $0.name == name })
         return SkyReports.Place(

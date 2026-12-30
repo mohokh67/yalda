@@ -78,16 +78,16 @@ struct ColorTable {
         self.rows = rows.map { ($0.altitude, $0.colors.map(RGB.init)) }
     }
 
+    /// A table with one color in each row.
+    init(_ rows: [(altitude: Double, color: RGB)]) {
+        self.rows = rows.map { ($0.altitude, [$0.color]) }
+    }
+
     func colors(at altitude: Double) -> [RGB] {
         guard let above = rows.first(where: { $0.altitude >= altitude }) else { return rows[rows.count - 1].colors }
         guard let below = rows.last(where: { $0.altitude < altitude }) else { return above.colors }
         let part = (altitude - below.altitude) / (above.altitude - below.altitude)
         return zip(below.colors, above.colors).map { $0.mixed(with: $1, by: part) }
-    }
-
-    /// A table with one color in each row.
-    init(_ rows: [(altitude: Double, color: RGB)]) {
-        self.rows = rows.map { ($0.altitude, [$0.color]) }
     }
 
     /// For a table with one color in each row.

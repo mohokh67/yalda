@@ -96,9 +96,13 @@ private struct DepthLabels: View {
     let center: CGFloat?
 
     /// The heights of the center of the Sun in degrees. The last one has no end, so its label is near its line.
-    private let stages: [(name: LocalizedStringKey, start: Double, end: Double)] = [
-        ("Civil", 0, -6), ("Nautical", -6, -12), ("Astronomical", -12, -18), ("Fully dark", -18, -30),
-    ]
+    private let stages: [(name: LocalizedStringKey, start: Double, end: Double)] = {
+        typealias Depth = SkyReport.TwilightDepth
+        return [
+            ("Civil", 0, Depth.civil), ("Nautical", Depth.civil, Depth.nautical),
+            ("Astronomical", Depth.nautical, Depth.astronomical), ("Fully dark", Depth.astronomical, -30),
+        ]
+    }()
 
     var body: some View {
         ForEach(stages.indices, id: \.self) { index in

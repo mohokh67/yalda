@@ -106,6 +106,9 @@ private struct LightRow: View {
             }
             if let text {
                 times(text)
+                if let otherDay = text.otherDay {
+                    Text(otherDay).font(.footnote)
+                }
             } else {
                 Text(whenTooHigh).font(.footnote)
             }
@@ -142,13 +145,22 @@ private struct MorningAndEvening<Morning: View, Evening: View>: View {
 /// The times of one period, such as "05:48 – 06:53".
 private struct PeriodText {
     let visible: String
-    /// With words in the place of the dash.
+    /// With words in the place of the dash, and with `otherDay`.
     let spoken: String
+    let otherDay: String?
 
     init(_ period: SkyReport.Period, in timeZone: TimeZone) {
         func time(_ date: Date) -> String {
             date.formatted(Date.FormatStyle(timeZone: timeZone).hour().minute())
         }
+        let otherDay: String? = switch period.otherDay {
+        case .dayBefore: String(localized: "on the day before")
+        case .nextDay: String(localized: "on the next day")
+        case nil: nil
+        }
+        self.otherDay = otherDay
+
+        let spoken: String
         switch (period.start, period.end) {
         case let (start?, end?):
             var calendar = Calendar.current
@@ -168,6 +180,7 @@ private struct PeriodText {
             visible = String(localized: "all day")
             spoken = visible
         }
+        self.spoken = otherDay.map { String(localized: "\(spoken), \($0)") } ?? spoken
     }
 }
 

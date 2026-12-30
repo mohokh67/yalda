@@ -12,14 +12,14 @@ struct SunCalculator {
     /// The height of the center of the Sun, in degrees, when its top edge is on the horizon. The top
     /// edge is 16′ above the center, and near the horizon the air lifts the Sun by 34′. USNO uses the
     /// same values.
-    static let horizon = -50.0 / 60
+    static let altitudeAtSunrise = -50.0 / 60
 
     /// The moments when the top edge of the Sun crosses the horizon, in time order. There is no
     /// last one: also at the poles, the Sun rises and sets each year.
     func horizonCrossings(from start: Date) -> some Sequence<HorizonCrossing> {
         halfDays(from: start).lazy.compactMap { half in
-            crossing(of: Self.horizon, in: half).map {
-                HorizonCrossing(kind: half.end.altitude >= Self.horizon ? .sunrise : .sunset, time: $0)
+            crossing(of: Self.altitudeAtSunrise, in: half).map {
+                HorizonCrossing(kind: half.end.altitude >= Self.altitudeAtSunrise ? .sunrise : .sunset, time: $0)
             }
         }
     }
@@ -42,7 +42,7 @@ struct SunCalculator {
     }
 
     /// The part of the half day when the center of the Sun is at one of these heights.
-    func time(in heights: Range<Double>, of half: HalfDay) -> DateInterval? {
+    func interval(in heights: Range<Double>, of half: HalfDay) -> DateInterval? {
         /// The limit that the Sun crosses near this end of the half day.
         func edge(at point: SkyReport.SunPosition) -> Date? {
             if heights.contains(point.altitude) { return point.time }
@@ -90,7 +90,7 @@ struct HorizonCrossing {
     let time: Date
 }
 
-/// A morning or an evening: the time between a lowest and a highest point of the Sun.
+/// A morning or an evening: the time between a lowest and a highest point of the Sun. The first one of a search can start later.
 struct HalfDay {
     let isMorning: Bool
     let start: SkyReport.SunPosition

@@ -388,15 +388,68 @@ import Testing
         #expect((evening != nil) == !isInTheMorning)
     }
 
+    @Test(arguments: USNODay.all)
+    func civilTwilightAgreesWithUSNO(usno: USNODay) throws {
+        let times = try civilTwilightTimes(around: usno)
+        let day = report(for: usno.place, at: usno.noon).day
+        func isEqual(_ times: [Date?], _ reference: [Date]) -> Bool {
+            let times = times.compactMap { $0 }.filter { day.start <= $0 && $0 < day.end }
+            return times.count == reference.count && zip(times, reference).allSatisfy(isClose)
+        }
+        #expect(isEqual(times.map(\.morningStart), usno.civilTwilightBegins))
+        #expect(isEqual(times.map(\.eveningEnd), usno.civilTwilightEnds))
+    }
+
     /// Twilight is the time before Sunrise and after Sunset, so the times on the screen must be equal.
     @Test(arguments: USNODay.all)
     func civilTwilightEndsAtSunriseAndStartsAtSunset(usno: USNODay) throws {
         let sun = try #require(report(for: usno.place, at: usno.noon).sun)
-        guard case .morningAndEvening(let morning, let evening) = sun.civilTwilight,
-              let sunrise = sun.sunrise, let sunset = sun.sunset, sunrise < sunset
-        else { return }
-        #expect(morning?.end == sunrise)
-        #expect(evening?.start == sunset)
+        let times = try civilTwilightTimes(around: usno)
+        if usno.sunrise != nil { #expect(times.map(\.morningEnd).contains(try #require(sun.sunrise))) }
+        if usno.sunset != nil { #expect(times.map(\.eveningStart).contains(try #require(sun.sunset))) }
+    }
+
+    /// Civil Twilight of the day before, this day and the day after. USNO gives the times of a calendar
+    /// day, and an evening can start or end after midnight.
+    private func civilTwilightTimes(around usno: USNODay) throws -> [SavedLight.Times] {
+        try [-1.0, 0, 1].map {
+            times(of: try #require(report(for: usno.place, at: usno.noon + $0 * 24 * 3600).sun).civilTwilight)
+        }
+    }
+
+    /// In London, the sky gets fully dark at 00:36 on 22 May. In Tromsø, the Sun sets at 00:13 on 27 July.
+    @Test(arguments: [("London", "2026-05-21", \.fullDarkness), ("Tromsø", "2026-07-26", \.civilTwilight)] as [(String, String, Light)])
+    func anEveningThatStartsAfterMidnightIsOnTheNextDay(place: String, date: String, light: Light) throws {
+        let usno = try USNODay.at(place, "2026-06-21")
+        let sun = try #require(report(for: usno.place, at: try instant("\(date)T12:00:00Z")).sun)
+        guard case .morningAndEvening(let morning?, let evening?) = sun[keyPath: light] else {
+            Issue.record("\(sun[keyPath: light])")
+            return
+        }
+        #expect(morning.otherDay == nil)
+        #expect(evening.otherDay == .nextDay)
+    }
+
+    /// In London, full darkness ends at 00:29 UTC on 21 May. That is 23:29 on 20 May where the clocks are one hour behind UTC.
+    @Test func aMorningThatEndsBeforeMidnightIsOnTheDayBefore() throws {
+        let place = try USNODay.at("London", "2026-06-21").place.with(timeZone: #require(TimeZone(secondsFromGMT: -3600)))
+        let sun = try #require(report(for: place, at: try instant("2026-05-21T12:00:00Z")).sun)
+        guard case .morningAndEvening(let morning?, _) = sun.fullDarkness else {
+            Issue.record("\(sun.fullDarkness)")
+            return
+        }
+        #expect(morning.otherDay == .dayBefore)
+    }
+
+    /// In Anchorage, Golden Hour is from 22:16 to 00:47.
+    @Test(arguments: [("London", "2026-12-21"), ("Anchorage", "2026-06-21")])
+    func aPeriodWithAPartOnThisDayIsNotOnAnOtherDay(place: String, date: String) throws {
+        guard case .morningAndEvening(let morning?, let evening?) = try periods(of: \.goldenHour, in: place, on: date) else {
+            Issue.record("Golden Hour occurs")
+            return
+        }
+        #expect(morning.otherDay == nil)
+        #expect(evening.otherDay == nil)
     }
 
     /// In Anchorage, the Blue Hour goes on all night. The lowest point of the Sun is 12 hours before
@@ -423,7 +476,7 @@ import Testing
     /// USNO rounds to the minute, and the Sun moves up to 0.25° in one minute.
     @Test(arguments: USNODay.all)
     func theSunIs6DegreesBelowTheHorizonWhenCivilTwilightBegins(usno: USNODay) throws {
-        guard let now = usno.civilTwilightBegins else { return }
+        guard let now = usno.civilTwilightBegins.first else { return }
         let sun = try #require(report(for: usno.place, at: now).sun)
         #expect(sun.now.time == now)
         #expect(abs(sun.now.altitude - -6) <= 0.25)
@@ -474,13 +527,18 @@ private func isClose(_ time: Date?, _ reference: Date?) -> Bool {
 }
 
 private func isClose(_ light: SkyReport.LightPeriods, _ saved: SavedLight.Times) -> Bool {
-    let times = switch light {
-    case .morningAndEvening(let morning, let evening): [morning?.start, morning?.end, evening?.start, evening?.end]
-    case .unbroken(let period): [period.start, nil, nil, period.end]
-    case .doesNotOccur: [nil, nil, nil, nil] as [Date?]
+    let times = times(of: light)
+    return isClose(times.morningStart, saved.morningStart) && isClose(times.morningEnd, saved.morningEnd)
+        && isClose(times.eveningStart, saved.eveningStart) && isClose(times.eveningEnd, saved.eveningEnd)
+}
+
+private func times(of light: SkyReport.LightPeriods) -> SavedLight.Times {
+    switch light {
+    case .morningAndEvening(let morning, let evening):
+        .init(morningStart: morning?.start, morningEnd: morning?.end, eveningStart: evening?.start, eveningEnd: evening?.end)
+    case .unbroken(let period): .init(morningStart: period.start, eveningEnd: period.end)
+    case .doesNotOccur: .init()
     }
-    let savedTimes = [saved.morningStart, saved.morningEnd, saved.eveningStart, saved.eveningEnd]
-    return zip(times, savedTimes).allSatisfy(isClose)
 }
 
 private extension Place {
