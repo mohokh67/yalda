@@ -2,7 +2,7 @@ import MapKit
 import Observation
 import SkyReports
 
-/// Finds a Place by city, postcode or address with MapKit. This is the only part of the app that needs internet.
+/// Finds a Place by city, postcode or address with MapKit. This needs internet.
 @Observable
 final class PlaceSearch: NSObject {
     enum Status {
@@ -37,17 +37,18 @@ final class PlaceSearch: NSObject {
         }
     }
 
-    func place(for suggestion: MKLocalSearchCompletion) async throws -> Place {
+    func place(for suggestion: MKLocalSearchCompletion) async throws -> SavedPlace {
         let response = try await MKLocalSearch(request: MKLocalSearch.Request(completion: suggestion)).start()
         guard let item = response.mapItems.first, let timeZone = item.timeZone else {
             throw MKError(.placemarkNotFound)
         }
-        return Place(
+        let place = Place(
             name: item.name ?? suggestion.title,
             latitude: item.location.coordinate.latitude,
             longitude: item.location.coordinate.longitude,
             timeZone: timeZone
         )
+        return SavedPlace(place, region: suggestion.subtitle.isEmpty ? nil : suggestion.subtitle)
     }
 }
 

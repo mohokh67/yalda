@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The ground when there is no Place.
 struct FirstStart: View {
-    let findPlace: () -> Void
+    let addPlace: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -10,7 +10,7 @@ struct FirstStart: View {
                 .font(.title2.weight(.semibold))
                 .accessibilityAddTraits(.isHeader)
             Text("Add a place to see its Sunrise, Sunset and Daylight.")
-            Button(action: findPlace) {
+            Button(action: addPlace) {
                 Label("Add a place", systemImage: "plus")
                     .font(.headline)
                     .foregroundStyle(RGB.accentInk.color)

@@ -82,3 +82,13 @@ Only the standards that no linter or formatter enforces.
 - **Give VoiceOver full words** for a short unit, name or sign, such as "3 h 50 min", "Thu 31 Dec"
   or "+3 min 58 s".
   In a combined element, set the label on the view. The label of a `Text` inside a `Text` is lost.
+- **Find a saved Place by the `id` of its `SavedPlace`**, never by its name or its position in the list. Two
+  Places can have the same name, and Current Location can have none.
+- **Only `CurrentLocation.select()` asks for GPS permission.** Each other call works without a question.
+- **Core Location can report an error after it gave a position**, for the same request. Ignore an error when no
+  request is open, as `CurrentLocation` does.
+- **The color of the status bar text comes from `StatusBarInk`.** iOS selects it from the brightness behind it,
+  but keeps the old color on a sky that is not clearly light or dark. Test with a swipe from a night sky to a
+  sky at dawn, because a new start of the app does not show the fault.
+- **A page next to the page on the screen is alive too.** It must not change the status bar, the date or what
+  VoiceOver reads. VoiceOver reads a button in a `safeAreaBar` also when its page is hidden, so remove it.

@@ -1,20 +1,59 @@
-import Foundation
 import Observation
 import SkyReports
+import SwiftUI
 
-/// The saved Place. It stays on the phone.
+/// The list of Places, and which one is on the screen. The list stays on the phone.
 @Observable
 final class PlaceStore {
-    private(set) var place: Place?
-
-    private static let key = "place"
+    private(set) var places: [SavedPlace] {
+        didSet { places.save() }
+    }
+    /// The Place on the main screen. It is `nil` only when the list is empty. After a restart, it is the first Place.
+    private(set) var selectedID: SavedPlace.ID?
 
     init() {
-        place = UserDefaults.standard.data(forKey: Self.key).flatMap { try? JSONDecoder().decode(Place.self, from: $0) }
+        places = .load()
+        selectedID = places.first?.id
     }
 
-    func save(_ place: Place) throws {
-        UserDefaults.standard.set(try JSONEncoder().encode(place), forKey: Self.key)
-        self.place = place
+    var currentLocation: Place? { places.first(where: \.isCurrentLocation)?.place }
+
+    func select(_ id: SavedPlace.ID) {
+        if places.contains(where: { $0.id == id }) { selectedID = id }
+    }
+
+    /// Adds a Place at the end of the list and shows it. The list does not get a second row for the same Place.
+    func add(_ new: SavedPlace) {
+        let index = places.firstIndex { $0.isSame(as: new) }
+        if index == nil { places.append(new) }
+        selectedID = places[index ?? places.count - 1].id
+    }
+
+    /// Changes the position of Current Location, if it is in the list.
+    func updateCurrentLocation(_ place: Place) {
+        guard let index = places.firstIndex(where: \.isCurrentLocation) else { return }
+        places[index] = SavedPlace(currentLocation: place)
+    }
+
+    func move(from offsets: IndexSet, to offset: Int) {
+        places.move(fromOffsets: offsets, toOffset: offset)
+    }
+
+    func delete(at offsets: IndexSet) {
+        let index = places.firstIndex { $0.id == selectedID } ?? 0
+        places.remove(atOffsets: offsets)
+        if !places.contains(where: { $0.id == selectedID }) {
+            // The Place that was below it in the list, or else the last one.
+            selectedID = places.isEmpty ? nil : places[min(index, places.count - 1)].id
+        }
+    }
+}
+
+private extension SavedPlace {
+    /// Two searches for one Place can give positions that are a little different. Two Places far from each other can
+    /// have the same name.
+    func isSame(as other: SavedPlace) -> Bool {
+        if isCurrentLocation || other.isCurrentLocation { return id == other.id }
+        return name == other.name && place.position.distance(from: other.place.position) < 1_000
     }
 }

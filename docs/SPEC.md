@@ -25,7 +25,7 @@ The app calculates all Sun and Moon data on the phone. See [ADR 0001](adr/0001-c
 
 ## Places
 
-- The user finds a Place by city, postcode or address with Apple MapKit. Only this search needs internet.
+- The user finds a Place by city, postcode or address with Apple MapKit. Only this search and the name of Current Location need internet.
 - The user can save more than one Place.
 - GPS permission is optional. If the user gives it, Current Location is also available.
 - With no Place, the app shows only the Moon Phase, Illumination, Full Moon, Solstice and worldwide eclipses, and an "Add a place" button.

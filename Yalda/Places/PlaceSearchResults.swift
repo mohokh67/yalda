@@ -1,38 +1,25 @@
 import MapKit
-import SkyReports
 import SwiftUI
 
-struct PlaceSearchScreen: View {
-    let onSelect: (Place) throws -> Void
+/// The Places that match the text in the search field.
+struct PlaceSearchResults: View {
+    let text: String
+    let onSelect: (SavedPlace) -> Void
 
     @State private var search = PlaceSearch()
-    @State private var text = ""
-    @State private var isSearchFieldActive = true
     @State private var selection: MKLocalSearchCompletion?
     @State private var isSelectionFailed = false
-    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        NavigationStack {
-            List {
-                if case .found(let suggestions) = search.status {
-                    ForEach(suggestions, id: \.self, content: row)
-                }
-            }
-            .listStyle(.plain)
-            .overlay { message }
-            .disabled(selection != nil)
-            .navigationTitle("Add a place")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .cancel) { dismiss() }
-                }
+        List {
+            if case .found(let suggestions) = search.status {
+                ForEach(suggestions, id: \.self, content: row)
             }
         }
-        .searchable(text: $text, isPresented: $isSearchFieldActive, prompt: "City, postcode or address")
-        .autocorrectionDisabled()
-        .onChange(of: text) { search.search(for: text) }
+        .listStyle(.plain)
+        .overlay { message }
+        .disabled(selection != nil)
+        .onChange(of: text, initial: true) { search.search(for: text) }
         .task(id: selection) { await select() }
         .alert("This place isn't available now", isPresented: $isSelectionFailed) {
         } message: {
@@ -44,19 +31,9 @@ struct PlaceSearchScreen: View {
         Button {
             selection = suggestion
         } label: {
-            HStack {
-                VStack(alignment: .leading) {
-                    Text(suggestion.title)
-                    if !suggestion.subtitle.isEmpty {
-                        Text(suggestion.subtitle)
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                Spacer()
+            PlaceLabel(name: suggestion.title, details: suggestion.subtitle.isEmpty ? nil : Text(suggestion.subtitle)) {
                 if suggestion == selection { ProgressView() }
             }
-            .contentShape(.rect)
         }
         .buttonStyle(.plain)
     }
@@ -86,8 +63,7 @@ struct PlaceSearchScreen: View {
             let place = try await search.place(for: selection)
             // The user can close the screen before the answer comes.
             try Task.checkCancellation()
-            try onSelect(place)
-            dismiss()
+            onSelect(place)
         } catch {
             isSelectionFailed = !Task.isCancelled
         }

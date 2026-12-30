@@ -15,7 +15,7 @@ struct SavedLight: Sendable, CustomTestStringConvertible {
         var morningStart, morningEnd, eveningStart, eveningEnd: Date?
     }
 
-    var testDescription: String { "\(place.name) \(date)" }
+    var testDescription: String { "\(place.name ?? "") \(date)" }
 
     static let all: [SavedLight] = {
         do {
