@@ -43,19 +43,15 @@ public struct SkyReport: Equatable, Sendable {
 
 private extension SkyReport.Sun {
     init(calculator: SunCalculator, day: DateInterval, now: Date) {
-        let sunrises = calculator.horizonCrossings(.rise, in: day).map(day.nearestMinute)
-        let sunsets = calculator.horizonCrossings(.set, in: day).map(day.nearestMinute)
+        let crossings = calculator.sunrisesAndSunsets(in: day)
+        let sunrises = crossings.sunrises.map(day.nearestMinute)
+        let sunsets = crossings.sunsets.map(day.nearestMinute)
         // A day can have two Sunsets, for example at 00:01 and at 23:59 in Reykjavik in June.
         sunrise = sunrises.first
         sunset = sunsets.last
 
-        let isUpAtStart = if let sunrise = sunrises.first {
-            sunsets.first.map { $0 < sunrise } ?? false
-        } else {
-            !sunsets.isEmpty || calculator.isAboveHorizonAllDay(day)
-        }
         // Midnight can divide the time that the Sun is up, so add the parts that are in this day.
-        let starts = (isUpAtStart ? [day.start] : []) + sunrises
+        let starts = (calculator.isUp(at: day.start) ? [day.start] : []) + sunrises
         let ends = sunsets + [day.end]
         daylight = zip(starts, ends).reduce(0) { $0 + $1.1.timeIntervalSince($1.0) }
 

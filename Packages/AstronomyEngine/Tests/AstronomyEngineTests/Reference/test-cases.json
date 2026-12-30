@@ -15,6 +15,19 @@
     { "date": "2026-10-25", "reason": "Clocks go back in London and Tromsø" },
     { "date": "2026-12-21", "reason": "December Solstice; Polar Night in Tromsø" }
   ],
+  "shortDaysAndNights": {
+    "places": [
+      { "name": "Inuvik", "latitude": 68.3607, "longitude": -133.7230, "timeZone": "Etc/GMT+6" }
+    ],
+    "days": [
+      { "date": "2027-01-05", "reason": "The last day of the Polar Night" },
+      { "date": "2027-01-06", "reason": "Daylight of 26 minutes" },
+      { "date": "2027-01-07", "reason": "Daylight of 59 minutes" },
+      { "date": "2027-01-09", "reason": "Daylight of 97 minutes" },
+      { "date": "2027-05-24", "reason": "A night of 35 minutes" },
+      { "date": "2027-05-26", "reason": "Midnight Sun" }
+    ]
+  },
   "moonPhaseYear": 2026,
   "solarEclipseYears": [2017, 2026]
 }

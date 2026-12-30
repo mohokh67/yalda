@@ -23,10 +23,15 @@ struct USNODay: Sendable, CustomTestStringConvertible {
     /// The Sun is at its highest point.
     var upperTransit: Date? { events["Upper Transit"] }
 
+    /// How long the Sun is up between the first and the last minute of the day, in seconds.
+    let daylight: TimeInterval
+
     static let all: [USNODay] = {
         do {
-            let places = try read("test-cases.json", as: TestCases.self).places
-            return try read("usno-days.json", as: [Saved].self).map { saved in
+            let cases = try read("test-cases.json", as: TestCases.self)
+            let places = cases.places + cases.shortDaysAndNights.places
+            let days = try ["usno-days.json", "usno-short-days.json"].flatMap { try read($0, as: [Saved].self) }
+            return try days.map { saved in
                 try USNODay(saved, place: #require(places.first { $0.name == saved.place }))
             }
         } catch {
@@ -54,6 +59,13 @@ struct USNODay: Sendable, CustomTestStringConvertible {
             // A note such as "Object continuously above the Horizon" has no time.
             if let time = phenomenon.time { events[phenomenon.phen] = try instant(time) }
         }
+        let fullDay = 24.0 * 3600
+        if let sunrise = events["Rise"], let sunset = events["Set"] {
+            let time = sunset.timeIntervalSince(sunrise)
+            daylight = time > 0 ? time : fullDay + time
+        } else {
+            daylight = data.sundata.contains { $0.phen == "Object continuously above the Horizon" } ? fullDay : 0
+        }
     }
 
     private static func read<Value: Decodable>(_ file: String, as type: Value.Type) throws -> Value {
@@ -70,7 +82,10 @@ private struct TestCases: Decodable {
         let timeZone: String
     }
 
+    struct Group: Decodable { let places: [Place] }
+
     let places: [Place]
+    let shortDaysAndNights: Group
 }
 
 private struct Saved: Decodable {

@@ -45,7 +45,7 @@ import Testing
 }
 
 /// `USNODay.all` has London, Tokyo, Sydney and Tromsø, on both Solstices, on an equinox and on
-/// the days when the clocks change.
+/// the days when the clocks change. It also has Inuvik, on days with a very short Daylight or night.
 @Suite struct SunriseAndSunsetTests {
     @Test(arguments: USNODay.all)
     func agreeWithUSNO(usno: USNODay) throws {
@@ -54,12 +54,21 @@ import Testing
         #expect(isClose(sun.sunset, usno.sunset))
     }
 
+    /// The search of Astronomy Engine finds this Sunrise only for some of these time zones.
+    @Test(arguments: -12...14)
+    func doNotDependOnTheTimeZone(hoursFromGMT: Int) throws {
+        let usno = try USNODay.at("Inuvik", "2027-01-07")
+        let clocks = try #require(TimeZone(secondsFromGMT: hoursFromGMT * 3600))
+        let sunrise = try #require(usno.sunrise)
+        #expect(isClose(report(for: usno.place.with(timeZone: clocks), at: sunrise).sun?.sunrise, sunrise))
+    }
+
     /// With these clocks, Sunset in London is close to midnight. One step in longitude is 12 seconds.
     @Test(arguments: Array(stride(from: -0.6, through: 0.6, by: 0.05)))
     func areFullMinutesOfTheSameDay(longitude: Double) throws {
         let usno = try USNODay.at("London", "2026-06-21")
         let clocks = try #require(TimeZone(secondsFromGMT: (3 * 60 + 38) * 60))
-        let report = report(for: usno.place.moved(toLongitude: longitude, clocks: clocks), at: usno.noon)
+        let report = report(for: usno.place.with(longitude: longitude, timeZone: clocks), at: usno.noon)
         let sun = try #require(report.sun)
         // Where Sunset is after midnight, this day has none.
         for time in [sun.sunrise, sun.sunset].compactMap(\.self) {
@@ -74,19 +83,20 @@ import Testing
         let usno = try USNODay.at("London", "2026-10-04")
         let clocks = try #require(TimeZone(secondsFromGMT: (6 * 60 + 29) * 60))
         let firstSunset = try #require(usno.sunset)
-        let sun = try #require(report(for: usno.place.moved(clocks: clocks), at: firstSunset + 3600).sun)
+        let sun = try #require(report(for: usno.place.with(timeZone: clocks), at: firstSunset + 3600).sun)
         #expect(isClose(sun.sunset, firstSunset + 24 * 3600 - 2 * 60))
     }
 }
 
 @Suite struct DaylightTests {
     @Test(arguments: USNODay.all)
-    func isTheTimeFromSunriseToSunset(usno: USNODay) throws {
-        guard let sunrise = usno.sunrise, let sunset = usno.sunset else { return }
+    func isTheTimeThatTheSunIsUp(usno: USNODay) throws {
         let sun = try #require(report(for: usno.place, at: usno.noon).sun)
-        #expect(abs(sun.daylight - sunset.timeIntervalSince(sunrise)) <= timeLimit)
+        #expect(abs(sun.daylight - usno.daylight) <= timeLimit)
         // The three values on the screen must agree with each other.
-        #expect(sun.daylight == sun.sunset?.timeIntervalSince(try #require(sun.sunrise)))
+        if let sunrise = sun.sunrise, let sunset = sun.sunset, sunrise < sunset {
+            #expect(sun.daylight == sunset.timeIntervalSince(sunrise))
+        }
     }
 
     @Test(arguments: [("2026-12-21", 0.0), ("2026-06-21", 24)])
@@ -102,7 +112,7 @@ import Testing
         let usno = try USNODay.at("London", "2026-06-21")
         let (sunrise, sunset) = (try #require(usno.sunrise), try #require(usno.sunset))
         let clocks = try #require(TimeZone(identifier: "Asia/Dubai"))
-        let sun = try #require(report(for: usno.place.moved(clocks: clocks), at: sunset + 3600).sun)
+        let sun = try #require(report(for: usno.place.with(timeZone: clocks), at: sunset + 3600).sun)
         #expect(isClose(sun.sunset, sunset))
         #expect(isClose(sun.sunrise, sunrise + 24 * 3600))
         #expect(abs(sun.daylight - sunset.timeIntervalSince(sunrise)) <= timeLimit)
@@ -164,8 +174,8 @@ private func isClose(_ time: Date?, _ reference: Date?) -> Bool {
 }
 
 private extension Place {
-    /// The same Place with other clocks. This moves midnight to a different height of the Sun.
-    func moved(toLongitude longitude: Double? = nil, clocks: TimeZone) -> Place {
-        Place(name: name, latitude: latitude, longitude: longitude ?? self.longitude, timeZone: clocks)
+    /// A different time zone moves midnight to a different height of the Sun.
+    func with(longitude: Double? = nil, timeZone: TimeZone) -> Place {
+        Place(name: name, latitude: latitude, longitude: longitude ?? self.longitude, timeZone: timeZone)
     }
 }

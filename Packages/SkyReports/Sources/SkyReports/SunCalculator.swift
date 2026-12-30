@@ -9,34 +9,54 @@ struct SunCalculator {
         observer = Astronomy_MakeObserver(place.latitude, place.longitude, 0)
     }
 
-    enum Direction {
-        case rise, set
-    }
-
-    /// The moments when the top edge of the Sun crosses the horizon. A period can have none.
-    func horizonCrossings(_ direction: Direction, in period: DateInterval) -> [Date] {
-        var crossings: [Date] = []
-        var start = period.start
-        while start < period.end {
-            let result = Astronomy_SearchRiseSetEx(
-                BODY_SUN, observer, direction == .rise ? DIRECTION_RISE : DIRECTION_SET,
-                astro_time_t(start), period.end.timeIntervalSince(start) / secondsPerDay, 0
-            )
-            // Astronomy Engine has only this status for "no event".
-            if result.status == ASTRO_SEARCH_FAILURE { break }
-            require(result.status)
-            crossings.append(result.time.date)
-            // Go past this event, so that the next search does not find it again.
-            start = result.time.date.addingTimeInterval(60)
+    /// The moments in the period when the top edge of the Sun crosses the horizon, in time order.
+    ///
+    /// Between its lowest and its highest point, the Sun crosses the horizon one time or not at all.
+    /// The search of Astronomy Engine does not use these points. Near the poles, it can miss a
+    /// Daylight or a night that is shorter than about 2 hours.
+    func sunrisesAndSunsets(in period: DateInterval) -> (sunrises: [Date], sunsets: [Date]) {
+        var (sunrises, sunsets) = ([Date](), [Date]())
+        let turningPoints = times(atHourAngle: 0, in: period) + times(atHourAngle: 12, in: period)
+        let times = [period.start] + turningPoints.sorted() + [period.end]
+        for (start, end) in zip(times, times.dropFirst()) {
+            switch (isUp(at: start), isUp(at: end)) {
+            case (false, true): sunrises.append(horizonCrossing(from: start, to: end))
+            case (true, false): sunsets.append(horizonCrossing(from: start, to: end))
+            default: break
+            }
         }
-        return crossings
+        return (sunrises, sunsets)
     }
 
-    /// Only for a day when the Sun does not cross the horizon.
-    func isAboveHorizonAllDay(_ day: DateInterval) -> Bool {
-        // The mean of two heights that are 12 hours apart is far from the horizon, also on a day
-        // when the Sun almost touches the horizon.
-        (altitude(at: day.start) + altitude(at: day.start + day.duration / 2)) / 2 > Self.altitudeAtSunrise
+    /// The top edge of the Sun is 16′ above its center, and near the horizon the air lifts the Sun
+    /// by 34′. USNO uses the same values.
+    func isUp(at date: Date) -> Bool {
+        altitude(at: date) >= -50.0 / 60
+    }
+
+    /// The Sun must be up at only one of the two times.
+    private func horizonCrossing(from start: Date, to end: Date) -> Date {
+        let isUpAtStart = isUp(at: start)
+        var (start, end) = (start, end)
+        while end.timeIntervalSince(start) > 0.5 {
+            let middle = start + end.timeIntervalSince(start) / 2
+            if isUp(at: middle) == isUpAtStart { start = middle } else { end = middle }
+        }
+        return end
+    }
+
+    /// - Parameter hourAngle: 0 for the highest point of the Sun, 12 for its lowest point.
+    private func times(atHourAngle hourAngle: Double, in period: DateInterval) -> [Date] {
+        var times: [Date] = []
+        var start = period.start
+        while true {
+            let result = Astronomy_SearchHourAngleEx(BODY_SUN, observer, hourAngle, astro_time_t(start), +1)
+            require(result.status)
+            guard result.time.date < period.end else { return times }
+            times.append(result.time.date)
+            // Go past this time, so that the next search does not find it again.
+            start = result.time.date + 3600
+        }
     }
 
     /// The height of the center of the Sun in degrees, without the effect of the air. The altitudes in `GLOSSARY.md` are of the same type.
@@ -46,9 +66,6 @@ struct SunCalculator {
         require(position.status)
         return Astronomy_Horizon(&time, observer, position.ra, position.dec, REFRACTION_NONE).altitude
     }
-
-    /// The top edge of the Sun is 0.27° above its center, and the air lifts the Sun by 0.57° near the horizon.
-    private static let altitudeAtSunrise = -0.83
 }
 
 private let secondsPerDay = 86_400.0

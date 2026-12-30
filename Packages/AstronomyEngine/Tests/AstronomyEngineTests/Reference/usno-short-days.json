@@ -1,0 +1,380 @@
+[
+ {
+  "place": "Inuvik",
+  "date": "2027-01-05",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     -133.723,
+     68.3607
+    ],
+    "type": "Point"
+   },
+   "properties": {
+    "data": {
+     "closestphase": {
+      "day": 7,
+      "month": 1,
+      "phase": "New Moon",
+      "time": "14:24",
+      "year": 2027
+     },
+     "curphase": "Waning Crescent",
+     "day": 5,
+     "day_of_week": "Tuesday",
+     "fracillum": "4%",
+     "isdst": false,
+     "label": null,
+     "month": 1,
+     "moondata": [
+      {
+       "phen": "Object continuously below the Horizon",
+       "time": null
+      }
+     ],
+     "sundata": [
+      {
+       "phen": "Object continuously below the Horizon",
+       "time": null
+      },
+      {
+       "phen": "Begin Civil Twilight",
+       "time": "12:12"
+      },
+      {
+       "phen": "End Civil Twilight",
+       "time": "17:50"
+      }
+     ],
+     "tz": -6.0,
+     "year": 2027
+    }
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Inuvik",
+  "date": "2027-01-06",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     -133.723,
+     68.3607
+    ],
+    "type": "Point"
+   },
+   "properties": {
+    "data": {
+     "closestphase": {
+      "day": 7,
+      "month": 1,
+      "phase": "New Moon",
+      "time": "14:24",
+      "year": 2027
+     },
+     "curphase": "Waning Crescent",
+     "day": 6,
+     "day_of_week": "Wednesday",
+     "fracillum": "1%",
+     "isdst": false,
+     "label": null,
+     "month": 1,
+     "moondata": [
+      {
+       "phen": "Object continuously below the Horizon",
+       "time": null
+      }
+     ],
+     "sundata": [
+      {
+       "phen": "Begin Civil Twilight",
+       "time": "12:10"
+      },
+      {
+       "phen": "Rise",
+       "time": "14:48"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "15:01"
+      },
+      {
+       "phen": "Set",
+       "time": "15:14"
+      },
+      {
+       "phen": "End Civil Twilight",
+       "time": "17:52"
+      }
+     ],
+     "tz": -6.0,
+     "year": 2027
+    }
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Inuvik",
+  "date": "2027-01-07",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     -133.723,
+     68.3607
+    ],
+    "type": "Point"
+   },
+   "properties": {
+    "data": {
+     "closestphase": {
+      "day": 7,
+      "month": 1,
+      "phase": "New Moon",
+      "time": "14:24",
+      "year": 2027
+     },
+     "curphase": "New Moon",
+     "day": 7,
+     "day_of_week": "Thursday",
+     "fracillum": "0%",
+     "isdst": false,
+     "label": null,
+     "month": 1,
+     "moondata": [
+      {
+       "phen": "Object continuously below the Horizon",
+       "time": null
+      }
+     ],
+     "sundata": [
+      {
+       "phen": "Begin Civil Twilight",
+       "time": "12:08"
+      },
+      {
+       "phen": "Rise",
+       "time": "14:32"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "15:01"
+      },
+      {
+       "phen": "Set",
+       "time": "15:31"
+      },
+      {
+       "phen": "End Civil Twilight",
+       "time": "17:55"
+      }
+     ],
+     "tz": -6.0,
+     "year": 2027
+    }
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Inuvik",
+  "date": "2027-01-09",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     -133.723,
+     68.3607
+    ],
+    "type": "Point"
+   },
+   "properties": {
+    "data": {
+     "closestphase": {
+      "day": 7,
+      "month": 1,
+      "phase": "New Moon",
+      "time": "14:24",
+      "year": 2027
+     },
+     "curphase": "Waxing Crescent",
+     "day": 9,
+     "day_of_week": "Saturday",
+     "fracillum": "3%",
+     "isdst": false,
+     "label": null,
+     "month": 1,
+     "moondata": [
+      {
+       "phen": "Rise",
+       "time": "14:21"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "16:37"
+      },
+      {
+       "phen": "Set",
+       "time": "19:10"
+      }
+     ],
+     "sundata": [
+      {
+       "phen": "Begin Civil Twilight",
+       "time": "12:05"
+      },
+      {
+       "phen": "Rise",
+       "time": "14:14"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "15:02"
+      },
+      {
+       "phen": "Set",
+       "time": "15:51"
+      },
+      {
+       "phen": "End Civil Twilight",
+       "time": "18:00"
+      }
+     ],
+     "tz": -6.0,
+     "year": 2027
+    }
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Inuvik",
+  "date": "2027-05-24",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     -133.723,
+     68.3607
+    ],
+    "type": "Point"
+   },
+   "properties": {
+    "data": {
+     "closestphase": {
+      "day": 28,
+      "month": 5,
+      "phase": "Last Quarter",
+      "time": "07:58",
+      "year": 2027
+     },
+     "curphase": "Waning Gibbous",
+     "day": 24,
+     "day_of_week": "Monday",
+     "fracillum": "83%",
+     "isdst": false,
+     "label": null,
+     "month": 5,
+     "moondata": [
+      {
+       "phen": "Object continuously below the Horizon",
+       "time": null
+      }
+     ],
+     "sundata": [
+      {
+       "phen": "Object continuously above the Twilight Limit",
+       "time": null
+      },
+      {
+       "phen": "Set",
+       "time": "02:34"
+      },
+      {
+       "phen": "Rise",
+       "time": "03:09"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "14:52"
+      }
+     ],
+     "tz": -6.0,
+     "year": 2027
+    }
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Inuvik",
+  "date": "2027-05-26",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     -133.723,
+     68.3607
+    ],
+    "type": "Point"
+   },
+   "properties": {
+    "data": {
+     "closestphase": {
+      "day": 28,
+      "month": 5,
+      "phase": "Last Quarter",
+      "time": "07:58",
+      "year": 2027
+     },
+     "curphase": "Waning Gibbous",
+     "day": 26,
+     "day_of_week": "Wednesday",
+     "fracillum": "67%",
+     "isdst": false,
+     "label": null,
+     "month": 5,
+     "moondata": [
+      {
+       "phen": "Rise",
+       "time": "05:08"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "07:42"
+      },
+      {
+       "phen": "Set",
+       "time": "10:33"
+      }
+     ],
+     "sundata": [
+      {
+       "phen": "Object continuously above the Horizon",
+       "time": null
+      },
+      {
+       "phen": "Object continuously above the Twilight Limit",
+       "time": null
+      },
+      {
+       "phen": "Lower Transit",
+       "time": "02:52"
+      },
+      {
+       "phen": "Upper Transit",
+       "time": "14:52"
+      }
+     ],
+     "tz": -6.0,
+     "year": 2027
+    }
+   },
+   "type": "Feature"
+  }
+ }
+]
