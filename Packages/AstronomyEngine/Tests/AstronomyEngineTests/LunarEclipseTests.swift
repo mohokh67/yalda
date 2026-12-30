@@ -5,12 +5,9 @@ import Testing
 /// All Lunar Eclipses from 2001 to 2100, compared with the saved NASA table. The times are the same
 /// for all Places. A penumbral eclipse has no partial phase and no total phase.
 ///
-/// This test fails for 6 eclipses in which the Moon moves along the edge of the shadow (2013, 2015,
-/// 2034, 2042, 2082 and 2097). The cause is a definition: NASA makes the shadow of the Earth larger
-/// with the rule of Danjon, and Astronomy Engine adds 88 km of atmosphere. Its shadow has a radius
-/// that is 17 km larger, so each phase is at least 34 s longer, and much longer in those 6 eclipses.
-/// The eclipse of 2042 is penumbral for NASA, but partial for Astronomy Engine. The project owner
-/// decides what to do. See issue #2.
+/// These tests need the one change to `astronomy.c` that `ORIGIN.md` describes: the size of the shadow
+/// of the Earth that NASA uses. Without it, 6 eclipses in which the Moon moves along the edge of the
+/// shadow are over the limit, and the penumbral eclipse of 2042 is partial.
 @Suite struct LunarEclipseTests {
     @Test func lunarEclipses() throws {
         let published = try Reference.text("nasa-lunar-eclipses.txt")
