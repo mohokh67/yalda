@@ -20,12 +20,12 @@ import Testing
         #expect(sun.now == nil)
     }
 
-    /// At noon in Sydney, the Sun is less than one minute of time from its highest point: 90° minus the
-    /// distance from latitude 23.44° N. In Tromsø it is 18 minutes, which is less than 0.1°.
+    /// The highest point of the Sun is 90° minus the distance to latitude 23.44° N or S. On these days, it is
+    /// 3 minutes from 12:00 in Sydney, and 18 minutes in Tromsø.
     @Test(arguments: [("Sydney", "2026-06-21", 32.69), ("Tromsø", "2026-12-21", -3.09)])
     func hasTheColorOfTheSkyAtNoon(place: String, date: String, altitude: Double) throws {
         let sun = try #require(reportOfAnotherDay(try USNODay.at(place, date)).sun)
-        #expect(abs(sun.skyAltitude - altitude) <= 0.1)
+        #expect(abs(sun.skyAltitude - altitude) <= altitudeLimit)
     }
 
     /// The clocks in Tokyo are 8 hours ahead of London in June, and 9 hours in December.
@@ -44,12 +44,13 @@ import Testing
 
 @Suite struct SelectedDateTests {
     /// The user selects 21 June in London, and then changes the Place.
-    @Test(arguments: ["London", "Tokyo", "Sydney", "Tromsø"])
-    func isTheSameDateAtEachPlace(place: String) throws {
+    @Test(arguments: ["London", "Tokyo", "Sydney", "Tromsø"], ["Europe/London", "America/Los_Angeles"])
+    func isTheSameDateAtEachPlace(place: String, phone: String) throws {
+        let phoneTimeZone = try #require(TimeZone(identifier: phone))
         let (london, usno) = (try USNODay.at("London", "2026-06-21"), try USNODay.at(place, "2026-06-21"))
         for clock in ["00:00", "23:59"] {
             let date = CalendarDate(of: try london.time(clock), in: london.place.timeZone)
-            let report = SkyReport(place: usno.place, date: date, now: usno.noon - 182 * 24 * 3600, phoneTimeZone: phoneTimeZone)
+            let report = SkyReport(place: usno.place, date: date, now: halfAYear(before: usno), phoneTimeZone: phoneTimeZone)
             #expect(try report.day.start == usno.time("00:00"))
             #expect(report.date == date)
         }
@@ -69,24 +70,48 @@ import Testing
 
     /// In Apia, 30 December 2011 did not exist, because the island went across the date line.
     @Test func aDateThatDoesNotExistIsTheNextDay() throws {
-        let apia = try Place(name: "Apia", latitude: -13.83, longitude: -171.77, timeZone: #require(TimeZone(identifier: "Pacific/Apia")))
         let date = CalendarDate(of: try instant("2011-12-30T12:00:00Z"), in: phoneTimeZone)
         let report = SkyReport(place: apia, date: date, now: try instant("2026-12-30T12:00:00Z"), phoneTimeZone: phoneTimeZone)
-        #expect(report.date == CalendarDate(of: try instant("2011-12-31T12:00:00Z"), in: phoneTimeZone))
+        // The clocks went from 24:00 on 29 December to 00:00 on 31 December.
+        #expect(report.day.start == (try instant("2011-12-30T10:00:00Z")))
     }
 
     @Test(arguments: ["London", "Tokyo", "Sydney", "Tromsø"])
     func canBeFrom1900To2100(place: String) throws {
-        let (first, last) = (try USNODay.at(place, "1900-01-01"), try USNODay.at(place, "2100-12-31"))
-        let dates = report(for: first.place, at: try instant("2026-12-30T12:00:00Z")).selectableDates
-        #expect(try dates.lowerBound == first.time("00:00"))
-        #expect(try dates.contains(last.time("23:59")) && !dates.contains(last.time("00:00") + 24 * 3600))
+        for (date, saved) in [(CalendarDate.selectable.lowerBound, "1900-01-01"), (CalendarDate.selectable.upperBound, "2100-12-31")] {
+            let usno = try USNODay.at(place, saved)
+            let report = SkyReport(place: usno.place, date: date, now: try instant("2026-12-30T12:00:00Z"), phoneTimeZone: phoneTimeZone)
+            #expect(try report.day.start == usno.time("00:00"))
+        }
+    }
+}
+
+/// The date picker of iOS stops the app near a date that does not exist, such as 30 December 2011 in Apia. In
+/// Santiago, 6 September 2026 starts at 01:00.
+@Suite struct DatePickerTests {
+    @Test(arguments: [("America/Santiago", "2026-09-06"), ("Pacific/Apia", "2011-12-30")])
+    func eachDateHas24HoursInItsTimeZone(zone: String, date: String) throws {
+        let place = try #require(TimeZone(identifier: zone))
+        let picker = place.withoutClockChanges(at: try instant("2026-12-30T12:00:00Z"))
+        let date = CalendarDate(of: try instant("\(date)T12:00:00Z"), in: phoneTimeZone)
+        let noon = date.noon(in: picker)
+        #expect(CalendarDate(of: noon - 12 * 3600, in: picker) == date)
+        #expect(CalendarDate(of: noon + 12 * 3600 - 1, in: picker) == date)
+        #expect(CalendarDate(of: noon - 12 * 3600 - 1, in: picker) < date)
+        #expect(CalendarDate(of: noon + 12 * 3600, in: picker) > date)
+    }
+
+    /// The picker marks the date of Today. In Tokyo it is already 31 December.
+    @Test func todayIsTheDateAtThePlace() throws {
+        let tokyo = try USNODay.at("Tokyo", "2026-12-21").place.timeZone
+        let now = try instant("2026-12-30T17:30:00Z")
+        #expect(CalendarDate(of: now, in: tokyo.withoutClockChanges(at: now)) == CalendarDate(of: now, in: tokyo))
     }
 }
 
 @Suite struct OldClocksTests {
-    /// In Paris, the clocks were 9 minutes and 21 seconds ahead of UTC until 11 March 1911. On 1 January 1906,
-    /// the clocks in Kolkata went from 5 h 21 min 10 s to 5 h 30 min ahead of UTC, so that day started at 00:08:50.
+    /// In Paris, the clocks were 9 minutes and 21 seconds ahead of UTC until 11 March 1911. In Kolkata, they were
+    /// 5 h 21 min 10 s ahead of UTC until 1 January 1906, and then 5 h 30 min. So that day started at 00:08:50.
     @Test(arguments: [("Paris", "Europe/Paris", 48.8566, 2.3522, "1900-01-01"), ("Kolkata", "Asia/Kolkata", 22.5726, 88.3639, "1906-01-01")])
     func timesAreFullMinutesOnTheClock(name: String, zone: String, latitude: Double, longitude: Double, date: String) throws {
         let place = try Place(name: name, latitude: latitude, longitude: longitude, timeZone: #require(TimeZone(identifier: zone)))
@@ -112,7 +137,11 @@ import Testing
     }
 }
 
-/// The day of `usno`, as seen from a present moment half a year before it.
+/// In Apia, 30 December 2011 does not exist.
+let apia = Place(name: "Apia", latitude: -13.83, longitude: -171.77, timeZone: TimeZone(identifier: "Pacific/Apia")!)
+
 private func reportOfAnotherDay(_ usno: USNODay) -> SkyReport {
-    SkyReport(place: usno.place, day: usno.noon, now: usno.noon - 182 * 24 * 3600, phoneTimeZone: phoneTimeZone)
+    SkyReport(place: usno.place, day: usno.noon, now: halfAYear(before: usno), phoneTimeZone: phoneTimeZone)
 }
+
+private func halfAYear(before usno: USNODay) -> Date { usno.noon - 182 * 24 * 3600 }

@@ -4,28 +4,28 @@ import SwiftUI
 /// Today and the 6 days after it, so that the user can compare them. A tap on a day shows all its data.
 struct Week: View {
     let place: Place
-    /// Any moment of Today.
-    let now: Date
+    /// 12:00 on Today, and not the present moment.
+    let noon: Date
     @Binding var selectedDate: CalendarDate?
 
     var body: some View {
-        let week = SkyReport.week(place: place, now: now, phoneTimeZone: .autoupdatingCurrent)
+        let week = SkyReport.week(place: place, now: noon, phoneTimeZone: .autoupdatingCurrent)
         VStack(alignment: .leading, spacing: 8) {
             Text("Next 7 days")
                 .font(.title3.weight(.semibold))
                 .accessibilityAddTraits(.isHeader)
             // All rows have the same layout, so that the user can compare them.
             ViewThatFits(in: .horizontal) {
-                rows(week, columns: week)
-                rows(week, columns: nil)
+                rows(week, alignedWith: week)
+                rows(week, alignedWith: nil)
             }
         }
     }
 
-    private func rows(_ week: [SkyReport], columns: [SkyReport]?) -> some View {
+    private func rows(_ week: [SkyReport], alignedWith others: [SkyReport]?) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             ForEach(week, id: \.day.start) { report in
-                let row = WeekRow(report: report, columns: columns)
+                let row = WeekRow(report: report, alignedWith: others)
                 if report.isToday {
                     row
                 } else {
@@ -42,11 +42,11 @@ struct WeekRow: View {
     let report: SkyReport
     /// The reports of all rows, so that each column is as wide as its longest text. `nil` when the text is too
     /// large for columns. The values are then below each other.
-    let columns: [SkyReport]?
+    let alignedWith: [SkyReport]?
 
     var body: some View {
         Group {
-            if let columns { line(columns) } else { list }
+            if let alignedWith { line(alignedWith) } else { list }
         }
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .contentShape(.rect)
@@ -54,11 +54,11 @@ struct WeekRow: View {
         .accessibilityLabel(spoken)
     }
 
-    private func line(_ columns: [SkyReport]) -> some View {
+    private func line(_ rows: [SkyReport]) -> some View {
         HStack(spacing: 10) {
-            cell(\.shortDayName, columns, weight: report.isToday ? .bold : .regular).fontWeight(.bold)
+            cell(\.shortDayName, rows, weight: report.isToday ? .bold : .regular).fontWeight(.bold)
             if let sun = report.sun {
-                cell(\.sunriseText, columns).fontWeight(.medium)
+                cell(\.sunriseText, rows).fontWeight(.medium)
                 VStack(spacing: 2) {
                     DaylightBar(sun: sun, day: report.day)
                     // Not in the bar, because there is no room for it on a short winter day. The columns next to
@@ -68,7 +68,7 @@ struct WeekRow: View {
                         .overlay { sun.allDayText.map { Text($0).fixedSize() } }
                         .font(.caption)
                 }
-                cell(\.sunsetText, columns).fontWeight(.medium)
+                cell(\.sunsetText, rows).fontWeight(.medium)
             }
             moon.frame(width: 24, height: 24)
         }
@@ -77,9 +77,9 @@ struct WeekRow: View {
         .lineLimit(1)
     }
 
-    private func cell(_ text: KeyPath<SkyReport, String>, _ columns: [SkyReport], weight: Font.Weight? = nil) -> some View {
+    private func cell(_ text: KeyPath<SkyReport, String>, _ rows: [SkyReport], weight: Font.Weight? = nil) -> some View {
         ZStack(alignment: .leading) {
-            ForEach(Set(columns.map { $0[keyPath: text] }).sorted(), id: \.self) { Text($0).hidden() }
+            ForEach(Set(rows.map { $0[keyPath: text] }).sorted(), id: \.self) { Text($0).hidden() }
             Text(report[keyPath: text]).fontWeight(weight)
         }
     }
@@ -162,11 +162,5 @@ private extension SkyReport {
 
 private extension SkyReport.Sun {
     /// `nil` on a day with a Sunrise or a Sunset.
-    var allDayText: String? {
-        switch allDay {
-        case .polarNight: String(localized: "Sun stays down all day")
-        case .midnightSun: String(localized: "Sun stays up all day")
-        case nil: nil
-        }
-    }
+    var allDayText: String? { allDay.map { String(localized: $0.text) } }
 }

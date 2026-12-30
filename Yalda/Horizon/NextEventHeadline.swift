@@ -10,13 +10,15 @@ struct NextEventHeadline: View {
 
     var body: some View {
         Group {
-            switch sun.allDay {
-            case .polarNight(let nextSunrise):
-                sentence("Sun stays down all day", details: Text("Next Sunrise \(nextSunrise, format: Self.date)"))
-            case .midnightSun(let nextSunset):
-                sentence("Sun stays up all day", details: Text("Next Sunset \(nextSunset, format: Self.date)"))
-            case nil:
-                if let next = sun.nextEvent { headline(for: next) }
+            if let allDay = sun.allDay {
+                switch allDay {
+                case .polarNight(let nextSunrise):
+                    sentence(allDay.text, details: Text("Next Sunrise \(nextSunrise, format: Self.date)"))
+                case .midnightSun(let nextSunset):
+                    sentence(allDay.text, details: Text("Next Sunset \(nextSunset, format: Self.date)"))
+                }
+            } else if let next = sun.nextEvent {
+                headline(for: next)
             }
         }
         .accessibilityElement(children: .combine)
@@ -49,7 +51,7 @@ struct NextEventHeadline: View {
     }
 
     /// For an event that is more than one day away, the date is more important than the time.
-    private func sentence(_ text: LocalizedStringKey, details: Text) -> some View {
+    private func sentence(_ text: LocalizedStringResource, details: Text) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(text)
                 .font(.largeTitle.weight(.medium))
@@ -71,4 +73,13 @@ struct NextEventHeadline: View {
         formatter.dateTimeStyle = .named
         return formatter
     }()
+}
+
+extension SkyReport.AllDay {
+    var text: LocalizedStringResource {
+        switch self {
+        case .polarNight: "Sun stays down all day"
+        case .midnightSun: "Sun stays up all day"
+        }
+    }
 }

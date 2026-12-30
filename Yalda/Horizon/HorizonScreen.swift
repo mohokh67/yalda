@@ -1,8 +1,8 @@
 import SkyReports
 import SwiftUI
 
-/// A landscape. The sky has its color for this moment, or for noon when the day is not Today, and the arc of
-/// the Sun goes through the horizon.
+/// A landscape. The sky has its color for this moment, or for noon when the day is not Today. The arc of the Sun
+/// goes through the horizon.
 struct HorizonScreen: View {
     let place: Place?
     let report: SkyReport
@@ -55,9 +55,9 @@ struct HorizonScreen: View {
                             .padding(.top, 34)
                         // On a different date, the reader could think that these are the days after that date.
                         if report.isToday {
-                            // It gets noon and not the present moment, so that SwiftUI calculates the 7 days only
-                            // when the day or the Place changes, and not each minute.
-                            Week(place: place, now: report.day.start + report.day.duration / 2, selectedDate: $selectedDate)
+                            // Noon does not change each minute, as the present moment does. So SwiftUI calculates the
+                            // 7 days only when the day or the Place changes.
+                            Week(place: place, noon: report.date.noon(in: report.timeZone), selectedDate: $selectedDate)
                                 .foregroundStyle(sky.groundInk)
                                 .padding(.horizontal, Self.sideMargin)
                                 .padding(.top, 34)

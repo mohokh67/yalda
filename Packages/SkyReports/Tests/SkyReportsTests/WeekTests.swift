@@ -36,6 +36,16 @@ import Testing
         }
     }
 
+    /// In London, the clocks go back on 25 October, so that day has 25 hours.
+    @Test func hasEachDateOnlyOnceWhenTheClocksGoBack() throws {
+        let london = try USNODay.at("London", "2026-06-21").place
+        for now in ["2026-10-21T23:00:00Z", "2026-10-22T22:59:00Z"] {
+            let week = try week(at: london, now: instant(now))
+            #expect(week.map(\.day.duration) == [24, 24, 24, 25, 24, 24, 24].map { $0 * 3600 })
+            #expect(try week.map(\.date) == (22...28).map { CalendarDate(of: try instant("2026-10-\($0)T12:00:00Z"), in: phoneTimeZone) })
+        }
+    }
+
     /// It is then 16:00 on 20 June on the phone in London.
     @Test func startsAtMidnightAtThePlace() throws {
         let tokyo = try USNODay.at("Tokyo", "2026-06-21")
@@ -49,7 +59,6 @@ import Testing
 
     /// Apia has no 30 December in 2011, because the island went across the date line.
     @Test func has7DaysAlsoWhenADateDoesNotExist() throws {
-        let apia = try Place(name: "Apia", latitude: -13.83, longitude: -171.77, timeZone: #require(TimeZone(identifier: "Pacific/Apia")))
         let dates = try week(at: apia, now: instant("2011-12-28T22:00:00Z")).map(\.date)
         let expected = try [28, 29, 31, 32, 33, 34, 35].map {
             CalendarDate(of: try instant("2011-12-01T12:00:00Z") + ($0 - 1) * 24 * 3600, in: phoneTimeZone)

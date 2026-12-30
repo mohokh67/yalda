@@ -10,9 +10,16 @@ struct DatePickerScreen: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
+        // The dates are the ones at the Place. The date on the phone can be different.
+        let timeZone = report.timeZone.withoutClockChanges(at: .now)
+        let dates = CalendarDate.selectable
         NavigationStack {
             ScrollView {
-                DatePicker("Date", selection: day, in: report.selectableDates, displayedComponents: .date)
+                DatePicker(
+                    "Date", selection: noon(in: timeZone),
+                    in: dates.lowerBound.noon(in: timeZone)...dates.upperBound.noon(in: timeZone),
+                    displayedComponents: .date
+                )
                     .datePickerStyle(.graphical)
                     .padding(.horizontal)
             }
@@ -24,17 +31,17 @@ struct DatePickerScreen: View {
                 }
             }
         }
-        // The dates are the ones at the Place. The date on the phone can be different.
-        .environment(\.timeZone, report.timeZone)
-        .environment(\.calendar, .current(in: report.timeZone))
+        .environment(\.timeZone, timeZone)
+        .environment(\.calendar, .current(in: timeZone))
         .presentationDetents([.medium, .large])
     }
 
-    private var day: Binding<Date> {
+    /// The picker needs a moment for each date.
+    private func noon(in timeZone: TimeZone) -> Binding<Date> {
         Binding {
-            report.day.start
+            report.date.noon(in: timeZone)
         } set: {
-            selectedDate = CalendarDate(of: $0, in: report.timeZone)
+            selectedDate = CalendarDate(of: $0, in: timeZone)
         }
     }
 }

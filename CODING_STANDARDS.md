@@ -71,6 +71,10 @@ Only the standards that no linter or formatter enforces.
   clocks were not a full number of minutes from UTC, such as Kolkata in 1905.
 - **Keep a date that the user selects as a `CalendarDate`**, not as a moment. A moment is a different
   date at a different Place.
+- **Give the date picker of iOS a time zone without clock changes**, as `DatePickerScreen` does. With the time
+  zone of the Place, it stops the app near a date that does not exist, such as in Apia in December 2011.
+- **Test a rule about days with a day of 25 hours too**, and with a phone that is far from the Place. A day of
+  23 hours, or a phone in London, does not find each mistake.
 - **A text with "today", "tomorrow" or "now" needs a second version** for a Sky Report that is not Today.
 - **Do not give the present moment to a view that calculates many Sky Reports.** The main screen changes
   each minute, and SwiftUI then calculates the view again. Give it a value that changes only with the day,
