@@ -67,6 +67,14 @@ Only the standards that no linter or formatter enforces.
   Check steps of 0.01°, because the lowest contrast is between two rows of the color table.
 - **Count days from noon to noon.** In some time zones, for example in Santiago, a day can start at
   01:00. A difference between two midnights is then one day too small.
+- **Round a time to the minute on the clock of the Place**, not to the minute in UTC. Before 1972, some
+  clocks were not a full number of minutes from UTC, such as Kolkata in 1905.
+- **Keep a date that the user selects as a `CalendarDate`**, not as a moment. A moment is a different
+  date at a different Place.
+- **A text with "today", "tomorrow" or "now" needs a second version** for a Sky Report that is not Today.
+- **Do not give the present moment to a view that calculates many Sky Reports.** The main screen changes
+  each minute, and SwiftUI then calculates the view again. Give it a value that changes only with the day,
+  as `HorizonScreen` does for `Week`.
 - **Give VoiceOver full words** for a short unit, name or sign, such as "3 h 50 min", "Thu 31 Dec"
   or "+3 min 58 s".
   In a combined element, set the label on the view. The label of a `Text` inside a `Text` is lost.

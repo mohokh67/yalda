@@ -14,6 +14,9 @@ struct ComingUp: View {
                 Text(hasPlace ? "Coming up" : "Coming up worldwide")
                     .font(.title3.weight(.semibold))
                     .accessibilityAddTraits(.isHeader)
+                if !report.isToday {
+                    Text("From \(report.day.start, format: .dateTime.day().month(.wide).year())").font(.footnote)
+                }
                 if !hasPlace {
                     Text("You can see an eclipse from only a part of the Earth.").font(.footnote)
                 }
