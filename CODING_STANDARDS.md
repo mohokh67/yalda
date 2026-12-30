@@ -32,7 +32,12 @@ Only the standards that no linter or formatter enforces.
 - **The time zone of times on the screen** comes from `.environment(\.timeZone, report.timeZone)`.
   `Text` ignores the time zone of a date format, and then shows the time of the phone.
 - **A period can go across midnight.** `Date.IntervalFormatStyle` then adds the dates to the times.
-  Use `PeriodText`, and check a Place where Golden Hour ends after midnight, such as Anchorage in June.
+  Do as `PeriodText` in `LightTimes.swift` does, and check a Place where Golden Hour ends after
+  midnight, such as Anchorage in June.
+- **Mark a time that is not on the day of the report**, such as "from 00:36, on the next day". It
+  looks like a time of this day. The Sky Report says which periods need the mark.
+- **A test does not skip a case because of the value under test.** Decide with the reference value
+  if a check applies. A wrong value can else skip its own check.
 - **Build settings are only in `Config/*.xcconfig`**, not in the project file.
 - **User text is in `Localizable.xcstrings`**, with a comment for the translator.
 - **Text on a color that changes** is white or black, the one with more contrast. Only this pair
