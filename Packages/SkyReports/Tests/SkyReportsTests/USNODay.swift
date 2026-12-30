@@ -2,7 +2,7 @@ import Foundation
 import SkyReports
 import Testing
 
-/// The saved USNO values for the Sun on one day at one Place.
+/// The saved USNO values for the Sun and the Moon on one day at one Place.
 ///
 /// The files belong to the tests of the Astronomy Engine package. These tests read the same
 /// files, so that there is only one copy. See `SOURCES.md` next to the files.
@@ -13,6 +13,7 @@ struct USNODay: Sendable, CustomTestStringConvertible {
     private let offset: Double
     /// In time order.
     private let events: [Event]
+    private let moonEvents: [Event]
 
     private struct Event {
         let name: String
@@ -39,12 +40,24 @@ struct USNODay: Sendable, CustomTestStringConvertible {
     /// The Sun is at its highest point.
     var upperTransit: Date? { times(of: "Upper Transit").first }
 
+    var moonrises: [Date] { times(of: "Rise", in: moonEvents) }
+    var moonsets: [Date] { times(of: "Set", in: moonEvents) }
+    /// Whether USNO says that the Moon is above or below the horizon all day.
+    let isMoonAlwaysUp, isMoonAlwaysDown: Bool
+    /// The percentage of the Moon that is lit at noon.
+    let illumination: Int
+    /// USNO names the Moon Phase from the Moon at noon. It gives a New Moon, a First Quarter, a Full Moon
+    /// or a Last Quarter with its date. If it is on this day, this day has its name.
+    let phase: SkyReport.Moon.Phase
+
     /// How long the Sun is up between the first and the last minute of the day, in seconds.
     let daylight: TimeInterval
 
     static let all: [USNODay] = {
         do {
-            let days = try ["usno-days.json", "usno-short-days.json", "usno-next-events.json"].flatMap { try read($0, as: [Saved].self) }
+            let days = try [
+                "usno-days.json", "usno-short-days.json", "usno-next-events.json", "usno-moon-days.json",
+            ].flatMap { try read($0, as: [Saved].self) }
             return try days.map { try USNODay($0, place: TestCases.place(named: $0.place)) }
         } catch {
             fatalError("Cannot read the saved USNO values: \(error)")
@@ -64,13 +77,25 @@ struct USNODay: Sendable, CustomTestStringConvertible {
         date = saved.date
         offset = data.tz
         noon = try instant("12:00")
-        events = try data.sundata.compactMap { phenomenon in
+        func events(_ phenomena: [Saved.Phenomenon]) throws -> [Event] {
             // A note such as "Object continuously above the Horizon" has no time.
-            try phenomenon.time.map { Event(name: phenomenon.phen, time: try instant($0)) }
+            try phenomena.compactMap { phenomenon in
+                try phenomenon.time.map { Event(name: phenomenon.phen, time: try instant($0)) }
+            }
         }
+        self.events = try events(data.sundata)
+        moonEvents = try events(data.moondata)
+        isMoonAlwaysUp = data.moondata.contains { $0.phen == "Object continuously above the Horizon" }
+        isMoonAlwaysDown = data.moondata.contains { $0.phen == "Object continuously below the Horizon" }
+        illumination = try #require(Int(data.fracillum.dropLast()))
+        // The clocks can change on this day, and USNO uses one offset. So compare with the day at the Place.
+        let moment = try data.closestphase.time(offset: data.tz)
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = place.timeZone
+        phase = try #require(phases[calendar.isDate(moment, inSameDayAs: noon) ? data.closestphase.phase : data.curphase])
 
         // The Sun is up before each Sunset, and after a Sunrise that is the last event of the day.
-        let horizonEvents = events.filter { ["Rise", "Set"].contains($0.name) }
+        let horizonEvents = self.events.filter { ["Rise", "Set"].contains($0.name) }
         var isUp = horizonEvents.first?.name == "Set"
             || data.sundata.contains { $0.phen == "Object continuously above the Horizon" }
         let midnight = try instant("00:00")
@@ -83,11 +108,15 @@ struct USNODay: Sendable, CustomTestStringConvertible {
         self.daylight = daylight
     }
 
-    private static func instant(_ date: String, _ clock: String, offset: Double) throws -> Date {
+    static func instant(_ date: String, _ clock: String, offset: Double) throws -> Date {
         try Date("\(date)T\(clock):00Z", strategy: .iso8601).addingTimeInterval(-offset * 3600)
     }
 
     private func times(of event: String) -> [Date] {
+        times(of: event, in: events)
+    }
+
+    private func times(of event: String, in events: [Event]) -> [Date] {
         events.filter { $0.name == event }.map(\.time)
     }
 }
@@ -125,6 +154,13 @@ private struct SavedSeconds: Decodable {
     let seconds: [String: TimeInterval]
 }
 
+/// The names of USNO. It has two names for the Last Quarter.
+let phases: [String: SkyReport.Moon.Phase] = [
+    "New Moon": .newMoon, "Waxing Crescent": .waxingCrescent, "First Quarter": .firstQuarter,
+    "Waxing Gibbous": .waxingGibbous, "Full Moon": .fullMoon, "Waning Gibbous": .waningGibbous,
+    "Last Quarter": .lastQuarter, "Third Quarter": .lastQuarter, "Waning Crescent": .waningCrescent,
+]
+
 /// Reads a saved file. The tests never use the network.
 func read<Value: Decodable>(
     _ file: String, as type: Value.Type, decoder: JSONDecoder = JSONDecoder()
@@ -160,12 +196,43 @@ struct TestCases: Decodable {
     }
 }
 
+/// A New Moon, a First Quarter, a Full Moon or a Last Quarter, as USNO gives it.
+struct MoonPhaseMoment: Decodable, Sendable, CustomTestStringConvertible {
+    let phase: String
+    let year, month, day: Int
+    /// Rounded to the minute.
+    let time: String
+
+    var date: String { String(format: "%04d-%02d-%02d", year, month, day) }
+    var testDescription: String { "\(phase) \(date)" }
+
+    func time(offset: Double) throws -> Date {
+        try USNODay.instant(date, time, offset: offset)
+    }
+
+    /// All 50 of 2026, in UTC. They are the same for all Places.
+    static let all: [MoonPhaseMoment] = {
+        do {
+            return try read("usno-moon-phases.json", as: SavedPhases.self).phasedata
+        } catch {
+            fatalError("Cannot read the saved Moon Phases: \(error)")
+        }
+    }()
+
+    private struct SavedPhases: Decodable { let phasedata: [MoonPhaseMoment] }
+}
+
 private struct Saved: Decodable {
     struct Response: Decodable { let properties: Properties }
-    struct Properties: Decodable { let data: SunData }
-    struct SunData: Decodable {
+    struct Properties: Decodable { let data: SkyData }
+    struct SkyData: Decodable {
         let tz: Double
         let sundata: [Phenomenon]
+        let moondata: [Phenomenon]
+        /// Such as "45%".
+        let fracillum: String
+        let curphase: String
+        let closestphase: MoonPhaseMoment
     }
     struct Phenomenon: Decodable {
         let phen: String
