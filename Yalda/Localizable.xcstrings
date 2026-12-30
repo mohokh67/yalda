@@ -13,6 +13,9 @@
     "%@ time, %@ behind your iPhone" : {
       "comment" : "The times are not in the time zone of the phone. The values are the name of the place and a length of time, such as 5 hours"
     },
+    "%@ – %@" : {
+      "comment" : "A period, such as 22:35 – 02:58. The values are the times when it starts and ends"
+    },
     "%@%lld min %lld s" : {
       "comment" : "The change of Daylight in minutes and seconds. The first value is + or −"
     },
@@ -31,17 +34,59 @@
     "Add a place to see its Sunrise, Sunset and Daylight." : {
       "comment" : "At the first start, above the button"
     },
+    "all day" : {
+      "comment" : "In the place of the times, when a period such as Golden Hour goes on all day"
+    },
+    "Astronomical" : {
+      "comment" : "The third stage of Twilight. The title above it is \"Twilight\""
+    },
+    "Blue Hour" : {
+      "comment" : "The time before the morning Golden Hour and after the evening Golden Hour"
+    },
     "City, postcode or address" : {
       "comment" : "The hint in the search field"
+    },
+    "Civil" : {
+      "comment" : "The first stage of Twilight. The title above it is \"Twilight\""
     },
     "Daylight" : {
       "comment" : "The length of time from Sunrise to Sunset"
     },
+    "Evening" : {
+      "comment" : "The title of the column with the periods in the evening"
+    },
+    "Evening, %@" : {
+      "comment" : "VoiceOver reads this for a period in the evening. The value is a period, such as \"from 17:26 to 18:30\", or the reason why there is none"
+    },
     "Find a place" : {
       "comment" : "VoiceOver reads this for the button with the magnifying glass"
     },
+    "from %@" : {
+      "comment" : "A period that goes on all night, until the next morning. The value is the time when it starts"
+    },
+    "from %@ to %@" : {
+      "comment" : "VoiceOver reads this for a period. The values are the times when it starts and ends"
+    },
+    "Fully dark" : {
+      "comment" : "The name of the time after the three stages of Twilight, when the Sun gives no light"
+    },
+    "Golden Hour" : {
+      "comment" : "The time when the Sun is low and gives warm light"
+    },
+    "Golden Hour and Blue Hour" : {
+      "comment" : "The title of a section"
+    },
     "in %@" : {
       "comment" : "The time until Sunrise or Sunset. The value is a length of time, such as 3 h 50 min"
+    },
+    "Morning" : {
+      "comment" : "The title of the column with the periods in the morning"
+    },
+    "Morning, %@" : {
+      "comment" : "VoiceOver reads this for a period in the morning. The value is a period, such as \"from 05:48 to 06:53\", or the reason why there is none"
+    },
+    "Nautical" : {
+      "comment" : "The second stage of Twilight. The title above it is \"Twilight\""
     },
     "Next Event" : {
       "comment" : "VoiceOver reads this after the Sunrise or the Sunset that is highlighted, because it is the next one"
@@ -64,6 +109,15 @@
     "None today" : {
       "comment" : "In the place of the time, on a day with no Sunrise or no Sunset"
     },
+    "None, because the Sun stays too high" : {
+      "comment" : "In the place of the times, when a period such as Blue Hour does not occur"
+    },
+    "None, because the Sun stays too low" : {
+      "comment" : "In the place of the times, when a period such as Golden Hour does not occur"
+    },
+    "One period, from morning to evening" : {
+      "comment" : "Below the times of a period such as Golden Hour, when it does not stop at noon"
+    },
     "Search isn't available" : {
       "comment" : "There is no internet, or the search service does not answer"
     },
@@ -85,11 +139,20 @@
     "Sunset tomorrow" : {
       "comment" : "The title above the time of the next Sunset"
     },
+    "The sky does not get fully dark" : {
+      "comment" : "In the place of the times when the sky is fully dark, on a summer night"
+    },
     "This place isn't available now" : {
       "comment" : "The title of an alert, after the user selects a place in the list"
     },
     "Try again" : {
       "comment" : "A button that repeats the search"
+    },
+    "Twilight" : {
+      "comment" : "The title of a section. It is the time before Sunrise and after Sunset"
+    },
+    "until %@" : {
+      "comment" : "A period that started in the evening before and goes on all night. The value is the time when it ends"
     },
     "Where is your horizon?" : {
       "comment" : "The title at the first start. It asks the user for a place"

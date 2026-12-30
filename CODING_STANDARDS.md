@@ -31,6 +31,8 @@ Only the standards that no linter or formatter enforces.
   between the lowest and the highest point, as `SunCalculator` does. Test with short days and nights.
 - **The time zone of times on the screen** comes from `.environment(\.timeZone, report.timeZone)`.
   `Text` ignores the time zone of a date format, and then shows the time of the phone.
+- **A period can go across midnight.** `Date.IntervalFormatStyle` then adds the dates to the times.
+  Use `PeriodText`, and check a Place where Golden Hour ends after midnight, such as Anchorage in June.
 - **Build settings are only in `Config/*.xcconfig`**, not in the project file.
 - **User text is in `Localizable.xcstrings`**, with a comment for the translator.
 - **Text on a color that changes** is white or black, the one with more contrast. Only this pair

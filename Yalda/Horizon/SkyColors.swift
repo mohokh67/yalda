@@ -39,6 +39,8 @@ struct SkyColors {
     }
     var groundInk: Color { Self.ink(isWhite: isDarkMode) }
 
+    var lights: LightColors { isDarkMode ? .dark : .light }
+
     private static func ink(isWhite: Bool) -> Color { isWhite ? .white : .black }
 
     /// The columns are zenith, middle, horizon and ground. Where the text color above the arc changes,
@@ -81,6 +83,11 @@ struct ColorTable {
         guard let below = rows.last(where: { $0.altitude < altitude }) else { return above.colors }
         let part = (altitude - below.altitude) / (above.altitude - below.altitude)
         return zip(below.colors, above.colors).map { $0.mixed(with: $1, by: part) }
+    }
+
+    /// A table with one color in each row.
+    init(_ rows: [(altitude: Double, color: RGB)]) {
+        self.rows = rows.map { ($0.altitude, [$0.color]) }
     }
 
     /// For a table with one color in each row.
