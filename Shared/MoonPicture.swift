@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 
 /// The Moon as a person at the Place sees it. The code draws it, so it is sharp at each size.
 struct MoonPicture: View {
@@ -6,7 +7,19 @@ struct MoonPicture: View {
     let phaseAngle: Double
     let isUpsideDown: Bool
 
+    /// Always `fullColor` in the app.
+    @Environment(\.widgetRenderingMode) private var renderingMode
+
     var body: some View {
+        if renderingMode == .fullColor {
+            picture
+        } else {
+            // On a tinted or clear Home Screen, iOS gives all colors the same white. So the dark side must be transparent.
+            picture.luminanceToAlpha()
+        }
+    }
+
+    private var picture: some View {
         Canvas { context, size in
             let radius = min(size.width, size.height) / 2
             // The center is at 0, 0, and north is up.
@@ -113,4 +126,16 @@ struct MoonPicture: View {
         Area(latitude: 8, longitude: -38, radius: 2), // Kepler
         Area(latitude: 24, longitude: -47, radius: 2), // Aristarchus
     ]
+}
+
+/// A Moon in small, on the ground or in the sky of the present moment.
+struct SmallMoonPicture: View {
+    let phaseAngle: Double
+    let isUpsideDown: Bool
+
+    var body: some View {
+        MoonPicture(phaseAngle: phaseAngle, isUpsideDown: isUpsideDown)
+            // In light mode, the ground and the sky in Daylight are almost as bright as the Moon.
+            .overlay { Circle().strokeBorder(.primary.opacity(0.25), lineWidth: 0.5) }
+    }
 }

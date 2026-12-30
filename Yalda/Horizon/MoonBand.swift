@@ -17,6 +17,7 @@ struct MoonBand: View {
             MoonDisc(moon: moon, size: 132)
             VStack(alignment: .leading, spacing: 12) {
                 MoonPhaseName(moon: moon, alignment: .leading, font: .title3.weight(.semibold), detailsFont: .subheadline)
+                    .accessibilityAddTraits(.isHeader)
                 if let riseAndSet = moon.riseAndSet {
                     MoonriseAndMoonset(riseAndSet: riseAndSet, isToday: isToday)
                 }
@@ -28,7 +29,7 @@ struct MoonBand: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, HorizonScreen.sideMargin)
         .padding(.vertical, 28)
-        .background(LinearGradient(colors: sky.moonBand.map(\.color), startPoint: .top, endPoint: .bottom))
+        .background(sky.moonGradient)
     }
 }
 
@@ -40,6 +41,7 @@ struct MoonHero: View {
         VStack(spacing: 14) {
             MoonDisc(moon: moon, size: 236)
             MoonPhaseName(moon: moon, alignment: .center, font: .largeTitle.weight(.medium), detailsFont: .title3)
+                .accessibilityAddTraits(.isHeader)
             NextTime(name: "Next Full Moon", time: moon.nextFullMoon, alignment: .center)
         }
         .multilineTextAlignment(.center)
@@ -58,40 +60,6 @@ private struct MoonDisc: View {
             .frame(width: size, height: size)
             // A New Moon gives no light.
             .shadow(color: RGB(0xDCE6FF).color.opacity(0.4 * Double(moon.illumination) / 100), radius: size / 6)
-    }
-}
-
-/// The Moon Phase, with the Illumination below it.
-private struct MoonPhaseName: View {
-    let moon: SkyReport.Moon
-    let alignment: HorizontalAlignment
-    let font: Font
-    let detailsFont: Font
-
-    var body: some View {
-        VStack(alignment: alignment, spacing: 1) {
-            Text(moon.phase.name)
-                .font(font)
-                .accessibilityLabel(Text("Moon Phase, \(String(localized: moon.phase.name))"))
-            Text("\(moon.illumination)% lit").font(detailsFont)
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isHeader)
-    }
-}
-
-/// An event that can be on a different day, so its date is before its time.
-private struct NextTime: View {
-    let name: LocalizedStringKey
-    let time: Date
-    let alignment: HorizontalAlignment
-
-    var body: some View {
-        VStack(alignment: alignment, spacing: 1) {
-            Text(name).font(.subheadline)
-            DayAndTime(time: time).font(.headline)
-        }
-        .accessibilityElement(children: .combine)
     }
 }
 

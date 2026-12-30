@@ -19,18 +19,6 @@ struct FullMoonPicture: View {
     }
 }
 
-/// A Moon that is not in the night sky.
-struct SmallMoonPicture: View {
-    let phaseAngle: Double
-    let isUpsideDown: Bool
-
-    var body: some View {
-        MoonPicture(phaseAngle: phaseAngle, isUpsideDown: isUpsideDown)
-            // In light mode, the ground is almost as bright as the Moon.
-            .overlay { Circle().strokeBorder(.primary.opacity(0.25), lineWidth: 0.5) }
-    }
-}
-
 struct SolarEclipsePicture: View {
     let kind: SkyReport.Eclipse.Kind
 

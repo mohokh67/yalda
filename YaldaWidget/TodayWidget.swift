@@ -2,7 +2,8 @@ import SkyReports
 import SwiftUI
 import WidgetKit
 
-/// Sunrise, Sunset and Daylight of Today at one Place, with the Next Event in large text.
+/// Sunrise, Sunset and Daylight of Today at one Place, with the Next Event in large text. The medium size also has
+/// Golden Hour and the Moon.
 struct TodayWidget: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: "Today", intent: PlaceSelection.self, provider: SkyReportTimeline()) { entry in
@@ -11,8 +12,8 @@ struct TodayWidget: Widget {
                 .widgetURL(entry.place?.link)
         }
         .configurationDisplayName("Today")
-        .description("Sunrise, Sunset and Daylight for one place.")
-        .supportedFamilies([.systemSmall])
+        .description("Sunrise, Sunset and Daylight for one place. The wide size also has Golden Hour and the Moon Phase.")
+        .supportedFamilies([.systemSmall, .systemMedium])
         // The horizon goes from one edge to the other.
         .contentMarginsDisabled()
     }
@@ -23,20 +24,24 @@ struct TodayWidget: Widget {
 struct TodayWidgetView: View {
     let entry: SkyReportEntry
 
+    @Environment(\.widgetFamily) private var family
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dynamicTypeSize) private var textSize
     @Environment(\.showsWidgetContainerBackground) private var hasBackground
 
     var body: some View {
         let sky = SkyColors(entry, scheme: scheme)
-        // Without the background, the color of the text comes from the mode of the phone.
-        let (skyInk, groundInk) = hasBackground ? (sky.skyInk, sky.groundInk) : (.primary, .primary)
+        let (skyInk, groundInk) = sky.inks(hasBackground: hasBackground)
+        let isWide = family == .systemMedium
         Group {
             if let place = entry.place, let sun = entry.report.sun {
                 if textSize.isTooLargeForPicture {
-                    TodayList(place: place, report: entry.report, sun: sun).foregroundStyle(skyInk)
+                    TodayList(place: place, report: entry.report, sun: sun, isWide: isWide).foregroundStyle(skyInk)
                 } else {
-                    TodayPicture(place: place, report: entry.report, sun: sun, sky: sky, skyInk: skyInk, groundInk: groundInk)
+                    TodayPicture(
+                        place: place, report: entry.report, sun: sun, sky: sky, skyInk: skyInk, groundInk: groundInk,
+                        isWide: isWide
+                    )
                 }
             } else {
                 NoPlace(moon: entry.report.moon, hasBackground: hasBackground)
@@ -51,16 +56,14 @@ struct TodayWidgetView: View {
 struct TodayWidgetBackground: View {
     let entry: SkyReportEntry
 
+    @Environment(\.widgetFamily) private var family
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         let sky = SkyColors(entry, scheme: scheme)
         if entry.place == nil {
-            VStack(spacing: 0) {
-                LinearGradient(colors: sky.moonBand.map(\.color), startPoint: .top, endPoint: .bottom)
-                RGB.accent.color.frame(height: NoPlace.buttonHeight)
-            }
+            NoPlace.Background(sky: sky)
         } else if textSize.isTooLargeForPicture {
             // `skyInk` fits only this part of the sky.
             LinearGradient(colors: [sky.zenith.color, sky.middle.color], startPoint: .top, endPoint: .bottom)
@@ -68,7 +71,7 @@ struct TodayWidgetBackground: View {
             VStack(spacing: 0) {
                 // On a small iPhone, the time ends at 85% of the sky.
                 sky.gradient(middleLocation: 0.85)
-                sky.ground.color.frame(height: TodayPicture.groundHeight)
+                sky.ground.color.frame(height: TodayPicture.groundHeight(isWide: family == .systemMedium))
             }
         }
     }
@@ -82,60 +85,138 @@ private struct TodayPicture: View {
     let sky: SkyColors
     let skyInk: Color
     let groundInk: Color
+    let isWide: Bool
 
-    static let groundHeight: CGFloat = 44
+    static func groundHeight(isWide: Bool) -> CGFloat { isWide ? 58 : 44 }
+    private var groundHeight: CGFloat { Self.groundHeight(isWide: isWide) }
+    private var isPolarNight: Bool { if case .polarNight = sun.allDay { true } else { false } }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            VStack(alignment: .leading, spacing: 0) {
-                PlaceName(place: place, report: report).font(.caption)
-                NextEventText(sun: sun, timeFont: .largeTitle.weight(.light))
+            if isWide {
+                headline
+                    .frame(maxHeight: .infinity, alignment: .top)
+                    // Below the Moon.
+                    .background { if !isPolarNight { arc(maxRise: 48).padding(.top, 48) } }
+                    .horizonLine(groundInk)
+            } else {
+                headline.layoutPriority(1)
+                // The arc gets the room that the text does not need, so it is lower on a small iPhone.
+                arc(maxRise: 40).frame(minHeight: 12).horizonLine(groundInk)
             }
-            .foregroundStyle(skyInk)
-            .padding([.top, .horizontal], 13)
-            .layoutPriority(1)
-            // The arc gets the room that the text does not need, so it is lower on a small iPhone.
-            GeometryReader { arc(rise: min($0.size.height, 40)).frame(maxHeight: .infinity, alignment: .bottom) }
-                .frame(minHeight: 12)
             // The text of all columns has the same size.
             ViewThatFits(in: .horizontal) {
-                times.font(.caption2)
-                times.font(.caption2.scaled(by: 0.9))
-                times.font(.caption2.scaled(by: 0.8))
+                ForEach([1, 0.9, 0.8], id: \.self) {
+                    if isWide { wideGround(textScale: $0) } else { ground.font(.caption2.scaled(by: $0)) }
+                }
+                if isWide { wideGroundInRows }
             }
-            .padding(.horizontal, 8)
-            .frame(height: Self.groundHeight)
+            .padding(.horizontal, isWide ? 14 : 8)
+            .frame(height: groundHeight)
             .foregroundStyle(groundInk)
         }
     }
 
-    @ViewBuilder private var times: some View {
+    private var headline: some View {
+        HStack(alignment: .top, spacing: 8) {
+            VStack(alignment: .leading, spacing: 0) {
+                PlaceName(place: place, report: report).font(.caption)
+                NextEventText(sun: sun, timeFont: .largeTitle.weight(.light))
+            }
+            if isWide {
+                Spacer(minLength: 0)
+                HStack(spacing: 8) {
+                    MoonPhaseName(
+                        moon: report.moon, alignment: .trailing, font: .caption.weight(.semibold), detailsFont: .caption
+                    )
+                    SmallMoonPicture(phaseAngle: report.moon.phaseAngle, isUpsideDown: report.moon.isUpsideDown)
+                        .frame(width: 34, height: 34)
+                }
+                .fixedSize()
+                .readAfterSun()
+            }
+        }
+        .foregroundStyle(skyInk)
+        .padding([.top, .horizontal], 13)
+    }
+
+    @ViewBuilder private var ground: some View {
         if sun.allDay == nil {
             HStack(spacing: 2) {
-                SunValues(sun: sun) { name, value in
-                    VStack(spacing: 0) {
-                        name
-                        value.fontWeight(.semibold)
-                    }
-                    .fixedSize()
-                    .frame(maxWidth: .infinity)
-                }
+                SunValues(sun: sun) { column($0, $1).frame(maxWidth: .infinity) }
             }
         } else {
             AllDayEnd(sun: sun)
         }
     }
 
-    /// The ground hides the arc, because the times are there. On a Polar Night, all of the arc is below the horizon,
-    /// so it stays visible next to the date.
-    private func arc(rise: CGFloat) -> some View {
-        let isPolarNight = if case .polarNight = sun.allDay { true } else { false }
-        return SunArc(sun: sun, day: report.day, geometry: .widget(rise: rise), sky: sky)
-            .frame(height: rise + (isPolarNight ? Self.groundHeight : 0), alignment: .top)
+    @ViewBuilder private func wideGround(textScale: CGFloat) -> some View {
+        let (font, valueFont) = (Font.caption2.scaled(by: textScale), Font.footnote.scaled(by: textScale))
+        if sun.allDay == nil {
+            VStack(spacing: 3) {
+                HStack(spacing: 2) {
+                    SunValues(sun: sun) { column($0, $1.font(valueFont)).frame(maxWidth: .infinity) }
+                }
+                GoldenHour(periods: sun.goldenHour) { name, value in
+                    HStack(spacing: 5) {
+                        Circle().fill(sky.lights.golden.color).frame(width: 7, height: 7).accessibilityHidden(true)
+                        name
+                        value.fontWeight(.semibold)
+                    }
+                }
+            }
+            .font(font)
+        } else {
+            HStack(spacing: 12) {
+                AllDayEnd(sun: sun).fixedSize()
+                if isPolarNight { arcBelowHorizon } else { Spacer(minLength: 0) }
+                GoldenHour(periods: sun.goldenHour) { column($0, $1) }
+            }
+            .font(valueFont)
+        }
+    }
+
+    /// For a Golden Hour that starts after midnight on a day with Midnight Sun, because its text is very long.
+    private var wideGroundInRows: some View {
+        VStack(alignment: .leading, spacing: 1) {
+            AllDayEnd(sun: sun, isInOneLine: true)
+            GoldenHour(periods: sun.goldenHour, row: nameAboveValue)
+        }
+        .font(.caption2)
+        .minimumScaleFactor(0.8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// On a Polar Night, all of the arc is below the horizon, so it is between the texts. The text ends above its ends.
+    private var arcBelowHorizon: some View {
+        SunArc(sun: sun, day: report.day, geometry: .widget(rise: 0, groundHeight: groundHeight), sky: sky)
+            .frame(height: groundHeight, alignment: .top)
             .clipped()
-            .padding(.leading, isPolarNight ? 72 : 0)
+            .padding(.horizontal, -30)
+    }
+
+    private func column(_ name: Text, _ value: Text) -> some View {
+        VStack(spacing: 0) {
+            name
+            value.fontWeight(.semibold)
+        }
+        .fixedSize()
+    }
+
+    private func arc(maxRise: CGFloat) -> some View {
+        GeometryReader { arc(rise: min($0.size.height, maxRise)).frame(maxHeight: .infinity, alignment: .bottom) }
+    }
+
+    /// The ground hides the arc, because the times are there. On a Polar Night, all of the arc is below the horizon,
+    /// so in the small size it stays visible next to the date.
+    private func arc(rise: CGFloat) -> some View {
+        // The room for the text next to the arc.
+        let leading: CGFloat = if isWide { 130 } else if isPolarNight { 72 } else { 0 }
+        return SunArc(sun: sun, day: report.day, geometry: .widget(rise: rise, groundHeight: groundHeight), sky: sky)
+            .frame(height: rise + (isPolarNight ? groundHeight : 0), alignment: .top)
+            .clipped()
+            .padding(.leading, leading)
             .frame(height: rise, alignment: .top)
-            .overlay(alignment: .bottom) { groundInk.opacity(0.5).frame(height: 1).offset(y: 1) }
     }
 }
 
@@ -144,13 +225,11 @@ private struct TodayList: View {
     let place: SavedPlace
     let report: SkyReport
     let sun: SkyReport.Sun
+    let isWide: Bool
 
     var body: some View {
-        // As large as the user wants, but all values must be visible.
-        ViewThatFits {
-            ForEach(DynamicTypeSize.allCases.reversed(), id: \.self) {
-                list.dynamicTypeSize(...$0)
-            }
+        FittingText {
+            if isWide { wideList } else { list }
         }
         .padding(12)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -158,49 +237,58 @@ private struct TodayList: View {
 
     private var list: some View {
         VStack(alignment: .leading, spacing: 1) {
-            PlaceName(place: place, report: report)
-                .font(.caption2)
-                // A long name must not make all the text smaller.
-                .frame(minWidth: 0, idealWidth: 0, maxWidth: .infinity, alignment: .leading)
-            NextEventText(sun: sun, timeFont: .title.weight(.medium))
+            headline
             Spacer(minLength: 2)
-            if sun.allDay == nil {
-                SunValues(sun: sun, isNextHidden: true) { name, value in
-                    HStack(spacing: 6) {
-                        name.frame(maxWidth: .infinity, alignment: .leading)
-                        value.fontWeight(.semibold).layoutPriority(1)
-                    }
-                }
-                .font(.caption2)
-            } else {
-                AllDayEnd(sun: sun).font(.caption)
-            }
+            values
         }
     }
-}
 
-private struct PlaceName: View {
-    let place: SavedPlace
-    let report: SkyReport
-
-    var body: some View {
-        HStack(spacing: 4) {
-            Text(place.name)
-            // Without a name, the text already says it.
-            if place.isCurrentLocation, place.place.name != nil {
-                Image(systemName: "location.fill")
-                    .imageScale(.small)
-                    .accessibilityLabel("Current Location")
+    private var wideList: some View {
+        VStack(alignment: .leading, spacing: 1) {
+            HStack(alignment: .top, spacing: 14) {
+                VStack(alignment: .leading, spacing: 1) { headline }
+                    // Without this, VoiceOver reads the first value of the other column before the Next Event.
+                    .accessibilitySortPriority(1)
+                VStack(alignment: .leading, spacing: 1) {
+                    values
+                    HStack(spacing: 6) {
+                        SmallMoonPicture(phaseAngle: report.moon.phaseAngle, isUpsideDown: report.moon.isUpsideDown)
+                            .frame(width: 20, height: 20)
+                        MoonPhaseName(
+                            moon: report.moon, alignment: .leading, font: .caption2.weight(.semibold), detailsFont: .caption2,
+                            hasIllumination: false
+                        )
+                        .lineLimit(1)
+                    }
+                    .readAfterSun()
+                }
+                // As wide as its longest row, so that only the name of the Place can be cut off.
+                .fixedSize(horizontal: true, vertical: false)
             }
-            if let text = report.timeDifferenceText(at: place) {
-                Text(verbatim: report.timeDifference.signedHours)
-                    .fontWeight(.semibold)
-                    .layoutPriority(1)
-                    .accessibilityLabel(text)
-            }
+            // Without this, the stack offers less height, and the text of the Next Event becomes small.
+            .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 2)
+            GoldenHour(periods: sun.goldenHour, row: nameAboveValue).font(.caption2)
         }
-        .lineLimit(1)
-        .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder private var headline: some View {
+        PlaceName(place: place, report: report).inList
+        NextEventText(sun: sun, timeFont: .title.weight(.medium))
+    }
+
+    @ViewBuilder private var values: some View {
+        if sun.allDay == nil {
+            SunValues(sun: sun, isNextHidden: true) { name, value in
+                HStack(spacing: 6) {
+                    name.frame(maxWidth: .infinity, alignment: .leading)
+                    value.fontWeight(.semibold).layoutPriority(1)
+                }
+            }
+            .font(.caption2)
+        } else {
+            AllDayEnd(sun: sun).font(.caption)
+        }
     }
 }
 
@@ -231,10 +319,13 @@ private struct NextEventText: View {
 /// When the Polar Night or the Midnight Sun ends.
 private struct AllDayEnd: View {
     let sun: SkyReport.Sun
+    var isInOneLine = false
 
     var body: some View {
         if let next = sun.nextEvent {
-            VStack(alignment: .leading, spacing: 0) {
+            let layout = isInOneLine
+                ? AnyLayout(HStackLayout(spacing: 5)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+            layout {
                 Text(next.title)
                 EventTime(next: next).fontWeight(.semibold)
             }
@@ -254,6 +345,54 @@ private struct EventTime: View {
                 .accessibilityLabel(Text(next.time, format: .dateTime.weekday(.wide).day().month(.wide)))
         } else {
             Text(next.time, format: .dateTime.hour().minute()).monospacedDigit()
+        }
+    }
+}
+
+private func nameAboveValue(_ name: Text, _ value: Text) -> some View {
+    VStack(alignment: .leading, spacing: 1) {
+        name
+        value.fontWeight(.semibold)
+    }
+}
+
+/// The times of Golden Hour in one line.
+private struct GoldenHour<Row: View>: View {
+    let periods: SkyReport.LightPeriods
+    /// The layout of the name and the times.
+    @ViewBuilder let row: (Text, Text) -> Row
+
+    @Environment(\.timeZone) private var timeZone
+
+    var body: some View {
+        row(Text("Golden Hour"), times)
+            .lineLimit(1)
+            .accessibilityElement(children: .combine)
+    }
+
+    private var times: Text {
+        switch periods {
+        case .morningAndEvening(let morning, let evening):
+            let (morning, evening) = (morning.map { PeriodText($0, in: timeZone) }, evening.map { PeriodText($0, in: timeZone) })
+            let tooHigh = String(localized: "None, because the Sun stays too high")
+            let spoken = [
+                String(localized: "Morning, \(morning?.spoken ?? tooHigh)"), String(localized: "Evening, \(evening?.spoken ?? tooHigh)"),
+            ]
+            let text = switch (morning, evening) {
+            case let (morning?, evening?): Text("\(morning.inOneLine) and \(evening.inOneLine)")
+            case let (morning?, nil): Text("Morning, \(morning.inOneLine)")
+            case let (nil, evening?): Text("Evening, \(evening.inOneLine)")
+            case (nil, nil): Text("None")
+            }
+            return text.accessibilityLabel(Text(verbatim: spoken.joined(separator: ", ")))
+        case .unbroken(let period):
+            let text = PeriodText(period, in: timeZone)
+            let spoken = [text.spoken, String(localized: "One period, from morning to evening")]
+            return Text(verbatim: text.inOneLine).accessibilityLabel(Text(verbatim: spoken.joined(separator: ", ")))
+        case .doesNotOccur(.sunTooHigh):
+            return Text("None").accessibilityLabel(Text("None, because the Sun stays too high"))
+        case .doesNotOccur(.sunTooLow):
+            return Text("None").accessibilityLabel(Text("None, because the Sun stays too low"))
         }
     }
 }
@@ -284,73 +423,4 @@ private struct SunValues<Row: View>: View {
         if let time { return Text(time, format: .dateTime.hour().minute()).monospacedDigit() }
         return Text("None").accessibilityLabel(Text("None today"))
     }
-}
-
-/// The Moon, because it needs no Place, and what the user must do.
-private struct NoPlace: View {
-    let moon: SkyReport.Moon
-    let hasBackground: Bool
-
-    static let buttonHeight: CGFloat = 38
-
-    @Environment(\.dynamicTypeSize) private var textSize
-    @Environment(\.widgetRenderingMode) private var renderingMode
-
-    var body: some View {
-        VStack(spacing: 0) {
-            VStack(spacing: 6) {
-                picture.frame(width: 62, height: 62)
-                VStack(spacing: 0) {
-                    Text(moon.phase.name)
-                        .font(.footnote.weight(.semibold))
-                        .accessibilityLabel(Text("Moon Phase, \(String(localized: moon.phase.name))"))
-                    if !textSize.isTooLargeForPicture {
-                        Text("\(moon.illumination)% lit").font(.caption2)
-                    }
-                }
-                .accessibilityElement(children: .combine)
-            }
-            .foregroundStyle(hasBackground ? .white : .primary)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            Label("Add a place", systemImage: "plus")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(hasBackground ? RGB.accentInk.color : .primary)
-                .frame(height: Self.buttonHeight)
-        }
-        .lineLimit(1)
-        .minimumScaleFactor(0.6)
-        // Larger text does not fit.
-        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-    }
-
-    @ViewBuilder private var picture: some View {
-        let moon = MoonPicture(phaseAngle: moon.phaseAngle, isUpsideDown: moon.isUpsideDown)
-        if renderingMode == .fullColor {
-            moon
-        } else {
-            // iOS gives all colors the same white, so the dark side must be transparent.
-            moon.luminanceToAlpha()
-        }
-    }
-}
-
-private extension SkyColors {
-    /// The sky changes only with the entry, so it shows the middle of the day or of the night.
-    init(_ entry: SkyReportEntry, scheme: ColorScheme) {
-        let altitude = entry.report.sun?.skyAltitudeUntilNextEvent ?? SkyReport.TwilightDepth.astronomical
-        self.init(altitude: altitude, scheme: scheme)
-        // On the Home Screen of iOS 27, a layer of glass makes the sky up to 13% lighter. White text is then hard to
-        // read on the brightest skies that have it, so these have the color of -3.5°.
-        if !isDarkMode, isSkyDark { self.init(altitude: min(altitude, -3.5), scheme: scheme) }
-    }
-}
-
-private extension DynamicTypeSize {
-    /// The text of the picture has room only for the standard size. For larger text, there is a list.
-    var isTooLargeForPicture: Bool { self > .large }
-}
-
-private extension TimeInterval {
-    /// Such as "+9h" or "−5h 30m".
-    var signedHours: String { (self < 0 ? "\u{2212}" : "+") + abs(self).narrowHoursAndMinutes }
 }

@@ -5,5 +5,7 @@ import WidgetKit
 struct YaldaWidgets: WidgetBundle {
     var body: some Widget {
         TodayWidget()
+        WeekWidget()
+        MoonWidget()
     }
 }

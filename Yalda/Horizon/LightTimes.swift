@@ -142,47 +142,6 @@ private struct MorningAndEvening<Morning: View, Evening: View>: View {
     }
 }
 
-/// The times of one period, such as "05:48 – 06:53".
-private struct PeriodText {
-    let visible: String
-    /// With words in the place of the dash, and with `otherDay`.
-    let spoken: String
-    let otherDay: String?
-
-    init(_ period: SkyReport.Period, in timeZone: TimeZone) {
-        func time(_ date: Date) -> String {
-            date.formatted(Date.FormatStyle(timeZone: timeZone).hour().minute())
-        }
-        let otherDay: String? = switch period.otherDay {
-        case .dayBefore: String(localized: "on the day before")
-        case .nextDay: String(localized: "on the next day")
-        case nil: nil
-        }
-        self.otherDay = otherDay
-
-        let spoken: String
-        switch (period.start, period.end) {
-        case let (start?, end?):
-            let calendar = Calendar.current(in: timeZone)
-            // The interval style writes "AM" only one time. But it adds the dates when midnight is in the period.
-            visible = calendar.isDate(start, inSameDayAs: end)
-                ? (start..<end).formatted(Date.IntervalFormatStyle(calendar: calendar, timeZone: timeZone).hour().minute())
-                : String(localized: "\(time(start)) – \(time(end))")
-            spoken = String(localized: "from \(time(start)) to \(time(end))")
-        case (nil, let end?):
-            visible = String(localized: "until \(time(end))")
-            spoken = visible
-        case (let start?, nil):
-            visible = String(localized: "from \(time(start))")
-            spoken = visible
-        case (nil, nil):
-            visible = String(localized: "all day")
-            spoken = visible
-        }
-        self.spoken = otherDay.map { String(localized: "\(spoken), \($0)") } ?? spoken
-    }
-}
-
 /// The order of Golden Hour and Blue Hour, and how long they are in relation to each other. There is
 /// one bar for the morning and one for the evening, or one long bar when a period goes across noon.
 private struct LightBars: View {

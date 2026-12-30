@@ -51,3 +51,24 @@ extension SkyReport {
             : Text("\(place.name) time, \(length) behind your iPhone")
     }
 }
+
+/// The Moon Phase, with the Illumination below it.
+struct MoonPhaseName: View {
+    let moon: SkyReport.Moon
+    let alignment: HorizontalAlignment
+    let font: Font
+    let detailsFont: Font
+    var hasIllumination = true
+
+    var body: some View {
+        VStack(alignment: alignment, spacing: 1) {
+            Text(moon.phase.name)
+                .font(font)
+                .accessibilityLabel(Text("Moon Phase, \(String(localized: moon.phase.name))"))
+            if hasIllumination {
+                Text("\(moon.illumination)% lit").font(detailsFont)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+}

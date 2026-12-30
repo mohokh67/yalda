@@ -16,9 +16,10 @@ public struct SkyReport: Equatable, Sendable {
     /// `nil` when there is no Place.
     public let sun: Sun?
     public let moon: Moon
-    /// The first moment when a report for that moment has a different Next Event, day or time difference. It is the
-    /// time of the Next Event, midnight, or a change of the clocks. `nil` when the day is not Today, because such a
-    /// report has no present moment.
+    /// The first moment when a report for that moment has a different day, Next Event, time difference, Illumination or
+    /// next Full Moon. The Moon Phase changes only with the day. The time until the Next Event, the exact height of the
+    /// Sun and the angle of the light on the Moon always change, so they do not count. `nil` when the day is not Today,
+    /// because such a report has no present moment.
     public let outOfDateAt: Date?
     let place: Place?
     /// An event that comes up is after this moment. For Today it is the present moment, and for another
@@ -176,7 +177,8 @@ public struct SkyReport: Equatable, Sendable {
         let clockChanges = [timeZone, phoneTimeZone]
             .compactMap { $0.nextDaylightSavingTimeTransition(after: now) }
             .filter { secondsAhead(at: $0) != secondsAhead(at: now) }
-        outOfDateAt = ([day.end, sun?.nextEvent?.time].compactMap(\.self) + clockChanges).min()
+        let moonChanges = [moon.nextFullMoon, MoonPhases.changeOfIllumination(after: now)]
+        outOfDateAt = ([day.end, sun?.nextEvent?.time].compactMap(\.self) + moonChanges + clockChanges).min()
     }
 }
 

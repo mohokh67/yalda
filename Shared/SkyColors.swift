@@ -40,8 +40,11 @@ struct SkyColors {
     }
     var groundInk: Color { Self.ink(isWhite: isDarkMode) }
 
-    /// The night sky behind the Moon, from top to bottom. White text fits all of it.
-    var moonBand: [RGB] { isDarkMode ? [RGB(0x0A1024), RGB(0x141D3C)] : [RGB(0x16204A), RGB(0x34457C)] }
+    /// The night sky behind the Moon. White text fits all of it.
+    var moonGradient: LinearGradient {
+        let colors = isDarkMode ? [RGB(0x0A1024), RGB(0x141D3C)] : [RGB(0x16204A), RGB(0x34457C)]
+        return LinearGradient(colors: colors.map(\.color), startPoint: .top, endPoint: .bottom)
+    }
 
     var lights: LightColors { isDarkMode ? .dark : .light }
 

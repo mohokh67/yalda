@@ -51,8 +51,7 @@ extension SkyReport.Moon {
         phase = next.time < day.end ? next.quarter.phases.onItsDay : next.quarter.phases.before
 
         let light = MoonPhases.light(at: moment)
-        illumination = Int((light.illumination * 100).rounded())
-        phaseAngle = light.angle
+        (illumination, phaseAngle) = (light.illumination, light.angle)
         isUpsideDown = place.map { $0.latitude < 0 } ?? false
 
         // In full minutes, as the user sees it.

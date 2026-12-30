@@ -5,6 +5,9 @@
       "comment" : "The name of a place, or the region below it, in the settings of a widget",
       "shouldTranslate" : false
     },
+    "%@ and %@" : {
+      "comment" : "In a widget, after \"Golden Hour\". The values are the period in the morning and the period in the evening, such as \"05:48 – 06:53 and 17:26 – 18:30\""
+    },
     "%@ longer than the day before" : {
       "comment" : "VoiceOver reads this for the change of Daylight. The value is a length of time, such as 3 minutes, 58 seconds"
     },
@@ -27,7 +30,7 @@
       "comment" : "The change of Daylight in seconds. The first value is + or −"
     },
     "%@, %@" : {
-      "comment" : "VoiceOver reads this for a period on a different day. The first value is the times, the second is \"on the next day\" or \"on the day before\""
+      "comment" : "A period on a different day. The first value is the times, the second is \"on the next day\" or \"on the day before\". VoiceOver reads it, and it is visible in a widget"
     },
     "%@, %@ of the Moon covered at %@" : {
       "comment" : "Below the date of a Lunar Eclipse. The values are the type, a percentage and the time when most is covered, such as \"Partial, 3% of the Moon covered at 04:13\""
@@ -36,7 +39,7 @@
       "comment" : "Below the date of a Solar Eclipse. The values are the type, a percentage and the time when most is covered, such as \"Partial, 42% of the Sun covered at 10:00\""
     },
     "%lld h %lld min" : {
-      "comment" : "A length of time in hours and minutes, such as the length of Daylight"
+      "comment" : "A length of time in hours and minutes, such as the length of Daylight, also in the widget \"Week\""
     },
     "%lld min" : {
       "comment" : "A length of time that is shorter than one hour, in minutes"
@@ -48,13 +51,16 @@
       "comment" : "The percentage of the visible face of the Moon that has light, also in a widget"
     },
     "Add a place" : {
-      "comment" : "A button at the first start. It opens the list of places. Also in a widget, when there is no place: a tap opens the app"
+      "comment" : "A button at the first start. It opens the list of places. Also in a small widget, when there is no place: a tap opens the app"
     },
     "Add a place to see its Sunrise, Sunset and Daylight." : {
       "comment" : "At the first start, above the button"
     },
+    "Add a place to see Sunrise and Sunset" : {
+      "comment" : "In a wide or a large widget, when there is no place: a tap opens the app"
+    },
     "all day" : {
-      "comment" : "In the place of the times, when a period such as Golden Hour goes on all day"
+      "comment" : "In the place of the times, when a period such as Golden Hour goes on all day. Also in a widget"
     },
     "Annular" : {
       "comment" : "The type of a Solar Eclipse: the Moon is in front of the Sun, and a ring of the Sun stays visible"
@@ -93,13 +99,13 @@
       "comment" : "The length of time from Sunrise to Sunset. In a widget, there is room for about 9 characters"
     },
     "Daylight %@" : {
-      "comment" : "The length of time from Sunrise to Sunset, in the list of the next 7 days. The value is a length of time, such as 7 h 55 min"
+      "comment" : "The length of time from Sunrise to Sunset, in the list of the next 7 days. The value is a length of time, such as 7 h 55 min. In a widget, only VoiceOver reads it"
     },
     "Evening" : {
       "comment" : "The title of the periods in the evening. It is above a column, or above one period when the text is very large"
     },
     "Evening, %@" : {
-      "comment" : "VoiceOver reads this for a period in the evening. The value is a period, such as \"from 17:26 to 18:30\", or the reason why there is none"
+      "comment" : "VoiceOver reads this for a period in the evening. The value is a period, such as \"from 17:26 to 18:30\", or the reason why there is none. It is visible in a widget on a day with no Golden Hour in the morning"
     },
     "First Quarter" : {
       "comment" : "A Moon Phase: half of the Moon has light, and it becomes more. Also in a widget"
@@ -108,7 +114,7 @@
       "comment" : "Below \"Coming up\" or \"Coming up worldwide\", when the user looks at a different date. The value is a date. The events are the first ones after its start"
     },
     "from %@" : {
-      "comment" : "A period that goes on all night, until the next morning. The value is the time when it starts"
+      "comment" : "A period that goes on all night, until the next morning. The value is the time when it starts. Also in a widget, in \"%@ and %@\""
     },
     "from %@ to %@" : {
       "comment" : "VoiceOver reads this for a period. The values are the times when it starts and ends. They can have a date, such as \"Monday 2 August 2027 at 09:04\""
@@ -120,7 +126,7 @@
       "comment" : "The name of the time after the three stages of Twilight, when the Sun gives no light"
     },
     "Golden Hour" : {
-      "comment" : "The time when the Sun is low and gives warm light"
+      "comment" : "The time when the Sun is low and gives warm light. Also in a widget, before or above its times"
     },
     "Golden Hour and Blue Hour" : {
       "comment" : "The title of a section"
@@ -146,8 +152,14 @@
     "Lunar Eclipse" : {
       "comment" : "The name of the event, above its date"
     },
+    "Moon" : {
+      "comment" : "The name of a widget"
+    },
     "Moon Phase, %@" : {
       "comment" : "VoiceOver reads this for the name of the Moon Phase. The value is the name, such as Waxing Gibbous"
+    },
+    "Moon Phase, Illumination and the next Full Moon. It works without a place too." : {
+      "comment" : "The description of the widget \"Moon\", when the user adds a widget. Illumination is the percentage of the Moon that has light"
     },
     "Moon stays down all day" : {
       "comment" : "In the place of Moonrise and Moonset, on a day when the Moon stays below the horizon"
@@ -165,7 +177,7 @@
       "comment" : "The title of the periods in the morning. It is above a column, or above one period when the text is very large"
     },
     "Morning, %@" : {
-      "comment" : "VoiceOver reads this for a period in the morning. The value is a period, such as \"from 05:48 to 06:53\", or the reason why there is none"
+      "comment" : "VoiceOver reads this for a period in the morning. The value is a period, such as \"from 05:48 to 06:53\", or the reason why there is none. It is visible in a widget on a day with no Golden Hour in the evening"
     },
     "Nautical" : {
       "comment" : "The second stage of Twilight. In the list, the title above it is \"Twilight\". In the picture of the Sun, it is a label with no title"
@@ -180,7 +192,7 @@
       "comment" : "VoiceOver reads this after the Sunrise or the Sunset that is highlighted or in large text, because it is the next one"
     },
     "Next Full Moon" : {
-      "comment" : "The title above the date and the time of the next Full Moon, when there is no place"
+      "comment" : "The title above the date and the time of the next Full Moon, when there is no place, and in a widget"
     },
     "Next Moonrise" : {
       "comment" : "The title above the date and the time of the next Moonrise, on a day when the Moon stays below the horizon"
@@ -207,13 +219,13 @@
       "comment" : "Daylight is as long as on the day before"
     },
     "No Sunrise" : {
-      "comment" : "In the list of the next 7 days, in the place of the time of Sunrise"
+      "comment" : "In the list of the next 7 days and in the widget \"Week\", in the place of the time of Sunrise"
     },
     "No Sunset" : {
-      "comment" : "In the list of the next 7 days, in the place of the time of Sunset"
+      "comment" : "In the list of the next 7 days and in the widget \"Week\", in the place of the time of Sunset"
     },
     "None" : {
-      "comment" : "In a widget, below or next to Sunrise or Sunset, on a day with no Sunrise or no Sunset. There is only a little room"
+      "comment" : "In a widget, below or next to Sunrise, Sunset or Golden Hour, on a day that does not have it. There is only a little room"
     },
     "None on this day" : {
       "comment" : "The same as \"None today\", when the user looks at a different date"
@@ -222,19 +234,19 @@
       "comment" : "In the place of the time, on a day with no Sunrise, Sunset, Moonrise or Moonset. In a widget, only VoiceOver reads it"
     },
     "None, because the Sun stays too high" : {
-      "comment" : "In the place of the times, when a period such as Blue Hour does not occur"
+      "comment" : "In the place of the times, when a period such as Blue Hour does not occur. In a widget, only VoiceOver reads it"
     },
     "None, because the Sun stays too low" : {
-      "comment" : "In the place of the times, when a period such as Golden Hour does not occur"
+      "comment" : "In the place of the times, when a period such as Golden Hour does not occur. In a widget, only VoiceOver reads it"
     },
     "on the day before" : {
-      "comment" : "Below the times of a period, when all of it is before midnight on the day before. VoiceOver reads it after the times"
+      "comment" : "When all of a period is before midnight on the day before: below the times, and in a widget after the times. VoiceOver reads it after the times"
     },
     "on the next day" : {
-      "comment" : "Below the times of a period, when all of it is after midnight on the next day. VoiceOver reads it after the times"
+      "comment" : "When all of a period is after midnight on the next day: below the times, and in a widget after the times. VoiceOver reads it after the times"
     },
     "One period, from morning to evening" : {
-      "comment" : "Below the times of a period such as Golden Hour, when it does not stop at noon"
+      "comment" : "Below the times of a period such as Golden Hour, when it does not stop at noon. In a widget, only VoiceOver reads it"
     },
     "Open Settings" : {
       "comment" : "A button that opens the page of this app in the Settings of iOS"
@@ -273,19 +285,22 @@
       "comment" : "The name of the event, above or before its time. In a widget, there is room for about 9 characters"
     },
     "Sunrise %@" : {
-      "comment" : "In the list of the next 7 days. The value is the time"
+      "comment" : "In the list of the next 7 days. The value is the time. In a widget, only VoiceOver reads it"
     },
     "Sunrise tomorrow" : {
       "comment" : "The title above the time of the next Sunrise, also in a widget"
     },
-    "Sunrise, Sunset and Daylight for one place." : {
-      "comment" : "The description of the widget \"Today\", when the user adds a widget"
+    "Sunrise, Daylight, Sunset and the Moon Phase for the next 7 days." : {
+      "comment" : "The description of the widget \"Week\", when the user adds a widget"
+    },
+    "Sunrise, Sunset and Daylight for one place. The wide size also has Golden Hour and the Moon Phase." : {
+      "comment" : "The description of the widget \"Today\", when the user adds a widget. It has a small and a wide size"
     },
     "Sunset" : {
       "comment" : "The name of the event, above or before its time. In a widget, there is room for about 9 characters"
     },
     "Sunset %@" : {
-      "comment" : "In the list of the next 7 days. The value is the time"
+      "comment" : "In the list of the next 7 days. The value is the time. In a widget, only VoiceOver reads it"
     },
     "Sunset tomorrow" : {
       "comment" : "The title above the time of the next Sunset, also in a widget"
@@ -324,7 +339,7 @@
       "comment" : "The title of an alert, after the user selects a place in the list"
     },
     "Today" : {
-      "comment" : "The name of the first day in the list of the next 7 days. Also the name of a widget"
+      "comment" : "The name of the first day in the list of the next 7 days and in the widget \"Week\". Also the name of a widget"
     },
     "Total" : {
       "comment" : "The type of an eclipse: all of the Sun or the Moon is covered"
@@ -336,7 +351,7 @@
       "comment" : "The title of a section. It is the time before Sunrise and after Sunset"
     },
     "until %@" : {
-      "comment" : "A period that started in the evening before and goes on all night. The value is the time when it ends"
+      "comment" : "A period that started in the evening before and goes on all night. The value is the time when it ends. Also in a widget, in \"%@ and %@\""
     },
     "Use Current Location" : {
       "comment" : "A button that adds the place where the phone is now to the list. iOS can then ask for permission"
@@ -352,6 +367,9 @@
     },
     "Waxing Gibbous" : {
       "comment" : "A Moon Phase: more than half of the Moon has light, and it becomes more. Also in a widget"
+    },
+    "Week" : {
+      "comment" : "The name of a widget with the next 7 days"
     },
     "Where is your horizon?" : {
       "comment" : "The title at the first start. It asks the user for a place"

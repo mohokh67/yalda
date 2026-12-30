@@ -4,12 +4,12 @@ import Testing
 
 /// In percent. USNO and the Sky Report give full percents, so a small difference can change the number by
 /// one. The project owner set no limit for the Illumination.
-private let illuminationLimit = 1
+let illuminationLimit = 1
 
 /// In seconds. USNO and the Sky Report give full minutes, so a difference of some seconds can change the
 /// minute by one. The project owner set 2 minutes for all times, but the correction for the Full Moon is
 /// only 40 s, so that limit does not find an error in it.
-private let fullMoonLimit = 60.0
+let fullMoonLimit = 60.0
 
 @Suite struct IlluminationTests {
     /// USNO gives the Illumination at noon.
