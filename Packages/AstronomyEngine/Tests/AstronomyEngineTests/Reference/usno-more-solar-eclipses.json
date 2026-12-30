@@ -354,5 +354,128 @@
    },
    "type": "Feature"
   }
+ },
+ {
+  "place": "El Pardo",
+  "date": "2026-08-12",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     -3.776,
+     40.519
+    ],
+    "height": "0m",
+    "type": "Point"
+   },
+   "properties": {
+    "day": 12,
+    "delta_t": "74.0s",
+    "description": "Sun in Partial Eclipse at this Location",
+    "duration": "1h 40m 22.0s",
+    "event": "Solar Eclipse of 2026 Aug. 12",
+    "local_data": [
+     {
+      "altitude": "17.8",
+      "azimuth": "274.5",
+      "day": "12",
+      "phenomenon": "Eclipse Begins",
+      "position_angle": "300.0",
+      "time": "17:36:31.3",
+      "vertex_angle": "248.4"
+     },
+     {
+      "altitude": "7.3",
+      "azimuth": "283.2",
+      "day": "12",
+      "phenomenon": "Maximum Eclipse",
+      "time": "18:32:09.4"
+     },
+     {
+      "altitude": "----",
+      "azimuth": "290.4",
+      "day": "12",
+      "phenomenon": "Sunset",
+      "time": "19:17"
+     }
+    ],
+    "magnitude": "1.000",
+    "month": 8,
+    "obscuration": "100.0%",
+    "year": 2026
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Alcobendas",
+  "date": "2026-08-12",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     -3.6419,
+     40.5475
+    ],
+    "height": "0m",
+    "type": "Point"
+   },
+   "properties": {
+    "day": 12,
+    "delta_t": "74.0s",
+    "description": "Sun in Total Eclipse at this Location",
+    "duration": "1h 39m 55.8s",
+    "duration_of_totality": "0m 25.1s",
+    "event": "Solar Eclipse of 2026 Aug. 12",
+    "local_data": [
+     {
+      "altitude": "17.7",
+      "azimuth": "274.6",
+      "day": "12",
+      "phenomenon": "Eclipse Begins",
+      "position_angle": "300.0",
+      "time": "17:36:28.6",
+      "vertex_angle": "248.4"
+     },
+     {
+      "altitude": "7.3",
+      "azimuth": "283.3",
+      "day": "12",
+      "phenomenon": "Totality Begins",
+      "position_angle": "193.8",
+      "time": "18:31:53.2",
+      "vertex_angle": "143.9"
+     },
+     {
+      "altitude": "7.2",
+      "azimuth": "283.3",
+      "day": "12",
+      "phenomenon": "Maximum Eclipse",
+      "time": "18:32:04.9"
+     },
+     {
+      "altitude": "7.2",
+      "azimuth": "283.3",
+      "day": "12",
+      "phenomenon": "Totality Ends",
+      "position_angle": "221.6",
+      "time": "18:32:18.2",
+      "vertex_angle": "171.7"
+     },
+     {
+      "altitude": "----",
+      "azimuth": "290.4",
+      "day": "12",
+      "phenomenon": "Sunset",
+      "time": "19:16"
+     }
+    ],
+    "magnitude": "1.001",
+    "month": 8,
+    "obscuration": "100.0%",
+    "year": 2026
+   },
+   "type": "Feature"
+  }
  }
 ]

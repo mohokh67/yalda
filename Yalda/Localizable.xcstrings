@@ -242,10 +242,10 @@
       "comment" : "In the place of the times when the sky is fully dark, on a summer night"
     },
     "The Sun is farthest north" : {
-      "comment" : "Below the date of the Solstice in June, when it does not give the longest or the shortest Daylight at this place"
+      "comment" : "Below the date of the Solstice in June, when it does not give the longest or the shortest Daylight at this place, or when there is no place"
     },
     "The Sun is farthest south" : {
-      "comment" : "Below the date of the Solstice in December, when it does not give the longest or the shortest Daylight at this place"
+      "comment" : "Below the date of the Solstice in December, when it does not give the longest or the shortest Daylight at this place, or when there is no place"
     },
     "The Sun rises during the eclipse" : {
       "comment" : "Below the times of a Solar Eclipse that starts before Sunrise. The times are only for the part after Sunrise"

@@ -7,6 +7,15 @@ extension FormatStyle where Self == Date.FormatStyle {
     static var spokenDayAndTime: Self { .dateTime.weekday(.wide).day().month(.wide).hour().minute() }
 }
 
+struct DayAndTime: View {
+    let time: Date
+
+    var body: some View {
+        Text(time, format: .dayAndTime)
+            .accessibilityLabel(Text(time, format: .spokenDayAndTime))
+    }
+}
+
 /// A period that can be years away, such as "Mon, 2 Aug 2027, 09:04 – 10:59". After midnight, it has two dates.
 struct DatedPeriodText {
     let visible: String

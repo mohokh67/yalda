@@ -88,9 +88,7 @@ private struct NextTime: View {
     var body: some View {
         VStack(alignment: alignment, spacing: 1) {
             Text(name).font(.subheadline)
-            Text(time, format: .dayAndTime)
-                .font(.headline)
-                .accessibilityLabel(Text(time, format: .spokenDayAndTime))
+            DayAndTime(time: time).font(.headline)
         }
         .accessibilityElement(children: .combine)
     }

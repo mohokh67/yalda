@@ -107,7 +107,9 @@
       { "name": "Palma", "latitude": 39.5696, "longitude": 2.6502, "timeZone": "Europe/Madrid" },
       { "name": "Rome", "latitude": 41.9028, "longitude": 12.4964, "timeZone": "Europe/Rome" },
       { "name": "Kiruna", "latitude": 67.8558, "longitude": 20.2253, "timeZone": "Europe/Stockholm" },
-      { "name": "Srednekolymsk", "latitude": 67.4500, "longitude": 153.7000, "timeZone": "Asia/Srednekolymsk" }
+      { "name": "Srednekolymsk", "latitude": 67.4500, "longitude": 153.7000, "timeZone": "Asia/Srednekolymsk" },
+      { "name": "El Pardo", "latitude": 40.5190, "longitude": -3.7760, "timeZone": "Europe/Madrid" },
+      { "name": "Alcobendas", "latitude": 40.5475, "longitude": -3.6419, "timeZone": "Europe/Madrid" }
     ],
     "usnoDays": {
       "Dallas": [
@@ -127,6 +129,12 @@
       ],
       "Srednekolymsk": [
         { "date": "2019-01-06", "reason": "The Sun rises after the start and sets before the end" }
+      ],
+      "El Pardo": [
+        { "date": "2026-08-12", "reason": "Partial, less than 5 km from the edge of the total shadow" }
+      ],
+      "Alcobendas": [
+        { "date": "2026-08-12", "reason": "Total, less than 10 km from the edge of the total shadow" }
       ]
     },
     "nasaDays": {

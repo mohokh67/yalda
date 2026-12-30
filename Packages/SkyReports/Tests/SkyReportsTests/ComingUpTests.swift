@@ -13,7 +13,8 @@ import Testing
     }
 
     /// In Tromsø, the Sun stays up for weeks around the June Solstice, so many days have the longest
-    /// Daylight. At the equator, the Daylight on both Solstices is the same.
+    /// Daylight. Kampala and Quito are so close to the equator that their shortest Daylight is months away
+    /// from the Solstice. Singapore is a little farther north.
     @Test(arguments: [
         ("London", 51.5, .longestDaylight, .shortestDaylight),
         ("Tokyo", 35.7, .longestDaylight, .shortestDaylight),
@@ -21,6 +22,9 @@ import Testing
         ("Tromsø", 69.6, .sunFarthestNorth, .sunFarthestSouth),
         ("McMurdo", -77.8, .sunFarthestNorth, .sunFarthestSouth),
         ("Pontianak", 0, .sunFarthestNorth, .sunFarthestSouth),
+        ("Quito", -0.18, .sunFarthestNorth, .sunFarthestSouth),
+        ("Kampala", 0.35, .sunFarthestNorth, .sunFarthestSouth),
+        ("Singapore", 1.3, .longestDaylight, .shortestDaylight),
     ] as [(String, Double, SkyReport.Solstice.Effect, SkyReport.Solstice.Effect)])
     func givesTheLongestOrTheShortestDaylightAtThePlace(
         name: String, latitude: Double, inJune: SkyReport.Solstice.Effect, inDecember: SkyReport.Solstice.Effect
@@ -51,9 +55,14 @@ import Testing
 @Suite struct WorldwideEclipseTests {
     /// NASA also gives penumbral eclipses. They must not show, so the next one of the other types does.
     @Test func theNextLunarEclipseAgreesWithNASA() throws {
+        #expect(CatalogEclipse.lunar.count == 228, "the NASA page gives 228 eclipses")
         for (index, eclipse) in CatalogEclipse.lunar.enumerated() {
-            guard let nasa = CatalogEclipse.lunar[index...].first(where: { $0.kind != nil }) else { break }
             let next = report(for: nil, at: eclipse.maximum - 24 * 3600).comingUp().lunarEclipse
+            guard let nasa = CatalogEclipse.lunar[index...].first(where: { $0.kind != nil }) else {
+                // The last eclipses of the catalog are penumbral, so the next one is after its end.
+                #expect(next.maximum > (try instant("2101-01-01T00:00:00Z")), "\(eclipse)")
+                continue
+            }
             #expect(next.kind == nasa.kind, "\(nasa)")
             #expect(isClose(next.period, nasa.partialPhase), "\(nasa)")
             #expect(isClose(next.maximum, nasa.maximum), "\(nasa)")
@@ -61,6 +70,7 @@ import Testing
     }
 
     @Test func theNextSolarEclipseAgreesWithNASA() throws {
+        #expect(CatalogEclipse.solar.count == 224, "the NASA page gives 224 eclipses")
         for nasa in CatalogEclipse.solar {
             let next = report(for: nil, at: nasa.maximum - 24 * 3600).comingUp().solarEclipse
             #expect(next.kind == nasa.kind, "\(nasa)")
@@ -162,14 +172,17 @@ private func nextSolarEclipse(at place: String, from date: String) throws -> Sky
         var testDescription: String { "\(place) \(date)" }
     }
 
-    /// The Moon rises or sets during this eclipse on about half of the Earth. Where it is down for all of the
-    /// eclipse, the next one is a later eclipse.
-    @Test(arguments: Array(stride(from: -180.0, to: 180, by: 2)))
+    /// This eclipse is close to an equinox, so the Moon is up from about 18:00 to 06:00 in the mean time of each
+    /// longitude. At these longitudes, from 146° east across 180° to 4° east, it is up for at least a part of
+    /// the eclipse. At some of them, it rises or sets before, in or after the total phase.
+    @Test(arguments: Array(stride(from: 146.0, through: 364, by: 2)))
     func isTotalOnlyWhenAPartOfTheTotalPhaseIsVisible(longitude: Double) throws {
-        let place = try TestCases.place(named: "Sydney").with(longitude: longitude, timeZone: .gmt)
-        let next = report(for: place, at: try instant("2025-03-13T12:00:00Z")).comingUp().lunarEclipse
-        let nasa = try #require(CatalogEclipse.lunar.first { abs($0.maximum.timeIntervalSince(next.maximum)) < 24 * 3600 })
+        let place = try TestCases.place(named: "Sydney")
+            .with(longitude: longitude > 180 ? longitude - 360 : longitude, timeZone: .gmt)
+        let nasa = try CatalogEclipse.lunar(on: "2025-03-14")
+        let next = report(for: place, at: nasa.maximum - 24 * 3600).comingUp().lunarEclipse
         let secondsFromMaximum = abs(next.maximum.timeIntervalSince(nasa.maximum))
+        #expect(secondsFromMaximum < (try #require(nasa.partialPhase).duration / 2 + timeLimit))
         let totalPhase = try #require(nasa.totalPhase).duration / 2
         #expect(next.kind == .total ? secondsFromMaximum < totalPhase + timeLimit : secondsFromMaximum > totalPhase - timeLimit)
     }
@@ -218,8 +231,8 @@ private func nextSolarEclipse(at place: String, from date: String) throws -> Sky
         #expect(report(for: nil, at: try instant("2026-06-21T12:00:00Z")).comingUp().solarEclipse.coverage == nil)
     }
 
-    /// In percentage points. The coverage changes up to 2 points in one minute, and Sunrise and Sunset are
-    /// rounded to the minute. The project owner set no limit for the coverage.
+    /// In percentage points. The coverage changes up to 2.5 points in one minute, and Sunrise and Sunset are
+    /// rounded to the minute, so half a minute off. The project owner set no limit for the coverage.
     private let coverageLimit = 2.0
 }
 
@@ -270,14 +283,14 @@ private func nextSolarEclipse(at place: String, from date: String) throws -> Sky
     }
 
     /// The screen has dates from 1900 to 2100, and the next eclipse can be after 2100. In a scan of the
-    /// Earth, the longest time without a Visible Eclipse was 18.5 years for the Sun and 6.1 years for the Moon.
+    /// Earth, the longest time without a Visible Eclipse was 18.5 years, for the Sun.
     @Test(arguments: [nil, "London", "Tokyo", "Sydney", "Tromsø", "Longyearbyen"], ["1900-01-01", "2100-12-31"])
     func isAlsoThereAtTheLimitsOfTheCalendar(place: String?, date: String) throws {
         let place = try place.map(TestCases.place)
         let report = report(for: place, at: try instant("\(date)T12:00:00Z"))
         let comingUp = report.comingUp()
         for eclipse in [comingUp.solarEclipse, comingUp.lunarEclipse] {
-            #expect(report.day.start < eclipse.period.end && eclipse.period.start < report.day.end + 15 * 366 * 24 * 3600)
+            #expect(report.day.start < eclipse.period.end && eclipse.period.start < report.day.end + 19 * 366 * 24 * 3600)
         }
     }
 

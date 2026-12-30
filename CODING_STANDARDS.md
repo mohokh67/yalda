@@ -12,7 +12,8 @@ Only the standards that no linter or formatter enforces.
   no limit, give the limit in the test a name and a reason, and list it as an assumption in the PR.
 - **Find a reference value by its date and Place**, not by its position in the file.
 - **A missing event is a normal value.** Compare it as "no event". Do not skip it, and do not
-  remove reference rows before the comparison.
+  remove reference rows before the comparison. Check the number of rows, so that an empty file or a
+  loop that stops early does not pass.
 - **"No event" is not an error.** For Astronomy Engine, only `ASTRO_SEARCH_FAILURE` means "no
   event". Each other status that is not `ASTRO_SUCCESS` is an error, so make the test fail.
 - **Outside source code stays unmodified**, unless the project owner approves a change. Keep it in
@@ -37,6 +38,12 @@ Only the standards that no linter or formatter enforces.
   eclipse when the Sun is below the horizon at its start and at its end. On a short winter day, the Sun
   can be up between them. Use `EclipseCourse`, and test with an eclipse that starts or ends below the
   horizon.
+- **Test a rule about Daylight close to the equator too**, such as in Quito and Kampala. The shortest
+  Daylight is there months away from the Solstice.
+- **Test the type of an eclipse a few kilometers from the edge of the total shadow**, on both sides. A
+  small change in the radius of the Moon moves this edge by kilometers.
+- **Measure each number that you write in a comment**, such as a longest time or a distance. Write it
+  only if the reader needs it.
 - **The time zone of times on the screen** comes from `.environment(\.timeZone, report.timeZone)`.
   `Text` ignores the time zone of a date format, and then shows the time of the phone.
 - **A period can go across midnight.** `Date.IntervalFormatStyle` then adds the dates to the times.
@@ -45,7 +52,8 @@ Only the standards that no linter or formatter enforces.
 - **Mark a time that is not on the day of the report**, such as "from 00:36, on the next day". It
   looks like a time of this day. The Sky Report says which periods need the mark.
 - **A test does not skip a case because of the value under test.** Decide with the reference value
-  if a check applies. A wrong value can else skip its own check.
+  if a check applies. A wrong value can else skip its own check. Also do not select the reference
+  value with the value under test.
 - **Build settings are only in `Config/*.xcconfig`**, not in the project file.
 - **User text is in `Localizable.xcstrings`**, with a comment for the translator. If you use a text in
   a second location, change its comment, also the one in the code.

@@ -16,8 +16,8 @@ extension SkyReport {
         public enum Effect: Sendable {
             /// The Daylight of the year at the Place.
             case longestDaylight, shortestDaylight
-            /// With no Place. Also for a Place where no single day has the longest or the shortest Daylight,
-            /// because the Sun stays up or down for weeks, or because the Place is at the equator.
+            /// With no Place. Also for a Place where the Solstices do not give the longest and the shortest Daylight,
+            /// because the Sun stays up or down for weeks, or because the Place is close to the equator.
             case sunFarthestNorth, sunFarthestSouth
         }
     }
@@ -82,8 +82,9 @@ private extension SkyReport.Solstice {
     }
 
     private static func hasLongestAndShortestDaylight(_ place: Place, on solstice: DateInterval) -> Bool {
-        // Less than about 20 km from the equator, the Daylight of both Solstices is longer than at the equinoxes.
-        guard abs(place.latitude) > 0.18 else { return false }
+        // Less than about 80 km from the equator, the shortest Daylight is days or months away from the Solstice.
+        // Other small changes in the Daylight are there larger than the effect of the latitude.
+        guard abs(place.latitude) > 0.7 else { return false }
         let timesAboveHorizon = SunCalculator(place: place).timesAboveHorizon(in: solstice)
         return !timesAboveHorizon.isEmpty && timesAboveHorizon != [solstice]
     }

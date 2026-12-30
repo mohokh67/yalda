@@ -68,20 +68,10 @@ private struct ComingEvent<Picture: View, Details: View>: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(name).font(.headline)
-                details
+                details.font(.subheadline)
             }
         }
         .accessibilityElement(children: .combine)
-    }
-}
-
-private struct DayAndTime: View {
-    let time: Date
-
-    var body: some View {
-        Text(time, format: .dayAndTime)
-            .font(.subheadline)
-            .accessibilityLabel(Text(time, format: .spokenDayAndTime))
     }
 }
 
@@ -94,9 +84,7 @@ private struct EclipseDetails: View {
 
     var body: some View {
         let period = DatedPeriodText(eclipse.period, in: timeZone)
-        Text(period.visible)
-            .font(.subheadline)
-            .accessibilityLabel(period.spoken)
+        Text(period.visible).accessibilityLabel(period.spoken)
         Group {
             kindAndCoverage
             if eclipse.startsAtRise {

@@ -61,16 +61,24 @@ struct CatalogEclipse: Sendable, CustomTestStringConvertible {
 
 /// The columns of the catalog of Lunar Eclipses.
 extension CatalogEclipse {
-    /// The time when the Moon is in the dark inner shadow of the Earth. `nil` for a penumbral eclipse.
-    var partialPhase: DateInterval? { phase(minutes: details[5]) }
-    var totalPhase: DateInterval? { phase(minutes: details[6]) }
+    /// "Gamma": the distance between the centers of the Moon and the shadow, in radii of the Earth. It is
+    /// negative when the Moon is south of the shadow.
+    private var gamma: Double? { details[1] }
+    /// "Umbral Magnitude": the part of the diameter of the Moon that is in the shadow.
+    private var umbralMagnitude: Double? { details[3] }
+    private var minutesOfPartialPhase: Double? { details[5] }
+    private var minutesOfTotalPhase: Double? { details[6] }
 
-    /// The percentage of the area of the Moon that is in the shadow at the maximum. NASA gives the parts of the
-    /// diameter, and the distance to the center of the shadow. The lengths here are radii of the Moon.
+    /// The time when the Moon is in the dark inner shadow of the Earth. `nil` for a penumbral eclipse.
+    var partialPhase: DateInterval? { phase(minutes: minutesOfPartialPhase) }
+    var totalPhase: DateInterval? { phase(minutes: minutesOfTotalPhase) }
+
+    /// The percentage of the area of the Moon that is in the shadow at the maximum. NASA does not give it.
+    /// The lengths here are radii of the Moon.
     func coverageOfTheMoon() throws -> Double {
         let moonInRadiiOfTheEarth = 0.2725
-        let distance = try abs(#require(details[1])) / moonInRadiiOfTheEarth
-        let shadow = try 2 * #require(details[3]) - 1 + distance
+        let distance = try abs(#require(gamma)) / moonInRadiiOfTheEarth
+        let shadow = try 2 * #require(umbralMagnitude) - 1 + distance
         // Divide the Moon into small squares, and count the ones in the shadow.
         let steps = stride(from: -1, through: 1, by: 0.02)
         let moon = steps.flatMap { x in steps.map { y in (x, y) } }.filter { x, y in x * x + y * y < 1 }

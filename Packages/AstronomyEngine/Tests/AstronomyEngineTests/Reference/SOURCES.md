@@ -19,10 +19,10 @@ Places and days from `test-cases.json`. The tests read only these files.
 | `sunrise-sunset-light.json` | The same as `sunrise-sunset-days.json`, saved on 2026-12-30. Only the Sky Report tests use it, for days when Golden Hour, Blue Hour or Twilight goes on across noon or midnight. | The same as `sunrise-sunset-days.json` |
 | `nasa-lunar-eclipses.txt` | [NASA Five Millennium Catalog of Lunar Eclipses](https://eclipse.gsfc.nasa.gov/LEcat5/LE2001-2100.html) | Greatest eclipse in Terrestrial Time, to the second. Subtract the delta T column to get UT. Durations are to 0.1 minute. |
 | `nasa-solar-eclipses.txt` | [NASA Five Millennium Catalog of Solar Eclipses](https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html), saved on 2026-12-30. Only the Sky Report tests use it. | Greatest eclipse in Terrestrial Time, to the second, as for the Lunar Eclipses. |
-| `nasa-local-solar-eclipses.json` | [NASA Besselian Elements](https://eclipse.gsfc.nasa.gov/SEcat5/beselm.html), saved on 2026-12-30. The script calculates the times and the coverage at each Place from them. Only the Sky Report tests use it, because USNO gives no local data after 2026. | UT, to the second. Coverage is a percentage of the area of the Sun, to 0.1. |
+| `nasa-local-solar-eclipses.json` | [NASA Besselian Elements](https://eclipse.gsfc.nasa.gov/SEcat5/beselm.html), saved on 2026-12-30. The script calculates the times and the coverage at each Place from them. Only the Sky Report tests use it, because USNO gives no local data after 2026, and no coverage at Sunrise or Sunset. | UT, to the second. Coverage is a percentage of the area of the Sun, to 0.1. |
 
 USNO documents local Solar Eclipse data only for 2017 to 2024. It also answers
-for 2025 and 2026, and the tests use those answers.
+for 2025, 2026 and some earlier years, and the tests use those answers.
 
 ## Credits
 

@@ -32,7 +32,7 @@ extension EclipseCourse {
     /// `nil` when the shadow of the Moon does not reach the observer.
     private init?(_ eclipse: astro_global_solar_eclipse_t, seenFrom observer: astro_observer_t) {
         let discs = { Discs.sunAndMoon(at: $0, seenFrom: observer) }
-        // The maximum at a Place is up to about 3.5 hours before or after the one of the Earth.
+        // The eclipse at a Place is a part of the one on Earth, so its maximum is less than `reach` away.
         let step = 1.0
         maximum = firstMoment(from: eclipse.peak.date - reach, to: eclipse.peak.date + reach, precision: 1) {
             discs($0 + step).distance > discs($0).distance
@@ -72,10 +72,10 @@ extension EclipseCourse {
         // An eclipse is much shorter than one day.
         sequence(first: Astronomy_SearchLunarEclipse(astro_time_t(start - 24 * 3600))) {
             Astronomy_NextLunarEclipse($0.peak)
-        }.lazy.map { eclipse in
+        }.lazy.compactMap { eclipse in
             require(eclipse.status)
-            return eclipse
-        }.filter { $0.kind != ECLIPSE_PENUMBRAL }.map(EclipseCourse.init)
+            return eclipse.kind == ECLIPSE_PENUMBRAL ? nil : EclipseCourse(eclipse)
+        }
     }
 
     private init(_ eclipse: astro_lunar_eclipse_t) {
