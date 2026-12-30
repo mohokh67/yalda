@@ -2,7 +2,7 @@ import SkyReports
 import SwiftUI
 
 /// The size of the picture, and the position of the Sun in it.
-struct ArcGeometry {
+nonisolated struct ArcGeometry {
     /// Points above and below the horizon.
     let rise: CGFloat
     let depth: CGFloat

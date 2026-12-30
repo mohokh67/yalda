@@ -6,7 +6,9 @@ struct FirstStart: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Where is your horizon?").font(.title2.weight(.semibold))
+            Text("Where is your horizon?")
+                .font(.title2.weight(.semibold))
+                .accessibilityAddTraits(.isHeader)
             Text("Add a place to see its Sunrise, Sunset and Daylight.")
             Button(action: findPlace) {
                 Label("Add a place", systemImage: "plus")

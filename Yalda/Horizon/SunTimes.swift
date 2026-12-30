@@ -99,7 +99,8 @@ private struct ColumnLayout: Layout {
     /// Parts of the full width, from 0 to 1.
     let columns: [ClosedRange<Double>]
 
-    private static let margin: CGFloat = 8
+    /// The Sun must not cover the text when it goes through the horizon.
+    private static let margin = ArcGeometry.sunSize / 2 + 1
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let sizes = subviews.map { $0.sizeThatFits(.unspecified) }
