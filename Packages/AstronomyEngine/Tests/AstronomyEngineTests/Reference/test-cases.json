@@ -1,0 +1,20 @@
+{
+  "places": [
+    { "name": "London", "latitude": 51.5074, "longitude": -0.1278, "timeZone": "Europe/London", "decidesResult": true },
+    { "name": "Tokyo", "latitude": 35.6762, "longitude": 139.6503, "timeZone": "Asia/Tokyo", "decidesResult": true },
+    { "name": "Sydney", "latitude": -33.8688, "longitude": 151.2093, "timeZone": "Australia/Sydney", "decidesResult": true },
+    { "name": "Tromsø", "latitude": 69.6492, "longitude": 18.9553, "timeZone": "Europe/Oslo", "decidesResult": false }
+  ],
+  "days": [
+    { "date": "2026-03-20", "reason": "March equinox" },
+    { "date": "2026-03-29", "reason": "Clocks go forward in London and Tromsø" },
+    { "date": "2026-04-05", "reason": "Clocks go back in Sydney; no Moonrise in London" },
+    { "date": "2026-06-08", "reason": "No Moonrise in Tokyo and Sydney; Midnight Sun in Tromsø" },
+    { "date": "2026-06-21", "reason": "June Solstice; Midnight Sun in Tromsø; London does not get fully dark" },
+    { "date": "2026-10-04", "reason": "Clocks go forward in Sydney; no Moonrise in London" },
+    { "date": "2026-10-25", "reason": "Clocks go back in London and Tromsø" },
+    { "date": "2026-12-21", "reason": "December Solstice; Polar Night in Tromsø" }
+  ],
+  "moonPhaseYear": 2026,
+  "solarEclipseYears": [2017, 2026]
+}

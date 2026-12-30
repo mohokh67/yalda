@@ -1,0 +1,1310 @@
+[
+ {
+  "place": "London",
+  "date": "2017-02-26",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "London",
+  "date": "2017-08-21",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     -0.1278,
+     51.5074
+    ],
+    "height": "0m",
+    "type": "Point"
+   },
+   "properties": {
+    "day": 21,
+    "delta_t": "69.4s",
+    "description": "Sun in Partial Eclipse at this Location",
+    "duration": "0h 29m 52.4s",
+    "event": "Solar Eclipse of 2017 Aug. 21",
+    "local_data": [
+     {
+      "altitude": "3.6",
+      "azimuth": "284.6",
+      "day": "21",
+      "phenomenon": "Eclipse Begins",
+      "position_angle": "223.0",
+      "time": "18:40:30.2",
+      "vertex_angle": "185.0"
+     },
+     {
+      "altitude": "0.0",
+      "azimuth": "289.3",
+      "day": "21",
+      "phenomenon": "Maximum Eclipse",
+      "time": "19:04:40.0"
+     },
+     {
+      "altitude": "----",
+      "azimuth": "290.4",
+      "day": "21",
+      "phenomenon": "Sunset",
+      "time": "19:10"
+     }
+    ],
+    "magnitude": "0.104",
+    "month": 8,
+    "obscuration": "4.0%",
+    "year": 2017
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "London",
+  "date": "2018-02-15",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "London",
+  "date": "2018-07-13",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "London",
+  "date": "2018-08-11",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "London",
+  "date": "2019-01-06",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "London",
+  "date": "2019-07-02",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "London",
+  "date": "2019-12-26",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "London",
+  "date": "2020-06-21",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "London",
+  "date": "2020-12-14",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "London",
+  "date": "2021-06-10",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     -0.1278,
+     51.5074
+    ],
+    "height": "0m",
+    "type": "Point"
+   },
+   "properties": {
+    "day": 10,
+    "delta_t": "71.4s",
+    "description": "Sun in Partial Eclipse at this Location",
+    "duration": "2h 13m 40.2s",
+    "event": "Solar Eclipse of 2021 June 10",
+    "local_data": [
+     {
+      "altitude": "46.6",
+      "azimuth": "114.5",
+      "day": "10",
+      "phenomenon": "Eclipse Begins",
+      "position_angle": "293.6",
+      "time": "09:08:46.1",
+      "vertex_angle": "331.7"
+     },
+     {
+      "altitude": "54.9",
+      "azimuth": "134.0",
+      "day": "10",
+      "phenomenon": "Maximum Eclipse",
+      "time": "10:13:08.3"
+     },
+     {
+      "altitude": "60.6",
+      "azimuth": "162.2",
+      "day": "10",
+      "phenomenon": "Eclipse Ends",
+      "position_angle": "30.0",
+      "time": "11:22:26.2",
+      "vertex_angle": "42.4"
+     }
+    ],
+    "magnitude": "0.316",
+    "month": 6,
+    "obscuration": "20.0%",
+    "year": 2021
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "London",
+  "date": "2021-12-04",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "London",
+  "date": "2022-04-30",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "London",
+  "date": "2022-10-25",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     -0.1278,
+     51.5074
+    ],
+    "height": "0m",
+    "type": "Point"
+   },
+   "properties": {
+    "day": 25,
+    "delta_t": "72.0s",
+    "description": "Sun in Partial Eclipse at this Location",
+    "duration": "1h 42m 40.8s",
+    "event": "Solar Eclipse of 2022 Oct. 25",
+    "local_data": [
+     {
+      "altitude": "18.0",
+      "azimuth": "139.7",
+      "day": "25",
+      "phenomenon": "Eclipse Begins",
+      "position_angle": "353.5",
+      "time": "09:08:40.0",
+      "vertex_angle": "17.9"
+     },
+     {
+      "altitude": "22.3",
+      "azimuth": "152.0",
+      "day": "25",
+      "phenomenon": "Maximum Eclipse",
+      "time": "09:59:04.3"
+     },
+     {
+      "altitude": "25.3",
+      "azimuth": "165.6",
+      "day": "25",
+      "phenomenon": "Eclipse Ends",
+      "position_angle": "78.5",
+      "time": "10:51:20.9",
+      "vertex_angle": "87.8"
+     }
+    ],
+    "magnitude": "0.259",
+    "month": 10,
+    "obscuration": "15.2%",
+    "year": 2022
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "London",
+  "date": "2023-04-20",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "London",
+  "date": "2023-10-14",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "London",
+  "date": "2024-04-08",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "London",
+  "date": "2024-10-02",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "London",
+  "date": "2025-03-29",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     -0.1278,
+     51.5074
+    ],
+    "height": "0m",
+    "type": "Point"
+   },
+   "properties": {
+    "day": 29,
+    "delta_t": "73.3s",
+    "description": "Sun in Partial Eclipse at this Location",
+    "duration": "1h 53m 23.1s",
+    "event": "Solar Eclipse of 2025 March 29",
+    "local_data": [
+     {
+      "altitude": "36.1",
+      "azimuth": "142.6",
+      "day": "29",
+      "phenomenon": "Eclipse Begins",
+      "position_angle": "268.1",
+      "time": "10:07:21.3",
+      "vertex_angle": "290.5"
+     },
+     {
+      "altitude": "40.3",
+      "azimuth": "159.6",
+      "day": "29",
+      "phenomenon": "Maximum Eclipse",
+      "time": "11:03:20.1"
+     },
+     {
+      "altitude": "42.1",
+      "azimuth": "178.5",
+      "day": "29",
+      "phenomenon": "Eclipse Ends",
+      "position_angle": "14.7",
+      "time": "12:00:44.4",
+      "vertex_angle": "15.8"
+     }
+    ],
+    "magnitude": "0.417",
+    "month": 3,
+    "obscuration": "30.6%",
+    "year": 2025
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "London",
+  "date": "2025-09-21",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "London",
+  "date": "2026-02-17",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "London",
+  "date": "2026-08-12",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     -0.1278,
+     51.5074
+    ],
+    "height": "0m",
+    "type": "Point"
+   },
+   "properties": {
+    "day": 12,
+    "delta_t": "74.0s",
+    "description": "Sun in Partial Eclipse at this Location",
+    "duration": "1h 48m 59.9s",
+    "event": "Solar Eclipse of 2026 Aug. 12",
+    "local_data": [
+     {
+      "altitude": "19.0",
+      "azimuth": "270.1",
+      "day": "12",
+      "phenomenon": "Eclipse Begins",
+      "position_angle": "293.1",
+      "time": "17:17:16.5",
+      "vertex_angle": "253.0"
+     },
+     {
+      "altitude": "10.3",
+      "azimuth": "280.8",
+      "day": "12",
+      "phenomenon": "Maximum Eclipse",
+      "time": "18:13:15.6"
+     },
+     {
+      "altitude": "2.4",
+      "azimuth": "290.9",
+      "day": "12",
+      "phenomenon": "Eclipse Ends",
+      "position_angle": "121.7",
+      "time": "19:06:16.4",
+      "vertex_angle": "84.8"
+     }
+    ],
+    "magnitude": "0.925",
+    "month": 8,
+    "obscuration": "91.4%",
+    "year": 2026
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Tokyo",
+  "date": "2017-02-26",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tokyo",
+  "date": "2017-08-21",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tokyo",
+  "date": "2018-02-15",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tokyo",
+  "date": "2018-07-13",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tokyo",
+  "date": "2018-08-11",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tokyo",
+  "date": "2019-01-06",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     139.6503,
+     35.6762
+    ],
+    "height": "0m",
+    "type": "Point"
+   },
+   "properties": {
+    "day": 5,
+    "delta_t": "70.1s",
+    "description": "Sun in Partial Eclipse at this Location",
+    "duration": "2h 52m 30.7s",
+    "event": "Solar Eclipse of 2019 Jan. 05",
+    "local_data": [
+     {
+      "altitude": "17.4",
+      "azimuth": "136.1",
+      "day": "5",
+      "phenomenon": "Eclipse Begins",
+      "position_angle": "310.7",
+      "time": "23:43:46.3",
+      "vertex_angle": "348.5"
+     },
+     {
+      "altitude": "27.0",
+      "azimuth": "153.7",
+      "day": "6",
+      "phenomenon": "Maximum Eclipse",
+      "time": "01:05:47.3"
+     },
+     {
+      "altitude": "31.7",
+      "azimuth": "177.1",
+      "day": "6",
+      "phenomenon": "Eclipse Ends",
+      "position_angle": "58.0",
+      "time": "02:36:16.9",
+      "vertex_angle": "60.8"
+     }
+    ],
+    "magnitude": "0.421",
+    "month": 1,
+    "obscuration": "29.9%",
+    "year": 2019
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Tokyo",
+  "date": "2019-07-02",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tokyo",
+  "date": "2019-12-26",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     139.6503,
+     35.6762
+    ],
+    "height": "0m",
+    "type": "Point"
+   },
+   "properties": {
+    "day": 26,
+    "delta_t": "70.7s",
+    "description": "Sun in Partial Eclipse at this Location",
+    "duration": "2h 06m 00.9s",
+    "event": "Solar Eclipse of 2019 Dec. 26",
+    "local_data": [
+     {
+      "altitude": "19.0",
+      "azimuth": "220.2",
+      "day": "26",
+      "phenomenon": "Eclipse Begins",
+      "position_angle": "228.8",
+      "time": "05:28:06.1",
+      "vertex_angle": "194.1"
+     },
+     {
+      "altitude": "9.1",
+      "azimuth": "232.4",
+      "day": "26",
+      "phenomenon": "Maximum Eclipse",
+      "time": "06:35:26.1"
+     },
+     {
+      "altitude": "----",
+      "azimuth": "241.5",
+      "day": "26",
+      "phenomenon": "Sunset",
+      "time": "07:34"
+     }
+    ],
+    "magnitude": "0.388",
+    "month": 12,
+    "obscuration": "26.9%",
+    "year": 2019
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Tokyo",
+  "date": "2020-06-21",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     139.6503,
+     35.6762
+    ],
+    "height": "0m",
+    "type": "Point"
+   },
+   "properties": {
+    "day": 21,
+    "delta_t": "70.9s",
+    "description": "Sun in Partial Eclipse at this Location",
+    "duration": "1h 52m 35.4s",
+    "event": "Solar Eclipse of 2020 June 21",
+    "local_data": [
+     {
+      "altitude": "31.6",
+      "azimuth": "277.7",
+      "day": "21",
+      "phenomenon": "Eclipse Begins",
+      "position_angle": "241.9",
+      "time": "07:11:07.7",
+      "vertex_angle": "180.6"
+     },
+     {
+      "altitude": "19.8",
+      "azimuth": "285.2",
+      "day": "21",
+      "phenomenon": "Maximum Eclipse",
+      "time": "08:10:12.2"
+     },
+     {
+      "altitude": "9.5",
+      "azimuth": "292.1",
+      "day": "21",
+      "phenomenon": "Eclipse Ends",
+      "position_angle": "125.3",
+      "time": "09:03:43.1",
+      "vertex_angle": "70.1"
+     }
+    ],
+    "magnitude": "0.471",
+    "month": 6,
+    "obscuration": "35.8%",
+    "year": 2020
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Tokyo",
+  "date": "2020-12-14",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tokyo",
+  "date": "2021-06-10",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tokyo",
+  "date": "2021-12-04",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tokyo",
+  "date": "2022-04-30",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tokyo",
+  "date": "2022-10-25",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tokyo",
+  "date": "2023-04-20",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tokyo",
+  "date": "2023-10-14",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tokyo",
+  "date": "2024-04-08",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tokyo",
+  "date": "2024-10-02",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tokyo",
+  "date": "2025-03-29",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tokyo",
+  "date": "2025-09-21",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tokyo",
+  "date": "2026-02-17",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tokyo",
+  "date": "2026-08-12",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2017-02-26",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2017-08-21",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2018-02-15",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2018-07-13",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2018-08-11",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2019-01-06",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2019-07-02",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2019-12-26",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2020-06-21",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2020-12-14",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2021-06-10",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2021-12-04",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2022-04-30",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2022-10-25",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2023-04-20",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     151.2093,
+     -33.8688
+    ],
+    "height": "0m",
+    "type": "Point"
+   },
+   "properties": {
+    "day": 20,
+    "delta_t": "72.3s",
+    "description": "Sun in Partial Eclipse at this Location",
+    "duration": "1h 41m 53.5s",
+    "event": "Solar Eclipse of 2023 April 20",
+    "local_data": [
+     {
+      "altitude": "38.6",
+      "azimuth": "327.2",
+      "day": "20",
+      "phenomenon": "Eclipse Begins",
+      "position_angle": "288.6",
+      "time": "03:36:38.3",
+      "vertex_angle": "135.8"
+     },
+     {
+      "altitude": "31.7",
+      "azimuth": "313.9",
+      "day": "20",
+      "phenomenon": "Maximum Eclipse",
+      "time": "04:28:58.2"
+     },
+     {
+      "altitude": "23.6",
+      "azimuth": "303.6",
+      "day": "20",
+      "phenomenon": "Eclipse Ends",
+      "position_angle": "4.0",
+      "time": "05:18:31.7",
+      "vertex_angle": "228.7"
+     }
+    ],
+    "magnitude": "0.191",
+    "month": 4,
+    "obscuration": "9.8%",
+    "year": 2023
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2023-10-14",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2024-04-08",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2024-10-02",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2025-03-29",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2025-09-21",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     151.2093,
+     -33.8688
+    ],
+    "height": "0m",
+    "type": "Point"
+   },
+   "properties": {
+    "day": 21,
+    "delta_t": "73.5s",
+    "description": "Sun in Partial Eclipse at this Location",
+    "duration": "0h 05m 44.5s",
+    "event": "Solar Eclipse of 2025 Sep. 21",
+    "local_data": [
+     {
+      "altitude": "----",
+      "azimuth": "90.1",
+      "day": "21",
+      "phenomenon": "Sunrise",
+      "time": "19:45"
+     },
+     {
+      "altitude": "0.4",
+      "azimuth": "89.3",
+      "day": "21",
+      "phenomenon": "Eclipse Ends",
+      "position_angle": "137.4",
+      "time": "19:50:46.3",
+      "vertex_angle": "261.3"
+     }
+    ],
+    "magnitude": "0.643",
+    "month": 9,
+    "obscuration": "54.5%",
+    "year": 2025
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2026-02-17",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Sydney",
+  "date": "2026-08-12",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2017-02-26",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2017-08-21",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2018-02-15",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2018-07-13",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2018-08-11",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     18.9553,
+     69.6492
+    ],
+    "height": "0m",
+    "type": "Point"
+   },
+   "properties": {
+    "day": 11,
+    "delta_t": "69.9s",
+    "description": "Sun in Partial Eclipse at this Location",
+    "duration": "1h 29m 01.9s",
+    "event": "Solar Eclipse of 2018 Aug. 11",
+    "local_data": [
+     {
+      "altitude": "31.5",
+      "azimuth": "139.8",
+      "day": "11",
+      "phenomenon": "Eclipse Begins",
+      "position_angle": "329.1",
+      "time": "08:30:21.5",
+      "vertex_angle": "342.5"
+     },
+     {
+      "altitude": "33.6",
+      "azimuth": "152.2",
+      "day": "11",
+      "phenomenon": "Maximum Eclipse",
+      "time": "09:14:35.8"
+     },
+     {
+      "altitude": "35.0",
+      "azimuth": "165.2",
+      "day": "11",
+      "phenomenon": "Eclipse Ends",
+      "position_angle": "57.9",
+      "time": "09:59:23.4",
+      "vertex_angle": "63.3"
+     }
+    ],
+    "magnitude": "0.291",
+    "month": 8,
+    "obscuration": "18.3%",
+    "year": 2018
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2019-01-06",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2019-07-02",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2019-12-26",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2020-06-21",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2020-12-14",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2021-06-10",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     18.9553,
+     69.6492
+    ],
+    "height": "0m",
+    "type": "Point"
+   },
+   "properties": {
+    "day": 10,
+    "delta_t": "71.4s",
+    "description": "Sun in Partial Eclipse at this Location",
+    "duration": "2h 29m 37.2s",
+    "event": "Solar Eclipse of 2021 June 10",
+    "local_data": [
+     {
+      "altitude": "42.5",
+      "azimuth": "161.2",
+      "day": "10",
+      "phenomenon": "Eclipse Begins",
+      "position_angle": "279.0",
+      "time": "09:43:54.8",
+      "vertex_angle": "286.1"
+     },
+     {
+      "altitude": "43.3",
+      "azimuth": "184.7",
+      "day": "10",
+      "phenomenon": "Maximum Eclipse",
+      "time": "10:58:38.8"
+     },
+     {
+      "altitude": "41.5",
+      "azimuth": "208.0",
+      "day": "10",
+      "phenomenon": "Eclipse Ends",
+      "position_angle": "57.3",
+      "time": "12:13:32.0",
+      "vertex_angle": "47.2"
+     }
+    ],
+    "magnitude": "0.615",
+    "month": 6,
+    "obscuration": "51.3%",
+    "year": 2021
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2021-12-04",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2022-04-30",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2022-10-25",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     18.9553,
+     69.6492
+    ],
+    "height": "0m",
+    "type": "Point"
+   },
+   "properties": {
+    "day": 25,
+    "delta_t": "72.0s",
+    "description": "Sun in Partial Eclipse at this Location",
+    "duration": "2h 10m 36.4s",
+    "event": "Solar Eclipse of 2022 Oct. 25",
+    "local_data": [
+     {
+      "altitude": "7.0",
+      "azimuth": "160.2",
+      "day": "25",
+      "phenomenon": "Eclipse Begins",
+      "position_angle": "321.5",
+      "time": "09:07:47.5",
+      "vertex_angle": "328.5"
+     },
+     {
+      "altitude": "8.1",
+      "azimuth": "176.2",
+      "day": "25",
+      "phenomenon": "Maximum Eclipse",
+      "time": "10:12:50.2"
+     },
+     {
+      "altitude": "7.7",
+      "azimuth": "192.4",
+      "day": "25",
+      "phenomenon": "Eclipse Ends",
+      "position_angle": "99.9",
+      "time": "11:18:23.9",
+      "vertex_angle": "95.6"
+     }
+    ],
+    "magnitude": "0.645",
+    "month": 10,
+    "obscuration": "55.6%",
+    "year": 2022
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2023-04-20",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2023-10-14",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2024-04-08",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2024-10-02",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2025-03-29",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     18.9553,
+     69.6492
+    ],
+    "height": "0m",
+    "type": "Point"
+   },
+   "properties": {
+    "day": 29,
+    "delta_t": "73.3s",
+    "description": "Sun in Partial Eclipse at this Location",
+    "duration": "1h 48m 48.8s",
+    "event": "Solar Eclipse of 2025 March 29",
+    "local_data": [
+     {
+      "altitude": "23.9",
+      "azimuth": "178.2",
+      "day": "29",
+      "phenomenon": "Eclipse Begins",
+      "position_angle": "267.7",
+      "time": "10:42:13.3",
+      "vertex_angle": "268.3"
+     },
+     {
+      "altitude": "23.5",
+      "azimuth": "193.0",
+      "day": "29",
+      "phenomenon": "Maximum Eclipse",
+      "time": "11:36:44.5"
+     },
+     {
+      "altitude": "21.8",
+      "azimuth": "207.6",
+      "day": "29",
+      "phenomenon": "Eclipse Ends",
+      "position_angle": "25.5",
+      "time": "12:31:02.1",
+      "vertex_angle": "16.3"
+     }
+    ],
+    "magnitude": "0.492",
+    "month": 3,
+    "obscuration": "38.7%",
+    "year": 2025
+   },
+   "type": "Feature"
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2025-09-21",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2026-02-17",
+  "response": {
+   "error": "Eclipse not visible from selected location.  Please try another location."
+  }
+ },
+ {
+  "place": "Tromsø",
+  "date": "2026-08-12",
+  "response": {
+   "apiversion": "4.0.1",
+   "geometry": {
+    "coordinates": [
+     18.9553,
+     69.6492
+    ],
+    "height": "0m",
+    "type": "Point"
+   },
+   "properties": {
+    "day": 12,
+    "delta_t": "74.0s",
+    "description": "Sun in Partial Eclipse at this Location",
+    "duration": "1h 47m 12.3s",
+    "event": "Solar Eclipse of 2026 Aug. 12",
+    "local_data": [
+     {
+      "altitude": "14.3",
+      "azimuth": "274.2",
+      "day": "12",
+      "phenomenon": "Eclipse Begins",
+      "position_angle": "286.7",
+      "time": "16:44:40.9",
+      "vertex_angle": "265.6"
+     },
+     {
+      "altitude": "9.6",
+      "azimuth": "286.8",
+      "day": "12",
+      "phenomenon": "Maximum Eclipse",
+      "time": "17:39:03.0"
+     },
+     {
+      "altitude": "5.4",
+      "azimuth": "298.9",
+      "day": "12",
+      "phenomenon": "Eclipse Ends",
+      "position_angle": "123.6",
+      "time": "18:31:53.3",
+      "vertex_angle": "105.3"
+     }
+    ],
+    "magnitude": "0.859",
+    "month": 8,
+    "obscuration": "83.0%",
+    "year": 2026
+   },
+   "type": "Feature"
+  }
+ }
+]

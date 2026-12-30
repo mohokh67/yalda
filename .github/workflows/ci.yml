@@ -1,0 +1,28 @@
+name: CI
+
+# Uses as few Actions minutes as possible. Run scripts/ci.sh on your own computer
+# first. This workflow runs one time, when a draft pull request becomes ready. It
+# does not run again for later commits: start it by hand from the Actions tab.
+on:
+  pull_request:
+    types: [ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    # Linux, because a macOS runner uses 10 times the minutes in a private repo.
+    runs-on: ubuntu-24.04
+    container: swift:6.4.4-noble
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: scripts/ci.sh
