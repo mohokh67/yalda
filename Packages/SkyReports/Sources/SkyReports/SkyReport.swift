@@ -16,12 +16,10 @@ public struct SkyReport: Equatable, Sendable {
     /// `nil` when there is no Place.
     public let sun: Sun?
     public let moon: Moon
-    /// The first moment when a report for that moment has a different Next Event or a different day. It is the
-    /// time of the Next Event, or midnight if that is earlier. `nil` when the day is not Today, because such a
+    /// The first moment when a report for that moment has a different Next Event, day or time difference. It is the
+    /// time of the Next Event, midnight, or a change of the clocks. `nil` when the day is not Today, because such a
     /// report has no present moment.
-    public var outOfDateAt: Date? {
-        isToday ? min(sun?.nextEvent?.time ?? day.end, day.end) : nil
-    }
+    public let outOfDateAt: Date?
     let place: Place?
     /// An event that comes up is after this moment. For Today it is the present moment, and for another
     /// day it is just before the start of the day, so that an event at 00:00 is also on the day.
@@ -151,7 +149,12 @@ public struct SkyReport: Equatable, Sendable {
     ///   - now: The present moment.
     public init(place: Place?, day: Date, now: Date, phoneTimeZone: TimeZone) {
         self.place = place
-        timeZone = place?.timeZone ?? phoneTimeZone
+        let timeZone = place?.timeZone ?? phoneTimeZone
+        self.timeZone = timeZone
+        func secondsAhead(at moment: Date) -> TimeInterval {
+            let seconds = timeZone.secondsFromGMT(for: moment) - phoneTimeZone.secondsFromGMT(for: moment)
+            return (Double(seconds) / 60).rounded() * 60
+        }
         let calendar = Calendar(gregorianIn: timeZone)
         let day = calendar.day(of: day)
         self.day = day
@@ -159,12 +162,21 @@ public struct SkyReport: Equatable, Sendable {
         start = isToday ? now : day.start - 1
         let now = isToday ? now : nil
         let moment = now ?? calendar.noon(of: day.start)
-        let secondsAhead = timeZone.secondsFromGMT(for: moment) - phoneTimeZone.secondsFromGMT(for: moment)
-        timeDifference = (Double(secondsAhead) / 60).rounded() * 60
+        timeDifference = secondsAhead(at: moment)
         sun = place.map {
             Sun(calculator: SunCalculator(place: $0), calendar: calendar, day: day, now: now, moment: moment)
         }
         moon = Moon(place: place, calendar: calendar, day: day, moment: moment, start: start)
+
+        guard let now else {
+            outOfDateAt = nil
+            return
+        }
+        // Often, the clocks at the Place and on the phone change at the same moment, and the difference stays.
+        let clockChanges = [timeZone, phoneTimeZone]
+            .compactMap { $0.nextDaylightSavingTimeTransition(after: now) }
+            .filter { secondsAhead(at: $0) != secondsAhead(at: now) }
+        outOfDateAt = ([day.end, sun?.nextEvent?.time].compactMap(\.self) + clockChanges).min()
     }
 }
 

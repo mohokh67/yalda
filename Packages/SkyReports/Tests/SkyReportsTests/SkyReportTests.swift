@@ -513,7 +513,8 @@ import Testing
         #expect(abs(try #require(sun.path.map(\.altitude).max()) - altitude) <= altitudeLimit)
     }
 
-    /// On a Solstice, the lowest point is 90° minus the distance to latitude 23.44° on the other side of the Earth.
+    /// On a Solstice, the lowest point is 90° minus the distance to latitude 23.44° on the other side of the Earth,
+    /// below the horizon.
     @Test(arguments: [
         ("London", "2026-06-21", "00:30", -15.05), ("London", "2026-06-21", "12:00", 61.93),
         ("London", "2026-06-21", "23:30", -15.05),
@@ -543,8 +544,8 @@ func instant(_ text: String) throws -> Date {
 /// The limit of issue #1 for times, in seconds.
 let timeLimit = 120.0
 
-/// The limit for the height of the Sun around noon, in degrees. The path has steps of 10 minutes, and 12:00 is up to 18
-/// minutes from the highest point. In these examples, the height changes by less than 0.1° in that time.
+/// The limit for the highest and the lowest height of the Sun, in degrees. The path has steps of 10 minutes, and 12:00
+/// is up to 18 minutes from the highest point. In these examples, the height changes by less than 0.1° in that time.
 let altitudeLimit = 0.1
 
 /// Whether the clocks in this time zone show a full minute. Old clocks can have a difference from UTC
