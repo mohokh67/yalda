@@ -51,7 +51,7 @@ struct SunTimes: View {
         if let time {
             Text(time, format: .dateTime.hour().minute())
         } else {
-            Text("None today", comment: "In the place of the time, on a day with no Sunrise or no Sunset")
+            Text("None today", comment: "In the place of the time, on a day with no Sunrise, Sunset, Moonrise or Moonset")
         }
     }
 

@@ -15,8 +15,8 @@ struct HorizonScreen: View {
     private var geometry: ArcGeometry { textSize.isAccessibilitySize ? .small : .normal }
 
     var body: some View {
-        // With no Place, the picture shows a Sunrise.
-        let sky = SkyColors(altitude: report.sun?.now.altitude ?? 0.5, scheme: scheme)
+        // With no Place, the picture shows the Moon at night.
+        let sky = SkyColors(altitude: report.sun?.now.altitude ?? SkyReport.TwilightDepth.astronomical, scheme: scheme)
         GeometryReader { proxy in
             ScrollView {
                 VStack(spacing: 0) {
@@ -30,6 +30,10 @@ struct HorizonScreen: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.horizontal, Self.sideMargin)
                         .padding(.top, 28)
+                    } else {
+                        Spacer(minLength: 24)
+                        MoonHero(moon: report.moon)
+                            .foregroundStyle(sky.skyInk)
                     }
                     Spacer(minLength: 24)
                     if let sun = report.sun {
@@ -44,6 +48,8 @@ struct HorizonScreen: View {
                         }
                         .padding(.horizontal, Self.sideMargin)
                         .padding(.top, 26)
+                        MoonBand(moon: report.moon, sky: sky)
+                            .padding(.top, 34)
                     } else {
                         FirstStart(findPlace: findPlace)
                             .foregroundStyle(sky.groundInk)
@@ -80,7 +86,7 @@ struct HorizonScreen: View {
     private func header(_ sky: SkyColors) -> some View {
         HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 3) {
-                Text(place?.name ?? "Yalda")
+                (place.map { Text($0.name) } ?? Text("The Moon today"))
                     .font(.title2.weight(.semibold))
                 Text(report.day.start, format: .dateTime.weekday(.wide).day().month(.wide))
                     .font(.subheadline)

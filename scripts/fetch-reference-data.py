@@ -89,13 +89,13 @@ def usno_days(cases):
     ]
 
 
-def usno_next_events(cases):
-    # Each Place has its own days here.
+def usno_days_of_each_place(cases, days):
+    places = cases["places"] + cases["shortDaysAndNights"]["places"] + cases["lightPeriods"]["places"]
     return [
         day
-        for place in cases["places"]
-        if place["name"] in cases["nextEvents"]
-        for day in usno_days({"places": [place], "days": cases["nextEvents"][place["name"]]})
+        for place in places
+        if place["name"] in days
+        for day in usno_days({"places": [place], "days": days[place["name"]]})
     ]
 
 
@@ -197,7 +197,8 @@ def main():
 
     save_json("usno-days.json", usno_days(cases))
     save_json("usno-short-days.json", usno_days(cases["shortDaysAndNights"]))
-    save_json("usno-next-events.json", usno_next_events(cases))
+    save_json("usno-next-events.json", usno_days_of_each_place(cases, cases["nextEvents"]))
+    save_json("usno-moon-days.json", usno_days_of_each_place(cases, cases["moonDays"]))
     save_json("usno-moon-phases.json", usno_moon_phases(cases))
     save_json("usno-solar-eclipses.json", usno_solar_eclipses(cases))
     save_json("sunrise-sunset-days.json", sunrise_sunset_days(cases))

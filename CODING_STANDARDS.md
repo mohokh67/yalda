@@ -28,7 +28,11 @@ Only the standards that no linter or formatter enforces.
   by hand in the simulator.
 - **Do not find rise, set or Twilight times with `Astronomy_SearchRiseSetEx` or
   `Astronomy_SearchAltitude`.** Near the poles, they miss events that are close together. Search
-  between the lowest and the highest point, as `SunCalculator` does. Test with short days and nights.
+  between the lowest and the highest point, as `BodyCalculator` does. For the Moon, these points are
+  not the moments when it is exactly north or south: in Tromsø they are up to 15 minutes apart. Test
+  with short days and nights, and with days that start close to an event.
+- **Get the times of Moon Phases from `MoonPhases`.** The times of `Astronomy_SearchMoonPhase` are
+  about 40 s late, because it does not include the aberration of the Sun.
 - **The time zone of times on the screen** comes from `.environment(\.timeZone, report.timeZone)`.
   `Text` ignores the time zone of a date format, and then shows the time of the phone.
 - **A period can go across midnight.** `Date.IntervalFormatStyle` then adds the dates to the times.
@@ -39,12 +43,18 @@ Only the standards that no linter or formatter enforces.
 - **A test does not skip a case because of the value under test.** Decide with the reference value
   if a check applies. A wrong value can else skip its own check.
 - **Build settings are only in `Config/*.xcconfig`**, not in the project file.
-- **User text is in `Localizable.xcstrings`**, with a comment for the translator.
+- **User text is in `Localizable.xcstrings`**, with a comment for the translator. If you use a text in
+  a second location, change its comment, also the one in the code.
+- **Colors that change with light and dark mode** are in `SkyColors` or `LightColors`, not in a view.
+- **Check text next to a picture on a narrow screen too**: 375 points wide, 12-hour time, and the
+  largest text size that is not an accessibility size. The largest size has a different layout, so it
+  does not show words that break or times that are cut off.
 - **Text on a color that changes** is white or black, the one with more contrast. Only this pair
   always has the 4.5:1 of WCAG AA. For text on a gradient, compare with the colors at both ends of
   the text, and select the colors so that one of the two fits both ends for each height of the Sun.
   Check steps of 0.01°, because the lowest contrast is between two rows of the color table.
 - **Count days from noon to noon.** In some time zones, for example in Santiago, a day can start at
   01:00. A difference between two midnights is then one day too small.
-- **Give VoiceOver full words** for a short unit or a sign, such as "3 h 50 min" or "+3 min 58 s".
+- **Give VoiceOver full words** for a short unit, name or sign, such as "3 h 50 min", "Thu 31 Dec"
+  or "+3 min 58 s".
   In a combined element, set the label on the view. The label of a `Text` inside a `Text` is lost.

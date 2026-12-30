@@ -506,22 +506,22 @@ import Testing
     }
 }
 
-private let phoneTimeZone = TimeZone(identifier: "Europe/London")!
+let phoneTimeZone = TimeZone(identifier: "Europe/London")!
 
 /// The report for Today.
-private func report(for place: Place?, at now: Date) -> SkyReport {
+func report(for place: Place?, at now: Date) -> SkyReport {
     SkyReport(place: place, day: now, now: now, phoneTimeZone: phoneTimeZone)
 }
 
-private func instant(_ text: String) throws -> Date {
+func instant(_ text: String) throws -> Date {
     try Date(text, strategy: .iso8601)
 }
 
 /// The limit of issue #1 for times, in seconds.
-private let timeLimit = 120.0
+let timeLimit = 120.0
 
 /// A missing event agrees only with a missing event.
-private func isClose(_ time: Date?, _ reference: Date?) -> Bool {
+func isClose(_ time: Date?, _ reference: Date?) -> Bool {
     guard let time, let reference else { return time == reference }
     return abs(time.timeIntervalSince(reference)) <= timeLimit
 }
@@ -541,7 +541,7 @@ private func times(of light: SkyReport.LightPeriods) -> SavedLight.Times {
     }
 }
 
-private extension Place {
+extension Place {
     /// A different time zone moves midnight to a different height of the Sun.
     func with(longitude: Double? = nil, timeZone: TimeZone) -> Place {
         Place(name: name, latitude: latitude, longitude: longitude ?? self.longitude, timeZone: timeZone)

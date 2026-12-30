@@ -1,6 +1,6 @@
 import Foundation
 
-/// All Sun data for one Place, or for no Place, on one day, as seen from one present moment.
+/// All Sun and Moon data for one Place, or for no Place, on one day, as seen from one present moment.
 public struct SkyReport: Equatable, Sendable {
     /// The time zone of the Place, or of the phone when there is no Place. Show all times in it.
     public let timeZone: TimeZone
@@ -11,6 +11,7 @@ public struct SkyReport: Equatable, Sendable {
     public let day: DateInterval
     /// `nil` when there is no Place.
     public let sun: Sun?
+    public let moon: Moon
 
     public struct Sun: Equatable, Sendable {
         /// `nil` on a day with no Sunrise.
@@ -128,14 +129,16 @@ public struct SkyReport: Equatable, Sendable {
         calendar.timeZone = timeZone
         let day = calendar.day(of: day)
         self.day = day
+        let isToday = day.start <= now && now < day.end
         sun = place.map { [calendar] in
-            Sun(calculator: SunCalculator(place: $0), calendar: calendar, day: day, now: now)
+            Sun(calculator: SunCalculator(place: $0), calendar: calendar, day: day, now: now, isToday: isToday)
         }
+        moon = Moon(place: place, calendar: calendar, day: day, now: now, isToday: isToday)
     }
 }
 
 private extension SkyReport.Sun {
-    init(calculator: SunCalculator, calendar: Calendar, day: DateInterval, now: Date) {
+    init(calculator: SunCalculator, calendar: Calendar, day: DateInterval, now: Date, isToday: Bool) {
         let dayBefore = calendar.day(of: day.start - 1)
         // All events of the two days, and the first one after them.
         var exactEvents: [HorizonCrossing] = []
@@ -145,19 +148,18 @@ private extension SkyReport.Sun {
         }
         // In full minutes, as the user sees them.
         let events = exactEvents.map {
-            HorizonCrossing(kind: $0.kind, time: calendar.nearestMinute(to: $0.time))
+            HorizonCrossing(isRise: $0.isRise, time: calendar.nearestMinute(to: $0.time))
         }
 
         let today = events.filter { day.start <= $0.time && $0.time < day.end }
         // A day can have two Sunsets, for example at 00:01 and at 23:59 in Reykjavik in June.
-        sunrise = today.first { $0.kind == .sunrise }?.time
-        sunset = today.last { $0.kind == .sunset }?.time
+        sunrise = today.first { $0.isRise }?.time
+        sunset = today.last { !$0.isRise }?.time
         if today.isEmpty, let eventAfterDay = events.last {
             // Until a Sunrise the Sun is down, and until a Sunset it is up.
-            switch eventAfterDay.kind {
-            case .sunrise: allDay = .polarNight(nextSunrise: eventAfterDay.time)
-            case .sunset: allDay = .midnightSun(nextSunset: eventAfterDay.time)
-            }
+            allDay = eventAfterDay.isRise
+                ? .polarNight(nextSunrise: eventAfterDay.time)
+                : .midnightSun(nextSunset: eventAfterDay.time)
         } else {
             allDay = nil
         }
@@ -165,10 +167,9 @@ private extension SkyReport.Sun {
         daylight = events.daylight(in: day)
         daylightChange = (exactEvents.daylight(in: day) - exactEvents.daylight(in: dayBefore)).rounded()
 
-        let isToday = day.start <= now && now < day.end
         if isToday, let event = events.first(where: { $0.time > now }) {
             nextEvent = SkyReport.NextEvent(
-                kind: event.kind,
+                kind: event.isRise ? .sunrise : .sunset,
                 time: event.time,
                 daysFromToday: calendar.days(from: now, to: event.time),
                 timeLeft: (event.time.timeIntervalSince(now) / 60).rounded(.up) * 60
@@ -180,7 +181,7 @@ private extension SkyReport.Sun {
         // The morning and the evening around the highest point of the Sun on this day. The search starts at
         // the same moment as for the events, so that Civil Twilight ends exactly at Sunrise.
         let halfDays = Array(
-            calculator.halfDays(from: dayBefore.start).drop { !$0.isMorning || $0.end.time < day.start }.prefix(2)
+            calculator.halfDays(from: dayBefore.start).drop { !$0.isRising || $0.end.time < day.start }.prefix(2)
         )
         func periods(_ heights: Range<Double>) -> SkyReport.LightPeriods {
             SkyReport.LightPeriods(
@@ -190,7 +191,7 @@ private extension SkyReport.Sun {
         typealias Depth = SkyReport.TwilightDepth
         goldenHour = periods(-4..<6)
         blueHour = periods(Depth.civil ..< -4)
-        civilTwilight = periods(Depth.civil..<SunCalculator.altitudeAtSunrise)
+        civilTwilight = periods(Depth.civil..<SunCalculator.altitudeAtHorizon)
         nauticalTwilight = periods(Depth.nautical..<Depth.civil)
         astronomicalTwilight = periods(Depth.astronomical..<Depth.nautical)
         fullDarkness = periods(-90..<Depth.astronomical)
@@ -245,14 +246,14 @@ private extension [HorizonCrossing] {
         var (daylight, start) = (0.0, day.start)
         for event in self where event.time >= day.start {
             let end = Swift.min(event.time, day.end)
-            if event.kind == .sunset { daylight += end.timeIntervalSince(start) }
+            if !event.isRise { daylight += end.timeIntervalSince(start) }
             start = end
         }
         return daylight
     }
 }
 
-private extension Calendar {
+extension Calendar {
     /// From midnight to midnight.
     func day(of date: Date) -> DateInterval {
         dateInterval(of: .day, for: date)!
@@ -265,10 +266,13 @@ private extension Calendar {
         return day.start + min(minutes * 60, day.duration - 60)
     }
 
+    func noon(of date: Date) -> Date {
+        self.date(bySettingHour: 12, minute: 0, second: 0, of: date)!
+    }
+
     /// The number of midnights between the two dates. It counts from noon to noon, because in some
     /// time zones a day can start at 01:00, and the full day after it is then too short.
     func days(from start: Date, to end: Date) -> Int {
-        func noon(of date: Date) -> Date { self.date(bySettingHour: 12, minute: 0, second: 0, of: date)! }
-        return dateComponents([.day], from: noon(of: start), to: noon(of: end)).day!
+        dateComponents([.day], from: noon(of: start), to: noon(of: end)).day!
     }
 }

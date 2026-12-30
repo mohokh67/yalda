@@ -31,6 +31,9 @@
     "%lld min" : {
       "comment" : "A length of time that is shorter than one hour, in minutes"
     },
+    "%lld%% lit" : {
+      "comment" : "The percentage of the visible face of the Moon that has light"
+    },
     "Add a place" : {
       "comment" : "A button, and the title of the search screen"
     },
@@ -64,11 +67,17 @@
     "Find a place" : {
       "comment" : "VoiceOver reads this for the button with the magnifying glass"
     },
+    "First Quarter" : {
+      "comment" : "A Moon Phase: half of the Moon has light, and it becomes more"
+    },
     "from %@" : {
       "comment" : "A period that goes on all night, until the next morning. The value is the time when it starts"
     },
     "from %@ to %@" : {
       "comment" : "VoiceOver reads this for a period. The values are the times when it starts and ends"
+    },
+    "Full Moon" : {
+      "comment" : "A Moon Phase: all of the Moon has light"
     },
     "Fully dark" : {
       "comment" : "The name of the time after the three stages of Twilight, when the Sun gives no light"
@@ -82,6 +91,24 @@
     "in %@" : {
       "comment" : "The time until Sunrise or Sunset. The value is a length of time, such as 3 h 50 min"
     },
+    "Last Quarter" : {
+      "comment" : "A Moon Phase: half of the Moon has light, and it becomes less"
+    },
+    "Moon Phase, %@" : {
+      "comment" : "VoiceOver reads this for the name of the Moon Phase. The value is the name, such as Waxing Gibbous"
+    },
+    "Moon stays down all day" : {
+      "comment" : "In the place of Moonrise and Moonset, on a day when the Moon stays below the horizon"
+    },
+    "Moon stays up all day" : {
+      "comment" : "In the place of Moonrise and Moonset, on a day when the Moon stays above the horizon"
+    },
+    "Moonrise" : {
+      "comment" : "The name of the event, before its time"
+    },
+    "Moonset" : {
+      "comment" : "The name of the event, before its time"
+    },
     "Morning" : {
       "comment" : "The title of the periods in the morning. It is above a column, or above one period when the text is very large"
     },
@@ -91,8 +118,20 @@
     "Nautical" : {
       "comment" : "The second stage of Twilight. In the list, the title above it is \"Twilight\". In the picture of the Sun, it is a label with no title"
     },
+    "New Moon" : {
+      "comment" : "A Moon Phase: the Moon has no light"
+    },
     "Next Event" : {
       "comment" : "VoiceOver reads this after the Sunrise or the Sunset that is highlighted, because it is the next one"
+    },
+    "Next Full Moon" : {
+      "comment" : "The title above the date and the time of the next Full Moon"
+    },
+    "Next Moonrise" : {
+      "comment" : "The title above the date and the time of the next Moonrise, on a day when the Moon stays below the horizon"
+    },
+    "Next Moonset" : {
+      "comment" : "The title above the date and the time of the next Moonset, on a day when the Moon stays above the horizon"
     },
     "Next Sunrise" : {
       "comment" : "The title when the next Sunrise is more than one day away. Its date is below it"
@@ -106,11 +145,14 @@
     "Next Sunset %@" : {
       "comment" : "Below \"Sun stays up all day\". The value is a date"
     },
+    "Next: %@" : {
+      "comment" : "Below \"None today\", on a day with no Moonrise or no Moonset. The value is the date and the time of the next one"
+    },
     "No change" : {
       "comment" : "Daylight is as long as on the day before"
     },
     "None today" : {
-      "comment" : "In the place of the time, on a day with no Sunrise or no Sunset"
+      "comment" : "In the place of the time, on a day with no Sunrise, Sunset, Moonrise or Moonset"
     },
     "None, because the Sun stays too high" : {
       "comment" : "In the place of the times, when a period such as Blue Hour does not occur"
@@ -148,6 +190,9 @@
     "Sunset tomorrow" : {
       "comment" : "The title above the time of the next Sunset"
     },
+    "The Moon today" : {
+      "comment" : "The title of the main screen when there is no Place"
+    },
     "The sky does not get fully dark" : {
       "comment" : "In the place of the times when the sky is fully dark, on a summer night"
     },
@@ -162,6 +207,18 @@
     },
     "until %@" : {
       "comment" : "A period that started in the evening before and goes on all night. The value is the time when it ends"
+    },
+    "Waning Crescent" : {
+      "comment" : "A Moon Phase: less than half of the Moon has light, and it becomes less"
+    },
+    "Waning Gibbous" : {
+      "comment" : "A Moon Phase: more than half of the Moon has light, and it becomes less"
+    },
+    "Waxing Crescent" : {
+      "comment" : "A Moon Phase: less than half of the Moon has light, and it becomes more"
+    },
+    "Waxing Gibbous" : {
+      "comment" : "A Moon Phase: more than half of the Moon has light, and it becomes more"
     },
     "Where is your horizon?" : {
       "comment" : "The title at the first start. It asks the user for a place"
