@@ -7,7 +7,7 @@ Usage:
 The Places and days come from test-cases.json in the Reference folder of the
 tests. The script replaces the other files in that folder. The tests read only
 the saved files, so run this script only when test-cases.json changes.
-It needs internet and takes about 8 minutes, because it waits between requests.
+It needs internet and takes about 9 minutes, because it waits between requests.
 
 Sources:
     USNO Astronomical Applications API, https://aa.usno.navy.mil/data/api
@@ -89,6 +89,16 @@ def usno_days(cases):
     ]
 
 
+def usno_next_events(cases):
+    # Each Place has its own days here.
+    return [
+        day
+        for place in cases["places"]
+        if place["name"] in cases["nextEvents"]
+        for day in usno_days({"places": [place], "days": cases["nextEvents"][place["name"]]})
+    ]
+
+
 def usno_moon_phases(cases):
     return json.loads(fetch(f"{USNO}/moon/phases/year", year=cases["moonPhaseYear"]))
 
@@ -123,24 +133,40 @@ def usno_solar_eclipses(cases):
     ]
 
 
-def sunrise_sunset_days(cases):
+def sunrise_sunset_range(place, dates):
     # The API asks for one date range instead of one request for each day.
-    dates = [day["date"] for day in cases["days"]]
-    result = []
-    for place in cases["places"]:
-        response = json.loads(
-            fetch(
-                SUNRISE_SUNSET,
-                lat=place["latitude"],
-                lng=place["longitude"],
-                tz=place["timeZone"],
-                date_start=min(dates),
-                date_end=max(dates),
-            )
+    response = json.loads(
+        fetch(
+            SUNRISE_SUNSET,
+            lat=place["latitude"],
+            lng=place["longitude"],
+            tz=place["timeZone"],
+            date_start=min(dates),
+            date_end=max(dates),
         )
-        days = [day for day in response["days"] if day["date"] in dates]
-        result.append({"place": place["name"], "tzid": response["tzid"], "days": days})
-    return result
+    )
+    days = [day for day in response["days"] if day["date"] in dates]
+    return {"place": place["name"], "tzid": response["tzid"], "days": days}
+
+
+def sunrise_sunset_days(cases):
+    dates = [day["date"] for day in cases["days"]]
+    return [sunrise_sunset_range(place, dates) for place in cases["places"]]
+
+
+def sunrise_sunset_daylight(cases):
+    # Daylight Change needs each day and the day before it.
+    days = [datetime.date.fromisoformat(day["date"]) for day in cases["days"]]
+    dates = {str(day - datetime.timedelta(days=before)) for day in days for before in (0, 1)}
+    return [
+        {
+            "place": place["name"],
+            "seconds": {
+                day["date"]: day["day_length"] for day in sunrise_sunset_range(place, dates)["days"]
+            },
+        }
+        for place in cases["places"]
+    ]
 
 
 def nasa_lunar_eclipses():
@@ -161,9 +187,11 @@ def main():
 
     save_json("usno-days.json", usno_days(cases))
     save_json("usno-short-days.json", usno_days(cases["shortDaysAndNights"]))
+    save_json("usno-next-events.json", usno_next_events(cases))
     save_json("usno-moon-phases.json", usno_moon_phases(cases))
     save_json("usno-solar-eclipses.json", usno_solar_eclipses(cases))
     save_json("sunrise-sunset-days.json", sunrise_sunset_days(cases))
+    save_json("sunrise-sunset-daylight.json", sunrise_sunset_daylight(cases))
     save("nasa-lunar-eclipses.txt", nasa_lunar_eclipses())
 
 
