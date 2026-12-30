@@ -9,23 +9,28 @@ struct SunCalculator {
         observer = Astronomy_MakeObserver(place.latitude, place.longitude, 0)
     }
 
-    /// The moments in the period when the top edge of the Sun crosses the horizon, in time order.
+    /// The moments when the top edge of the Sun crosses the horizon, in time order. There is no
+    /// last one: also at the poles, the Sun rises and sets each year.
     ///
     /// Between its lowest and its highest point, the Sun crosses the horizon one time or not at all.
     /// The search of Astronomy Engine does not use these points. Near the poles, it can miss a
-    /// Daylight or a night that is shorter than about 2 hours.
-    func sunrisesAndSunsets(in period: DateInterval) -> (sunrises: [Date], sunsets: [Date]) {
-        var (sunrises, sunsets) = ([Date](), [Date]())
-        let turningPoints = times(atHourAngle: 0, in: period) + times(atHourAngle: 12, in: period)
-        let times = [period.start] + turningPoints.sorted() + [period.end]
-        for (start, end) in zip(times, times.dropFirst()) {
-            switch (isUp(at: start), isUp(at: end)) {
-            case (false, true): sunrises.append(horizonCrossing(from: start, to: end))
-            case (true, false): sunsets.append(horizonCrossing(from: start, to: end))
-            default: break
+    /// Daylight or a night that is shorter than about 2 hours. Only less than about 50 km from a pole,
+    /// this search can also miss one, because the seasons move the Sun there more than the day does.
+    func horizonCrossings(from start: Date) -> some Sequence<HorizonCrossing> {
+        let isHighestPointFirst = time(atHourAngle: 0, after: start) < time(atHourAngle: 12, after: start)
+        return sequence(state: (start, isHighestPointFirst ? 0.0 : 12)) { state in
+            while true {
+                let (start, hourAngle) = state
+                let end = time(atHourAngle: hourAngle, after: start)
+                state = (end, 12 - hourAngle)
+                let isUpAtEnd = isUp(at: end)
+                if isUp(at: start) != isUpAtEnd {
+                    return HorizonCrossing(
+                        kind: isUpAtEnd ? .sunrise : .sunset, time: horizonCrossing(from: start, to: end)
+                    )
+                }
             }
         }
-        return (sunrises, sunsets)
     }
 
     /// The top edge of the Sun is 16′ above its center, and near the horizon the air lifts the Sun
@@ -38,7 +43,8 @@ struct SunCalculator {
     private func horizonCrossing(from start: Date, to end: Date) -> Date {
         let isUpAtStart = isUp(at: start)
         var (start, end) = (start, end)
-        while end.timeIntervalSince(start) > 0.5 {
+        // Daylight Change shows seconds, and it uses four of these times.
+        while end.timeIntervalSince(start) > 0.1 {
             let middle = start + end.timeIntervalSince(start) / 2
             if isUp(at: middle) == isUpAtStart { start = middle } else { end = middle }
         }
@@ -46,17 +52,10 @@ struct SunCalculator {
     }
 
     /// - Parameter hourAngle: 0 for the highest point of the Sun, 12 for its lowest point.
-    private func times(atHourAngle hourAngle: Double, in period: DateInterval) -> [Date] {
-        var times: [Date] = []
-        var start = period.start
-        while true {
-            let result = Astronomy_SearchHourAngleEx(BODY_SUN, observer, hourAngle, astro_time_t(start), +1)
-            require(result.status)
-            guard result.time.date < period.end else { return times }
-            times.append(result.time.date)
-            // Go past this time, so that the next search does not find it again.
-            start = result.time.date + 3600
-        }
+    private func time(atHourAngle hourAngle: Double, after start: Date) -> Date {
+        let result = Astronomy_SearchHourAngleEx(BODY_SUN, observer, hourAngle, astro_time_t(start), +1)
+        require(result.status)
+        return result.time.date
     }
 
     /// The height of the center of the Sun in degrees, without the effect of the air. The altitudes in `GLOSSARY.md` are of the same type.
@@ -66,6 +65,11 @@ struct SunCalculator {
         require(position.status)
         return Astronomy_Horizon(&time, observer, position.ra, position.dec, REFRACTION_NONE).altitude
     }
+}
+
+struct HorizonCrossing {
+    let kind: SkyReport.NextEvent.Kind
+    let time: Date
 }
 
 private let secondsPerDay = 86_400.0

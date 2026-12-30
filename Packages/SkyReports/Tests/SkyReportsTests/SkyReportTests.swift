@@ -44,6 +44,32 @@ import Testing
     }
 }
 
+@Suite struct TimeDifferenceTests {
+    @Test(arguments: [
+        ("Asia/Tokyo", "Europe/London", "2026-06-21T12:00:00Z", 8.0),
+        ("Asia/Tokyo", "Europe/London", "2026-12-21T12:00:00Z", 9),
+        ("Europe/London", "Asia/Kolkata", "2026-12-21T12:00:00Z", -5.5),
+        // The clocks in New York go forward 3 weeks before the clocks in London.
+        ("America/New_York", "Europe/London", "2026-03-07T12:00:00Z", -5),
+        ("America/New_York", "Europe/London", "2026-03-09T12:00:00Z", -4),
+        // Two time zones can have the same time for a part of the year, or always.
+        ("Africa/Lagos", "Europe/London", "2026-06-21T12:00:00Z", 0),
+        ("Africa/Lagos", "Europe/London", "2026-12-21T12:00:00Z", 1),
+        ("Europe/Oslo", "Europe/Berlin", "2026-06-21T12:00:00Z", 0),
+    ])
+    func comparesTheClocksAtThePresentMoment(place: String, phone: String, now: String, hours: Double) throws {
+        let report = try SkyReport(
+            place: Place(name: place, latitude: 0, longitude: 0, timeZone: #require(TimeZone(identifier: place))),
+            day: instant(now), now: instant(now), phoneTimeZone: #require(TimeZone(identifier: phone))
+        )
+        #expect(report.timeDifference == hours * 3600)
+    }
+
+    @Test func withNoPlaceThereIsNoDifference() throws {
+        #expect(report(for: nil, at: try instant("2026-06-21T12:00:00Z")).timeDifference == 0)
+    }
+}
+
 /// `USNODay.all` has London, Tokyo, Sydney and Tromsø, on both Solstices, on an equinox and on
 /// the days when the clocks change. It also has Inuvik, on days with a very short Daylight or night.
 @Suite struct SunriseAndSunsetTests {
@@ -88,13 +114,163 @@ import Testing
     }
 }
 
+@Suite struct NextEventTests {
+    /// The next day that has the event can be weeks away.
+    @Test(arguments: [
+        Moment("London", "2026-06-21", "00:30", .sunrise, on: "2026-06-21", daysFromToday: 0),
+        Moment("London", "2026-06-21", "12:00", .sunset, on: "2026-06-21", daysFromToday: 0),
+        Moment("London", "2026-06-21", "23:30", .sunrise, on: "2026-06-22", daysFromToday: 1),
+        // This day has no Sunset. The next one is 2 minutes after midnight.
+        Moment("Tromsø", "2026-05-16", "12:00", .sunset, on: "2026-05-17", daysFromToday: 1),
+        // After the last Sunrise before the Midnight Sun, and the last Sunset before the Polar Night.
+        Moment("Tromsø", "2026-05-18", "12:00", .sunset, on: "2026-07-26", daysFromToday: 69),
+        Moment("Tromsø", "2026-11-27", "12:00", .sunrise, on: "2027-01-15", daysFromToday: 49),
+        Moment("Tromsø", "2026-12-21", "12:00", .sunrise, on: "2027-01-15", daysFromToday: 25),
+        Moment("Tromsø", "2026-06-21", "12:00", .sunset, on: "2026-07-26", daysFromToday: 35),
+        // The first Sunset of this day is at 00:13, before the Sunrise. The second one is at 23:59.
+        Moment("Tromsø", "2026-07-27", "00:05", .sunset, on: "2026-07-27", daysFromToday: 0),
+        Moment("Tromsø", "2026-07-27", "00:30", .sunrise, on: "2026-07-27", daysFromToday: 0),
+        Moment("Tromsø", "2026-07-27", "12:00", .sunset, on: "2026-07-27", daysFromToday: 0),
+    ])
+    func isTheFirstSunriseOrSunsetAfterThePresentMoment(moment: Moment) throws {
+        let day = try USNODay.at(moment.place, moment.date)
+        let now = try day.time(moment.clock)
+        let report = report(for: day.place, at: now)
+        let next = try #require(report.sun?.nextEvent)
+        #expect(next.kind == moment.next)
+
+        let usno = try USNODay.at(moment.place, moment.nextDate)
+        #expect(isClose(next.time, next.kind == .sunrise ? usno.sunrise : usno.sunsets.first { $0 > now }))
+        #expect(next.daysFromToday == moment.daysFromToday)
+        // The data of Today stays, also when the Next Event is on a different day.
+        #expect(try report.day.start == day.time("00:00"))
+    }
+
+    struct Moment: Sendable, CustomTestStringConvertible {
+        let place, date, clock: String
+        let next: SkyReport.NextEvent.Kind
+        let nextDate: String
+        let daysFromToday: Int
+
+        init(
+            _ place: String, _ date: String, _ clock: String,
+            _ next: SkyReport.NextEvent.Kind, on nextDate: String, daysFromToday: Int
+        ) {
+            (self.place, self.date, self.clock) = (place, date, clock)
+            (self.next, self.nextDate, self.daysFromToday) = (next, nextDate, daysFromToday)
+        }
+
+        var testDescription: String { "\(place) \(date) \(clock)" }
+    }
+
+    /// The screen highlights the Sunrise or the Sunset of this day only when it is the Next Event.
+    @Test(arguments: [
+        ("London", "2026-06-21", "00:30", true, false),
+        ("London", "2026-06-21", "12:00", false, true),
+        // The Next Event is the Sunrise of the next day.
+        ("London", "2026-06-21", "23:30", false, false),
+        // The Next Event is the first Sunset of the day, but `sunset` is the second one.
+        ("Tromsø", "2026-07-27", "00:05", false, false),
+        // The day has no Sunset.
+        ("Tromsø", "2026-05-16", "12:00", false, false),
+        ("Tromsø", "2026-12-21", "12:00", false, false),
+    ])
+    func canBeTheSunriseOrTheSunsetOfThisDay(
+        place: String, date: String, clock: String, isSunrise: Bool, isSunset: Bool
+    ) throws {
+        let usno = try USNODay.at(place, date)
+        let sun = try #require(report(for: usno.place, at: usno.time(clock)).sun)
+        #expect(sun.isSunriseNext == isSunrise)
+        #expect(sun.isSunsetNext == isSunset)
+    }
+
+    /// The clock shows 12:00 during the full minute.
+    @Test(arguments: [0, 1, 59.9])
+    func theTimeLeftFitsTheTimeOnTheClock(seconds: Double) throws {
+        let london = try USNODay.at("London", "2026-06-21")
+        let next = try #require(report(for: london.place, at: london.noon + seconds).sun?.nextEvent)
+        #expect(next.timeLeft == next.time.timeIntervalSince(london.noon))
+    }
+
+    @Test func anEventIsNotTheNextEventInItsOwnMinute() throws {
+        let london = try USNODay.at("London", "2026-06-21")
+        let sunset = try #require(report(for: london.place, at: london.noon).sun?.sunset)
+        #expect(report(for: london.place, at: sunset - 1).sun?.nextEvent?.time == sunset)
+        #expect(report(for: london.place, at: sunset).sun?.nextEvent?.kind == .sunrise)
+    }
+
+    /// In Santiago, the clocks go forward at midnight, so this day starts at 01:00 and has 23 hours.
+    @Test func afterSunsetItIsTomorrowAlsoOnADayWithNoMidnight() throws {
+        let clocks = try #require(TimeZone(identifier: "America/Santiago"))
+        let santiago = Place(name: "Santiago", latitude: -33.45, longitude: -70.67, timeZone: clocks)
+        let evening = report(for: santiago, at: try instant("2026-09-07T01:00:00Z"))
+        #expect(evening.day.duration == 23 * 3600)
+        #expect(evening.sun?.nextEvent?.daysFromToday == 1)
+    }
+
+    @Test(arguments: [("London", "2026-06-21"), ("Tromsø", "2026-12-21")])
+    func aDayThatIsNotTodayHasNoNextEvent(place: String, date: String) throws {
+        let usno = try USNODay.at(place, date)
+        let midnight = try usno.time("00:00")
+        for now in [usno.noon - 24 * 3600, midnight - 1, midnight + 24 * 3600] {
+            let report = SkyReport(place: usno.place, day: usno.noon, now: now, phoneTimeZone: phoneTimeZone)
+            let sun = try #require(report.sun)
+            #expect(sun.nextEvent == nil && !sun.isSunriseNext && !sun.isSunsetNext)
+        }
+    }
+}
+
+@Suite struct PolarNightAndMidnightSunTests {
+    @Test(arguments: ["2026-12-21", "2027-01-14"])
+    func onAPolarNightThereIsADateForTheNextSunrise(date: String) throws {
+        let tromsø = try USNODay.at("Tromsø", date)
+        let firstDay = try USNODay.at("Tromsø", "2027-01-15")
+        guard case .polarNight(let nextSunrise) = report(for: tromsø.place, at: tromsø.noon).sun?.allDay else {
+            Issue.record("This day is a Polar Night")
+            return
+        }
+        #expect(isClose(nextSunrise, firstDay.sunrise))
+    }
+
+    @Test(arguments: ["2026-06-21", "2026-07-25"])
+    func onAMidnightSunDayThereIsADateForTheNextSunset(date: String) throws {
+        let tromsø = try USNODay.at("Tromsø", date)
+        let firstDay = try USNODay.at("Tromsø", "2026-07-26")
+        guard case .midnightSun(let nextSunset) = report(for: tromsø.place, at: tromsø.noon).sun?.allDay else {
+            Issue.record("This day has Midnight Sun")
+            return
+        }
+        #expect(isClose(nextSunset, firstDay.sunset))
+    }
+
+    /// The date comes from the day of the report, so it is also there when the day is not Today.
+    @Test func theDateDoesNotDependOnThePresentMoment() throws {
+        let tromsø = try USNODay.at("Tromsø", "2026-12-21")
+        let today = report(for: tromsø.place, at: tromsø.noon)
+        let fromLondonInJune = SkyReport(
+            place: tromsø.place, day: tromsø.noon, now: try USNODay.at("London", "2026-06-21").noon,
+            phoneTimeZone: phoneTimeZone
+        )
+        #expect(today.sun?.allDay != nil)
+        #expect(fromLondonInJune.sun?.allDay == today.sun?.allDay)
+    }
+
+    /// The saved days include days with only a Sunrise, with a Sunset before the Sunrise, with two
+    /// Sunsets, and with a Daylight or a night of less than one hour.
+    @Test(arguments: USNODay.all)
+    func aDayWithASunriseOrASunsetIsNotOneOfThem(usno: USNODay) throws {
+        let sun = try #require(report(for: usno.place, at: usno.noon).sun)
+        #expect((sun.allDay == nil) == (usno.sunrise != nil || usno.sunset != nil))
+    }
+}
+
 @Suite struct DaylightTests {
     @Test(arguments: USNODay.all)
     func isTheTimeThatTheSunIsUp(usno: USNODay) throws {
         let sun = try #require(report(for: usno.place, at: usno.noon).sun)
         #expect(abs(sun.daylight - usno.daylight) <= timeLimit)
         // The three values on the screen must agree with each other.
-        if let sunrise = sun.sunrise, let sunset = sun.sunset, sunrise < sunset {
+        if let sunrise = sun.sunrise, let sunset = sun.sunset, sunrise < sunset, usno.sunsets.count == 1 {
             #expect(sun.daylight == sunset.timeIntervalSince(sunrise))
         }
     }
@@ -116,6 +292,18 @@ import Testing
         #expect(isClose(sun.sunset, sunset))
         #expect(isClose(sun.sunrise, sunrise + 24 * 3600))
         #expect(abs(sun.daylight - sunset.timeIntervalSince(sunrise)) <= timeLimit)
+    }
+}
+
+/// `SavedDaylight.all` has the same Places and days as `USNODay.all`, but to the second and without Inuvik.
+@Suite struct DaylightChangeTests {
+    @Test(arguments: SavedDaylight.all)
+    func isTheDifferenceFromTheDayBefore(saved: SavedDaylight) throws {
+        let usno = try USNODay.at(saved.place, saved.date)
+        let sun = try #require(report(for: usno.place, at: usno.noon).sun)
+        // The source gives full seconds for each of the two days.
+        #expect(abs(sun.daylightChange - saved.change) <= 2)
+        #expect(sun.daylightChange == sun.daylightChange.rounded())
     }
 }
 

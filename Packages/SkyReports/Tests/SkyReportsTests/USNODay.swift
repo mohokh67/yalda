@@ -9,19 +9,34 @@ import Testing
 struct USNODay: Sendable, CustomTestStringConvertible {
     let place: Place
     let date: String
-    private let events: [String: Date]
+    /// The difference from UTC in hours.
+    private let offset: Double
+    /// In time order.
+    private let events: [Event]
+
+    private struct Event {
+        let name: String
+        let time: Date
+    }
 
     var testDescription: String { "\(place.name) \(date)" }
     /// 12:00 on the clocks of the Place.
     let noon: Date
 
+    /// The moment when the clocks of the Place show this time. USNO gives one offset for the full day.
+    func time(_ clock: String) throws -> Date {
+        try Self.instant(date, clock, offset: offset)
+    }
+
     /// `nil` when the event does not occur on this day.
-    var sunrise: Date? { events["Rise"] }
-    var sunset: Date? { events["Set"] }
+    var sunrise: Date? { time(of: "Rise") }
+    /// A day can have two Sunsets. This is the one in the evening.
+    var sunset: Date? { sunsets.last }
+    var sunsets: [Date] { events.filter { $0.name == "Set" }.map(\.time) }
     /// The center of the Sun is 6° below the horizon.
-    var civilTwilightBegins: Date? { events["Begin Civil Twilight"] }
+    var civilTwilightBegins: Date? { time(of: "Begin Civil Twilight") }
     /// The Sun is at its highest point.
-    var upperTransit: Date? { events["Upper Transit"] }
+    var upperTransit: Date? { time(of: "Upper Transit") }
 
     /// How long the Sun is up between the first and the last minute of the day, in seconds.
     let daylight: TimeInterval
@@ -30,7 +45,7 @@ struct USNODay: Sendable, CustomTestStringConvertible {
         do {
             let cases = try read("test-cases.json", as: TestCases.self)
             let places = cases.places + cases.shortDaysAndNights.places
-            let days = try ["usno-days.json", "usno-short-days.json"].flatMap { try read($0, as: [Saved].self) }
+            let days = try ["usno-days.json", "usno-short-days.json", "usno-next-events.json"].flatMap { try read($0, as: [Saved].self) }
             return try days.map { saved in
                 try USNODay(saved, place: #require(places.first { $0.name == saved.place }))
             }
@@ -45,33 +60,78 @@ struct USNODay: Sendable, CustomTestStringConvertible {
 
     private init(_ saved: Saved, place: TestCases.Place) throws {
         let data = saved.response.properties.data
-        // USNO gives local time and one offset, in hours, for the full day.
         func instant(_ time: String) throws -> Date {
-            try Date("\(saved.date)T\(time):00Z", strategy: .iso8601).addingTimeInterval(-data.tz * 3600)
+            try Self.instant(saved.date, time, offset: data.tz)
         }
         self.place = Place(
             name: place.name, latitude: place.latitude, longitude: place.longitude,
             timeZone: try #require(TimeZone(identifier: place.timeZone))
         )
         date = saved.date
+        offset = data.tz
         noon = try instant("12:00")
-        events = try data.sundata.reduce(into: [:]) { events, phenomenon in
+        events = try data.sundata.compactMap { phenomenon in
             // A note such as "Object continuously above the Horizon" has no time.
-            if let time = phenomenon.time { events[phenomenon.phen] = try instant(time) }
+            try phenomenon.time.map { Event(name: phenomenon.phen, time: try instant($0)) }
         }
-        let fullDay = 24.0 * 3600
-        if let sunrise = events["Rise"], let sunset = events["Set"] {
-            let time = sunset.timeIntervalSince(sunrise)
-            daylight = time > 0 ? time : fullDay + time
-        } else {
-            daylight = data.sundata.contains { $0.phen == "Object continuously above the Horizon" } ? fullDay : 0
+
+        // The Sun is up before each Sunset, and after a Sunrise that is the last event of the day.
+        let horizonEvents = events.filter { ["Rise", "Set"].contains($0.name) }
+        var isUp = horizonEvents.first?.name == "Set"
+            || data.sundata.contains { $0.phen == "Object continuously above the Horizon" }
+        let midnight = try instant("00:00")
+        var (daylight, start) = (0.0, midnight)
+        for event in horizonEvents {
+            if isUp { daylight += event.time.timeIntervalSince(start) }
+            (isUp, start) = (event.name == "Rise", event.time)
         }
+        if isUp { daylight += (midnight + 24 * 3600).timeIntervalSince(start) }
+        self.daylight = daylight
     }
 
-    private static func read<Value: Decodable>(_ file: String, as type: Value.Type) throws -> Value {
-        let folder = URL(filePath: #filePath).appending(path: "../../../../AstronomyEngine/Tests/AstronomyEngineTests/Reference")
-        return try JSONDecoder().decode(type, from: Data(contentsOf: folder.appending(path: file).standardizedFileURL))
+    private static func instant(_ date: String, _ clock: String, offset: Double) throws -> Date {
+        try Date("\(date)T\(clock):00Z", strategy: .iso8601).addingTimeInterval(-offset * 3600)
     }
+
+    private func time(of event: String) -> Date? {
+        events.first { $0.name == event }?.time
+    }
+
+}
+
+/// The change of Daylight from the day before, from the saved sunrise-sunset.org values.
+struct SavedDaylight: Sendable, CustomTestStringConvertible {
+    let place: String
+    let date: String
+    /// In seconds.
+    let change: TimeInterval
+
+    var testDescription: String { "\(place) \(date)" }
+
+    static let all: [SavedDaylight] = {
+        do {
+            return try read("sunrise-sunset-daylight.json", as: [SavedSeconds].self).flatMap { saved in
+                let days = saved.seconds.sorted { $0.key < $1.key }
+                // The file has pairs: the day before, and the day.
+                return stride(from: 0, to: days.count, by: 2).map {
+                    SavedDaylight(place: saved.place, date: days[$0 + 1].key, change: days[$0 + 1].value - days[$0].value)
+                }
+            }
+        } catch {
+            fatalError("Cannot read the saved Daylight: \(error)")
+        }
+    }()
+}
+
+private struct SavedSeconds: Decodable {
+    let place: String
+    /// The Daylight of each date.
+    let seconds: [String: TimeInterval]
+}
+
+private func read<Value: Decodable>(_ file: String, as type: Value.Type) throws -> Value {
+    let folder = URL(filePath: #filePath).appending(path: "../../../../AstronomyEngine/Tests/AstronomyEngineTests/Reference")
+    return try JSONDecoder().decode(type, from: Data(contentsOf: folder.appending(path: file).standardizedFileURL))
 }
 
 private struct TestCases: Decodable {
