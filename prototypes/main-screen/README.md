@@ -152,7 +152,7 @@ Thursday 18 March 2027, 21:30. The app does not know a Place, so there are no Su
 
 **Weak points**
 
-- You must read it. It does not show the length of the day or the present moment as a picture.
+- You must read it. It does not show Daylight or the present moment as a picture.
 - It is quiet. Next to other apps in the App Store, it can look plain.
 - The rows of Twilight show a start on the left and an end on the right, but no word says so.
 - The small labels in the widgets are thin and italic, and are the least readable text in the three designs.
@@ -183,9 +183,21 @@ Thursday 18 March 2027, 21:30. The app does not know a Place, so there are no Su
 
 **Two columns on iPhone Duo.** Not tested. The light fields can go on the left, and the Moon, the week and the four squares on the right. The two columns must end at the same height, or the color fields leave a hole.
 
+## Known gaps against the spec
+
+A review against the spec found these points. They do not change the choice between the designs, so they are not repaired here. The real screens must repair them.
+
+- **All designs:** the Polar Night widgets have no time zone label. Only the main screens have it.
+- **A and C:** the Twilight rows give one start and one end, so Twilight reads as one period that includes Daylight. It is two periods, one in the morning and one in the evening.
+- **B and C:** after Sunset, the widgets show the Sunrise of tomorrow in the place of the Sunrise of Today. A shows both.
+- **B:** there are arrows for the day before and the day after, but no visible date picker.
+- **B:** in light mode, the small Moons of the week are almost empty circles, so a Full Moon can look like a New Moon.
+- **C:** in the Polar Night week, the times are Civil Twilight, but they are on the color of Nautical Twilight.
+- **A and B:** the largest text size breaks the layout, as the design notes say.
+
 ## What is real and what is not
 
-- The values are fixed text in `Sources/SampleData.swift`. They were calculated once with Astronomy Engine for the real Place and date, so they are believable. They are not checked against USNO.
+- The values are fixed. Almost all are in `Sources/SampleData.swift`, and three short texts are in the designs. They were calculated once with Astronomy Engine for the real Place and date, so they are believable. They are not checked against USNO.
 - Buttons, Places and dates in the designs do nothing. Only the black bar works.
 - The widgets are SwiftUI views at 158 x 158 and 338 x 158 points, the sizes on a 393-point iPhone. There is no widget extension.
 - Times are in 24-hour format only.
