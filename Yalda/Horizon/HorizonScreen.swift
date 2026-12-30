@@ -117,7 +117,7 @@ struct HorizonScreen: View {
             : AnyLayout(HStackLayout(alignment: .top))
         return layout {
             VStack(alignment: .leading, spacing: 3) {
-                (place.map { Text($0.name) } ?? (report.isToday ? Text("The Moon today") : Text("The Moon")))
+                title
                     .font(.title2.weight(.semibold))
                 Text(report.day.start, format: report.isToday ? Self.date : Self.date.year())
                     .font(.subheadline)
@@ -141,6 +141,11 @@ struct HorizonScreen: View {
         .foregroundStyle(sky.skyInk)
         .padding(.horizontal, Self.sideMargin)
         .padding(.top, 8)
+    }
+
+    private var title: Text {
+        if let place { return Text(place.name) }
+        return report.isToday ? Text("The Moon today") : Text("The Moon")
     }
 
     private static let date = Date.FormatStyle.dateTime.weekday(.wide).day().month(.wide)

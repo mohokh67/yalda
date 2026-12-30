@@ -56,6 +56,7 @@ struct WeekRow: View {
 
     private func line(_ rows: [SkyReport]) -> some View {
         HStack(spacing: 10) {
+            // The column has the width of bold text, because "Today" is bold.
             cell(\.shortDayName, rows, weight: report.isToday ? .bold : .regular).fontWeight(.bold)
             if let sun = report.sun {
                 cell(\.sunriseText, rows).fontWeight(.medium)
