@@ -65,6 +65,8 @@ extension [SavedPlace] {
 
     /// Only a widget calls this.
     static func saveFoundByWidget(_ currentLocation: SavedPlace) {
+        // The user can delete Current Location while the widget waits for the position.
+        guard load(key).contains(where: \.isCurrentLocation) else { return }
         [currentLocation].save(foundByWidgetKey)
     }
 
