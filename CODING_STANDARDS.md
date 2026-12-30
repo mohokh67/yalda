@@ -47,7 +47,7 @@ Only the standards that no linter or formatter enforces.
 - **The time zone of times on the screen** comes from `.environment(\.timeZone, report.timeZone)`.
   `Text` ignores the time zone of a date format, and then shows the time of the phone.
 - **A period can go across midnight.** `Date.IntervalFormatStyle` then adds the dates to the times.
-  Do as `PeriodText` in `LightTimes.swift` does, and check a Place where Golden Hour ends after
+  Do as `PeriodText` in `EventDates.swift` does, and check a Place where Golden Hour ends after
   midnight, such as Anchorage in June.
 - **Mark a time that is not on the day of the report**, such as "from 00:36, on the next day". It
   looks like a time of this day. The Sky Report says which periods need the mark.
@@ -84,6 +84,8 @@ Only the standards that no linter or formatter enforces.
 - **Give VoiceOver full words** for a short unit, name or sign, such as "3 h 50 min", "Thu 31 Dec"
   or "+3 min 58 s".
   In a combined element, set the label on the view. The label of a `Text` inside a `Text` is lost.
+- **Hide a shape in a combined element of a widget with `accessibilityHidden`**, such as the dot before Golden Hour.
+  VoiceOver else marks only the shape, and not the text next to it.
 - **Find a saved Place by the `id` of its `SavedPlace`**, never by its name or its position in the list. Two
   Places can have the same name, and Current Location can have none.
 - **Only `CurrentLocationFinder.select()` asks for GPS permission.** Each other call works without a question.
@@ -99,6 +101,10 @@ Only the standards that no linter or formatter enforces.
 - **A widget gets the moments of its entries from `SkyReport.outOfDateAt`.** Use `SkyReportTimeline` and `PlaceSelection`
   for each new widget. A widget does not calculate when it must change. If you add a value to the Sky Report that depends
   on the present moment, make `outOfDateAt` include the moment when it changes.
+- **Start a test of `outOfDateAt` some minutes before the moment that you check.** The Illumination changes each 2 to 36
+  hours, so with an earlier start the report is out of date before that moment.
+- **Calculate the other days of a timeline one time for each day**, as `WeekTimeline` does, not one time for each entry. A
+  timeline of 7 days can have more than 80 entries.
 - **Only the app changes the list of Places.** A widget reads it. If both write, one of them can remove a Place that the
   other one added. A widget keeps the position that it finds under its own key, and `load()` puts it into the list.
 - **Set a time limit when a widget waits for iOS**, such as for a position. With no answer, the widget must show what it
@@ -107,10 +113,12 @@ Only the standards that no linter or formatter enforces.
   time zone is the present one of the phone.
 - **Put the colors of the sky and the ground of a widget only in its `containerBackground`.** On a tinted or clear Home
   Screen, iOS removes the background and makes all other colors white, so text on a colored shape disappears. Show what is
-  important with size and position, not only with a color.
+  important with size and position, not only with a color. A picture with more than one color also becomes white, so make
+  its dark parts transparent, as `MoonPicture` does.
 - **Calculate the contrast of a widget with a lighter background too.** On the Home Screen of iOS 27, a layer of glass
   adds white to the background: about 13% at the top and 6% at the bottom. White text loses contrast, black text does not.
 - **To test a new timeline in the simulator, install the app again.** iOS then asks each widget, also when the app is
   closed. After a change of the Place in the widget, iOS can show an old timeline from its cache.
 - **Do not put a flexible frame around text in a `ViewThatFits` without `fixedSize` or a layout priority.** The view then
-  fits, but its text is cut off. Check a widget at 148 points, the size on the smallest iPhone, with 12-hour time.
+  fits, but its text is cut off. A stack can also give a column less room than `ViewThatFits` measured, so the columns of
+  `WeekRow` have `fixedSize`. Check a widget at 148 points, the size on the smallest iPhone, with 12-hour time.

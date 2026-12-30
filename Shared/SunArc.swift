@@ -17,8 +17,8 @@ nonisolated struct ArcGeometry {
     /// Very large text needs the room more than the picture does.
     static let small = ArcGeometry(rise: 130, depth: 48)
     /// A widget changes only some times each day, so the Sun would be at a wrong position most of the time.
-    static func widget(rise: CGFloat) -> ArcGeometry {
-        ArcGeometry(rise: rise, depth: 58, hasSun: false, lineWidth: 3.5)
+    static func widget(rise: CGFloat, groundHeight: CGFloat) -> ArcGeometry {
+        ArcGeometry(rise: rise, depth: groundHeight + 14, hasSun: false, lineWidth: 3.5)
     }
 
     var height: CGFloat { rise + depth }
