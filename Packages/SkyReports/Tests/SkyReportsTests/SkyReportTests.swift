@@ -204,8 +204,6 @@ import Testing
 
     /// In Santiago, the clocks go forward at midnight, so this day starts at 01:00 and has 23 hours.
     @Test func afterSunsetItIsTomorrowAlsoOnADayWithNoMidnight() throws {
-        let clocks = try #require(TimeZone(identifier: "America/Santiago"))
-        let santiago = Place(name: "Santiago", latitude: -33.45, longitude: -70.67, timeZone: clocks)
         let evening = report(for: santiago, at: try instant("2026-09-07T01:00:00Z"))
         #expect(evening.day.duration == 23 * 3600)
         #expect(evening.sun?.nextEvent?.daysFromToday == 1)
@@ -514,6 +512,22 @@ import Testing
         let sun = try #require(report(for: usno.place, at: usno.noon).sun)
         #expect(abs(try #require(sun.path.map(\.altitude).max()) - altitude) <= altitudeLimit)
     }
+
+    /// On a Solstice, the lowest point is 90° minus the distance to latitude 23.44° on the other side of the Earth,
+    /// below the horizon.
+    @Test(arguments: [
+        ("London", "2026-06-21", "00:30", -15.05), ("London", "2026-06-21", "12:00", 61.93),
+        ("London", "2026-06-21", "23:30", -15.05),
+        // On a Polar Night and a day with Midnight Sun, it is the highest point, also at midnight.
+        ("Tromsø", "2026-12-21", "00:00", -3.09), ("Tromsø", "2026-06-21", "00:00", 43.79),
+    ])
+    func theSkyUntilTheNextEventIsTheMiddleOfTheDayOrOfTheNight(
+        place: String, date: String, clock: String, altitude: Double
+    ) throws {
+        let usno = try USNODay.at(place, date)
+        let sun = try #require(report(for: usno.place, at: usno.time(clock)).sun)
+        #expect(abs(sun.skyAltitudeUntilNextEvent - altitude) <= altitudeLimit)
+    }
 }
 
 let phoneTimeZone = TimeZone(identifier: "Europe/London")!
@@ -530,8 +544,8 @@ func instant(_ text: String) throws -> Date {
 /// The limit of issue #1 for times, in seconds.
 let timeLimit = 120.0
 
-/// The limit for the height of the Sun around noon, in degrees. The path has steps of 10 minutes, and 12:00 is up to 18
-/// minutes from the highest point. In these examples, the height changes by less than 0.1° in that time.
+/// The limit for the highest and the lowest height of the Sun, in degrees. The path has steps of 10 minutes, and 12:00
+/// is up to 18 minutes from the highest point. In these examples, the height changes by less than 0.1° in that time.
 let altitudeLimit = 0.1
 
 /// Whether the clocks in this time zone show a full minute. Old clocks can have a difference from UTC

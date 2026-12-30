@@ -57,7 +57,7 @@ Only the standards that no linter or formatter enforces.
 - **Build settings are only in `Config/*.xcconfig`**, not in the project file.
 - **User text is in `Localizable.xcstrings`**, with a comment for the translator. If you use a text in
   a second location, change its comment, also the one in the code. Only the reason for a permission is in
-  `Config/Yalda.xcconfig`. Xcode includes it when it exports the texts for translation.
+  `Config/App.xcconfig`. Xcode includes it when it exports the texts for translation.
 - **Colors that change with light and dark mode** are in `SkyColors` or `LightColors`, not in a view.
 - **Check text next to a picture on a narrow screen too**: 375 points wide, 12-hour time, and the
   largest text size that is not an accessibility size. The largest size has a different layout, so it
@@ -65,7 +65,8 @@ Only the standards that no linter or formatter enforces.
 - **Text on a color that changes** is white or black, the one with more contrast. Only this pair
   always has the 4.5:1 of WCAG AA. For text on a gradient, compare with the colors at both ends of
   the text, and select the colors so that one of the two fits both ends for each height of the Sun.
-  Check steps of 0.01°, because the lowest contrast is between two rows of the color table.
+  Check steps of 0.01°, because the lowest contrast is between two rows of the color table. `skyInk` fits only the
+  sky above `middleLocation`, so measure where the text ends.
 - **Count days from noon to noon.** In some time zones, for example in Santiago, a day can start at
   01:00. A difference between two midnights is then one day too small.
 - **Round a time to the minute on the clock of the Place**, not to the minute in UTC. Before 1972, some
@@ -95,3 +96,21 @@ Only the standards that no linter or formatter enforces.
   sky at dawn, because a new start of the app does not show the fault.
 - **A page next to the page on the screen is alive too.** It must not change the status bar, the date or what
   VoiceOver reads. Use `PlaceStore.isOnScreen`. VoiceOver reads a button in a `safeAreaBar` also when its page is hidden, so remove it.
+- **A widget gets the moments of its entries from `SkyReport.outOfDateAt`.** Use `SkyReportTimeline` and `PlaceSelection`
+  for each new widget. A widget does not calculate when it must change. If you add a value to the Sky Report that depends
+  on the present moment, make `outOfDateAt` include the moment when it changes.
+- **Only the app changes the list of Places.** A widget reads it. If both write, one of them can remove a Place that the
+  other one added. A widget keeps the position that it finds under its own key, and `load()` puts it into the list.
+- **Set a time limit when a widget waits for iOS**, such as for a position. With no answer, the widget must show what it
+  knows, or it stays on its old entries.
+- **Do not use `CLLocationManager.location` for Current Location.** It can be a position from before a flight, but the
+  time zone is the present one of the phone.
+- **Put the colors of the sky and the ground of a widget only in its `containerBackground`.** On a tinted or clear Home
+  Screen, iOS removes the background and makes all other colors white, so text on a colored shape disappears. Show what is
+  important with size and position, not only with a color.
+- **Calculate the contrast of a widget with a lighter background too.** On the Home Screen of iOS 27, a layer of glass
+  adds white to the background: about 13% at the top and 6% at the bottom. White text loses contrast, black text does not.
+- **To test a new timeline in the simulator, install the app again.** iOS then asks each widget, also when the app is
+  closed. After a change of the Place in the widget, iOS can show an old timeline from its cache.
+- **Do not put a flexible frame around text in a `ViewThatFits` without `fixedSize` or a layout priority.** The view then
+  fits, but its text is cut off. Check a widget at 148 points, the size on the smallest iPhone, with 12-hour time.

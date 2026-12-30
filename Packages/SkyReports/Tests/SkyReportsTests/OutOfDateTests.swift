@@ -1,0 +1,88 @@
+import Foundation
+import SkyReports
+import Testing
+
+/// A widget shows a report until this moment, and then the report of this moment.
+@Suite struct OutOfDateTests {
+    @Test(arguments: [("00:30", \.sunrise), ("12:00", \.sunset)] as [(String, KeyPath<USNODay, Date?> & Sendable)])
+    func aReportIsOutOfDateWhenTheNextEventChanges(clock: String, event: KeyPath<USNODay, Date?> & Sendable) throws {
+        let london = try USNODay.at("London", "2026-06-21")
+        let report = report(for: london.place, at: try london.time(clock))
+        #expect(isClose(report.outOfDateAt, london[keyPath: event]))
+    }
+
+    /// After Sunset, the Next Event is on the next day. On a Polar Night or a day with Midnight Sun, it is weeks away.
+    @Test(arguments: [
+        ("Tokyo", "2026-06-21", "23:30"), ("London", "2026-12-21", "18:00"),
+        ("Tromsø", "2026-12-21", "00:00"), ("Tromsø", "2026-12-21", "12:00"), ("Tromsø", "2026-06-21", "12:00"),
+    ])
+    func atMidnightAtThePlaceWhenTheNextEventIsOnADifferentDay(place: String, date: String, clock: String) throws {
+        let usno = try USNODay.at(place, date)
+        #expect(try report(for: usno.place, at: usno.time(clock)).outOfDateAt == usno.time("24:00"))
+    }
+
+    /// The report of a different day always stays the same.
+    @Test func neverWhenTheDayIsNotToday() throws {
+        let london = try USNODay.at("London", "2026-06-21")
+        for now in try [london.time("00:00") - 1, london.time("24:00")] {
+            let report = SkyReport(place: london.place, day: london.noon, now: now, phoneTimeZone: phoneTimeZone)
+            #expect(report.outOfDateAt == nil)
+        }
+    }
+
+    /// The first two are days of 23 and 25 hours in London, when the phone is there too. In Santiago,
+    /// 6 September starts at 01:00, because midnight does not exist. In Apia, 30 December 2011 does not exist.
+    @Test(arguments: [
+        ("Europe/London", "2026-03-29T20:00:00Z", "2026-03-29T23:00:00Z"),
+        ("Europe/London", "2026-10-25T20:00:00Z", "2026-10-26T00:00:00Z"),
+        ("America/Santiago", "2026-09-06T03:00:00Z", "2026-09-06T04:00:00Z"),
+        ("America/Santiago", "2026-09-07T02:00:00Z", "2026-09-07T03:00:00Z"),
+        ("Pacific/Apia", "2011-12-30T09:00:00Z", "2011-12-30T10:00:00Z"),
+    ])
+    func atTheEndOfTheDayAlsoWhenTheClocksChange(zone: String, now: String, midnight: String) throws {
+        let london = try USNODay.at("London", "2026-06-21").place
+        let place = try #require([london, santiago, apia].first { $0.timeZone.identifier == zone })
+        let report = report(for: place, at: try instant(now))
+        #expect(try report.outOfDateAt == instant(midnight))
+    }
+
+    @Test func withNoPlaceAtMidnightOnThePhone() throws {
+        #expect(try report(for: nil, at: instant("2026-06-21T12:00:00Z")).outOfDateAt == instant("2026-06-21T23:00:00Z"))
+    }
+
+    /// A widget shows these reports one after the other, so it must not miss an event and must not stop. The saved
+    /// days include days with two Sunsets, with only a Sunrise, with no event, and with a very short night. The phone
+    /// is at the Place, so there is no other moment, also on a day when the clocks change.
+    @Test(arguments: USNODay.all)
+    func theNextReportsShowEachEventOfTheDay(usno: USNODay) throws {
+        func report(at now: Date) -> SkyReport {
+            SkyReport(place: usno.place, day: now, now: now, phoneTimeZone: usno.place.timeZone)
+        }
+        let day = report(at: usno.noon).day
+        var moments: [Date] = []
+        while moments.last != day.end, moments.count < 10,
+              let next = report(at: moments.last ?? day.start).outOfDateAt {
+            moments.append(next)
+        }
+        let events = (usno.sunsets + [usno.sunrise].compactMap(\.self)).sorted()
+        #expect(moments.count == events.count + 1)
+        #expect(zip(moments, events).allSatisfy(isClose))
+        #expect(moments.last == day.end)
+    }
+
+    /// The time difference is a part of the report. On 8 March 2026, the clocks in New York change at 07:00 UTC, in
+    /// the morning in London. On 29 March, the clocks in London and in Paris change at the same moment, 01:00 UTC.
+    @Test(arguments: [
+        ("Europe/London", "America/New_York", "2026-03-08T06:50:00Z", true, "2026-03-08T07:00:00Z"),
+        ("America/New_York", "Europe/London", "2026-03-08T06:50:00Z", true, "2026-03-08T07:00:00Z"),
+        ("Europe/Paris", "Europe/London", "2026-03-29T00:50:00Z", false, "2026-03-29T01:00:00Z"),
+    ])
+    func whenTheTimeDifferenceChanges(place: String, phone: String, now: String, isOutOfDate: Bool, clockChange: String) throws {
+        let (now, clockChange) = (try instant(now), try instant(clockChange))
+        let report = try SkyReport(
+            place: Place(name: place, latitude: 51.5, longitude: 0, timeZone: #require(TimeZone(identifier: place))),
+            day: now, now: now, phoneTimeZone: #require(TimeZone(identifier: phone))
+        )
+        #expect((report.outOfDateAt == clockChange) == isOutOfDate)
+    }
+}

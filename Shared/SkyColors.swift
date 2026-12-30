@@ -18,11 +18,12 @@ struct SkyColors {
     /// The part of the gradient that is above the arc.
     static let middleLocation = 0.62
 
-    var gradient: LinearGradient {
+    /// - Parameter middleLocation: Where the color of the horizon starts. `skyInk` fits only the part above it.
+    func gradient(middleLocation: Double = Self.middleLocation) -> LinearGradient {
         LinearGradient(
             stops: [
                 .init(color: zenith.color, location: 0),
-                .init(color: middle.color, location: Self.middleLocation),
+                .init(color: middle.color, location: middleLocation),
                 .init(color: horizon.color, location: 1),
             ],
             startPoint: .top, endPoint: .bottom

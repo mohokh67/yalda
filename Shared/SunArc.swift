@@ -8,18 +8,25 @@ nonisolated struct ArcGeometry {
     let depth: CGFloat
 
     /// Whether there is room for the names of the Twilight stages.
-    let hasDepthLabels: Bool
+    var hasDepthLabels = false
+    /// Whether the picture shows where the Sun is now.
+    var hasSun = true
+    var lineWidth: CGFloat = 5
 
     static let normal = ArcGeometry(rise: 260, depth: 120, hasDepthLabels: true)
     /// Very large text needs the room more than the picture does.
-    static let small = ArcGeometry(rise: 130, depth: 48, hasDepthLabels: false)
+    static let small = ArcGeometry(rise: 130, depth: 48)
+    /// A widget changes only some times each day, so the Sun would be at a wrong position most of the time.
+    static func widget(rise: CGFloat) -> ArcGeometry {
+        ArcGeometry(rise: rise, depth: 58, hasSun: false, lineWidth: 3.5)
+    }
 
     var height: CGFloat { rise + depth }
 
     /// The distance from the top of the picture.
     func y(altitude: Double) -> CGFloat {
         altitude >= 0
-            ? rise - (rise - Self.sunSize / 2) * room(for: altitude, bend: 30)
+            ? rise - (rise - topMargin) * room(for: altitude, bend: 30)
             : rise + depth * room(for: -altitude, bend: 12)
     }
 
@@ -28,6 +35,9 @@ nonisolated struct ArcGeometry {
     private func room(for degrees: Double, bend: Double) -> Double {
         degrees / (degrees + bend) * (90 + bend) / 90
     }
+
+    /// The room for the part of the line or of the Sun that is above its center.
+    private var topMargin: CGFloat { hasSun ? Self.sunSize / 2 : lineWidth }
 
     static let sunSize: CGFloat = 26
 }
@@ -49,10 +59,10 @@ struct SunArc: View {
             let arc = Path { $0.addLines(points) }
             arc.stroke(
                 .black.opacity(sky.isDarkMode ? 0.45 : 0.3),
-                style: StrokeStyle(lineWidth: 7.5, lineJoin: .round)
+                style: StrokeStyle(lineWidth: geometry.lineWidth * 1.5, lineJoin: .round)
             )
-            arc.stroke(light, style: StrokeStyle(lineWidth: 5, lineJoin: .round))
-            if let now = sun.now {
+            arc.stroke(light, style: StrokeStyle(lineWidth: geometry.lineWidth, lineJoin: .round))
+            if geometry.hasSun, let now = sun.now {
                 SunDisc(altitude: now.altitude)
                     .position(point(for: now, width: proxy.size.width))
             }

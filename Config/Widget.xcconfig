@@ -1,0 +1,12 @@
+// The settings of the widgets only.
+
+PRODUCT_BUNDLE_IDENTIFIER = $(APP_ID).widget
+PRODUCT_NAME = YaldaWidget
+INFOPLIST_FILE = Config/Widget-Info.plist
+
+INFOPLIST_KEY_CFBundleDisplayName = Yalda
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks @executable_path/../../Frameworks
+SKIP_INSTALL = YES
+
+// iOS does not call the code of a widget on the main thread. The views are on it in each case.
+SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated

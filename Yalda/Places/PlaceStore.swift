@@ -1,12 +1,19 @@
 import Observation
 import SkyReports
 import SwiftUI
+import WidgetKit
 
 /// The list of Places, and which one is on the screen. The list stays on the phone.
 @Observable
 final class PlaceStore {
     private(set) var places: [SavedPlace] {
-        didSet { places.save() }
+        didSet {
+            // Each update of Current Location sets the list, also at the same position. Compare with the phone and not
+            // with the old value, because a widget can have found a different position after that.
+            guard places != .load() else { return }
+            places.save()
+            WidgetCenter.shared.reloadAllTimelines()
+        }
     }
     /// The Place on the main screen. It is `nil` only when the list is empty. After a restart, it is the first Place.
     private(set) var selectedID: SavedPlace.ID?

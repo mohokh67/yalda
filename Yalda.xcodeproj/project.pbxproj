@@ -8,15 +8,44 @@
 
 /* Begin PBXBuildFile section */
 		A10000000000000000000001 /* SkyReports in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000002 /* SkyReports */; };
+		A10000000000000000000014 /* SkyReports in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000015 /* SkyReports */; };
+		A10000000000000000000016 /* YaldaWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A10000000000000000000017 /* YaldaWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A10000000000000000000018 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1000000000000000000000C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A1000000000000000000001A;
+			remoteInfo = YaldaWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A10000000000000000000019 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A10000000000000000000016 /* YaldaWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		A10000000000000000000003 /* Yalda.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Yalda.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000017 /* YaldaWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = YaldaWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		A10000000000000000000004 /* Yalda */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Yalda; sourceTree = "<group>"; };
 		A10000000000000000000005 /* Config */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Config; sourceTree = "<group>"; };
+		A1000000000000000000001B /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Shared; sourceTree = "<group>"; };
+		A1000000000000000000001C /* YaldaWidget */ = {isa = PBXFileSystemSynchronizedRootGroup; path = YaldaWidget; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -28,6 +57,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A1000000000000000000001D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000014 /* SkyReports in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -35,6 +72,8 @@
 			isa = PBXGroup;
 			children = (
 				A10000000000000000000004 /* Yalda */,
+				A1000000000000000000001C /* YaldaWidget */,
+				A1000000000000000000001B /* Shared */,
 				A10000000000000000000005 /* Config */,
 				A10000000000000000000008 /* Products */,
 			);
@@ -44,6 +83,7 @@
 			isa = PBXGroup;
 			children = (
 				A10000000000000000000003 /* Yalda.app */,
+				A10000000000000000000017 /* YaldaWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -58,13 +98,16 @@
 				A1000000000000000000000A /* Sources */,
 				A10000000000000000000006 /* Frameworks */,
 				A1000000000000000000000B /* Resources */,
+				A10000000000000000000019 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A1000000000000000000001E /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				A10000000000000000000004 /* Yalda */,
+				A1000000000000000000001B /* Shared */,
 			);
 			name = Yalda;
 			packageProductDependencies = (
@@ -73,6 +116,30 @@
 			productName = Yalda;
 			productReference = A10000000000000000000003 /* Yalda.app */;
 			productType = "com.apple.product-type.application";
+		};
+		A1000000000000000000001A /* YaldaWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1000000000000000000001F /* Build configuration list for PBXNativeTarget "YaldaWidget" */;
+			buildPhases = (
+				A10000000000000000000020 /* Sources */,
+				A1000000000000000000001D /* Frameworks */,
+				A10000000000000000000021 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A1000000000000000000001C /* YaldaWidget */,
+				A1000000000000000000001B /* Shared */,
+			);
+			name = YaldaWidget;
+			packageProductDependencies = (
+				A10000000000000000000015 /* SkyReports */,
+			);
+			productName = YaldaWidget;
+			productReference = A10000000000000000000017 /* YaldaWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -101,12 +168,20 @@
 			projectRoot = "";
 			targets = (
 				A10000000000000000000009 /* Yalda */,
+				A1000000000000000000001A /* YaldaWidget */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		A1000000000000000000000B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000021 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -123,13 +198,28 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A10000000000000000000020 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A1000000000000000000001E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A1000000000000000000001A /* YaldaWidget */;
+			targetProxy = A10000000000000000000018 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		A10000000000000000000010 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReferenceAnchor = A10000000000000000000005 /* Config */;
-			baseConfigurationReferenceRelativePath = Debug.xcconfig;
+			baseConfigurationReferenceRelativePath = App.xcconfig;
 			buildSettings = {
 			};
 			name = Debug;
@@ -137,19 +227,39 @@
 		A10000000000000000000011 /* Release */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReferenceAnchor = A10000000000000000000005 /* Config */;
-			baseConfigurationReferenceRelativePath = Release.xcconfig;
+			baseConfigurationReferenceRelativePath = App.xcconfig;
 			buildSettings = {
 			};
 			name = Release;
 		};
 		A10000000000000000000012 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A10000000000000000000005 /* Config */;
+			baseConfigurationReferenceRelativePath = Debug.xcconfig;
 			buildSettings = {
 			};
 			name = Debug;
 		};
 		A10000000000000000000013 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A10000000000000000000005 /* Config */;
+			baseConfigurationReferenceRelativePath = Release.xcconfig;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		A10000000000000000000022 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A10000000000000000000005 /* Config */;
+			baseConfigurationReferenceRelativePath = Widget.xcconfig;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		A10000000000000000000023 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A10000000000000000000005 /* Config */;
+			baseConfigurationReferenceRelativePath = Widget.xcconfig;
 			buildSettings = {
 			};
 			name = Release;
@@ -175,6 +285,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		A1000000000000000000001F /* Build configuration list for PBXNativeTarget "YaldaWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000022 /* Debug */,
+				A10000000000000000000023 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
@@ -186,6 +305,10 @@
 
 /* Begin XCSwiftPackageProductDependency section */
 		A10000000000000000000002 /* SkyReports */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SkyReports;
+		};
+		A10000000000000000000015 /* SkyReports */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = SkyReports;
 		};

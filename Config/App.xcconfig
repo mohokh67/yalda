@@ -1,0 +1,11 @@
+// The settings of the app only.
+
+PRODUCT_BUNDLE_IDENTIFIER = $(APP_ID)
+PRODUCT_NAME = Yalda
+INFOPLIST_FILE = Config/App-Info.plist
+
+INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = Yalda uses your location to show the Sun and Moon times where you are. It asks Apple for the name of that place.
+INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES
+INFOPLIST_KEY_UILaunchScreen_Generation = YES
+INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks

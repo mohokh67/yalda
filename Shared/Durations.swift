@@ -34,7 +34,12 @@ extension TimeInterval {
     /// Such as "3 hours, 50 minutes".
     var hoursAndMinutesInWords: String { words([.hours, .minutes]) }
 
-    fileprivate func words(_ units: Set<Duration.UnitsFormatStyle.Unit>) -> String {
-        Duration.seconds(self).formatted(.units(allowed: units, width: .wide))
+    /// Such as "7h 54m", for a narrow column. VoiceOver needs `hoursAndMinutesInWords`.
+    var narrowHoursAndMinutes: String { words([.hours, .minutes], width: .narrow) }
+
+    fileprivate func words(
+        _ units: Set<Duration.UnitsFormatStyle.Unit>, width: Duration.UnitsFormatStyle.UnitWidth = .wide
+    ) -> String {
+        Duration.seconds(self).formatted(.units(allowed: units, width: width))
     }
 }
