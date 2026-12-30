@@ -1,0 +1,375 @@
+[
+ {
+  "place": "London",
+  "tzid": "Europe/London",
+  "days": [
+   {
+    "date": "2026-05-21",
+    "utc_offset": "+01:00",
+    "sunrise": "2026-05-21T05:00:31+01:00",
+    "sunset": "2026-05-21T20:54:37+01:00",
+    "solar_noon": "2026-05-21T12:57:08+01:00",
+    "day_length": 57246,
+    "sun_status": "normal",
+    "civil_twilight_begin": "2026-05-21T04:17:40+01:00",
+    "civil_twilight_end": "2026-05-21T21:37:44+01:00",
+    "nautical_twilight_begin": "2026-05-21T03:17:42+01:00",
+    "nautical_twilight_end": "2026-05-21T22:38:19+01:00",
+    "astronomical_twilight_begin": "2026-05-21T01:29:07+01:00",
+    "astronomical_twilight_end": "2026-05-22T00:36:01+01:00",
+    "dawn": "2026-05-21T04:17:40+01:00",
+    "dusk": "2026-05-21T21:37:44+01:00",
+    "first_light": "2026-05-21T01:29:07+01:00",
+    "last_light": "2026-05-22T00:36:01+01:00",
+    "golden_hour": {
+     "morning": {
+      "begin": "2026-05-21T04:34:53+01:00",
+      "end": "2026-05-21T05:51:15+01:00"
+     },
+     "evening": {
+      "begin": "2026-05-21T20:03:41+01:00",
+      "end": "2026-05-21T21:20:23+01:00"
+     }
+    },
+    "blue_hour": {
+     "morning": {
+      "begin": "2026-05-21T04:17:40+01:00",
+      "end": "2026-05-21T04:34:53+01:00"
+     },
+     "evening": {
+      "begin": "2026-05-21T21:20:23+01:00",
+      "end": "2026-05-21T21:37:44+01:00"
+     }
+    },
+    "solar_position": {
+     "sunrise_azimuth": 55.07,
+     "sunset_azimuth": 305.18,
+     "solar_noon_azimuth": 180,
+     "solar_noon_altitude": 58.74
+    },
+    "moonrise": "2026-05-21T09:29:10+01:00",
+    "moonset": "2026-05-21T01:21:21+01:00",
+    "moon_phase": "Waxing Crescent",
+    "moon_illumination": 28.43
+   },
+   {
+    "date": "2026-05-22",
+    "utc_offset": "+01:00",
+    "sunrise": "2026-05-22T04:59:16+01:00",
+    "sunset": "2026-05-22T20:56:00+01:00",
+    "solar_noon": "2026-05-22T12:57:12+01:00",
+    "day_length": 57404,
+    "sun_status": "normal",
+    "civil_twilight_begin": "2026-05-22T04:16:10+01:00",
+    "civil_twilight_end": "2026-05-22T21:39:21+01:00",
+    "nautical_twilight_begin": "2026-05-22T03:15:35+01:00",
+    "nautical_twilight_end": "2026-05-22T22:40:34+01:00",
+    "astronomical_twilight_begin": "2026-05-22T01:17:54+01:00",
+    "astronomical_twilight_end": null,
+    "dawn": "2026-05-22T04:16:10+01:00",
+    "dusk": "2026-05-22T21:39:21+01:00",
+    "first_light": "2026-05-22T01:17:54+01:00",
+    "last_light": null,
+    "golden_hour": {
+     "morning": {
+      "begin": "2026-05-22T04:33:30+01:00",
+      "end": "2026-05-22T05:50:11+01:00"
+     },
+     "evening": {
+      "begin": "2026-05-22T20:04:53+01:00",
+      "end": "2026-05-22T21:21:54+01:00"
+     }
+    },
+    "blue_hour": {
+     "morning": {
+      "begin": "2026-05-22T04:16:10+01:00",
+      "end": "2026-05-22T04:33:30+01:00"
+     },
+     "evening": {
+      "begin": "2026-05-22T21:21:54+01:00",
+      "end": "2026-05-22T21:39:21+01:00"
+     }
+    },
+    "solar_position": {
+     "sunrise_azimuth": 54.7,
+     "sunset_azimuth": 305.54,
+     "solar_noon_azimuth": 180,
+     "solar_noon_altitude": 58.94
+    },
+    "moonrise": "2026-05-22T10:56:32+01:00",
+    "moonset": "2026-05-22T01:45:21+01:00",
+    "moon_phase": "First Quarter",
+    "moon_illumination": 39.07
+   },
+   {
+    "date": "2026-07-21",
+    "utc_offset": "+01:00",
+    "sunrise": "2026-07-21T05:08:26+01:00",
+    "sunset": "2026-07-21T21:04:38+01:00",
+    "solar_noon": "2026-07-21T13:06:58+01:00",
+    "day_length": 57372,
+    "sun_status": "normal",
+    "civil_twilight_begin": "2026-07-21T04:25:08+01:00",
+    "civil_twilight_end": "2026-07-21T21:47:42+01:00",
+    "nautical_twilight_begin": "2026-07-21T03:24:02+01:00",
+    "nautical_twilight_end": "2026-07-21T22:48:10+01:00",
+    "astronomical_twilight_begin": null,
+    "astronomical_twilight_end": "2026-07-22T00:43:45+01:00",
+    "dawn": "2026-07-21T04:25:08+01:00",
+    "dusk": "2026-07-21T21:47:42+01:00",
+    "first_light": null,
+    "last_light": "2026-07-22T00:43:45+01:00",
+    "golden_hour": {
+     "morning": {
+      "begin": "2026-07-21T04:42:34+01:00",
+      "end": "2026-07-21T05:59:31+01:00"
+     },
+     "evening": {
+      "begin": "2026-07-21T20:13:45+01:00",
+      "end": "2026-07-21T21:30:23+01:00"
+     }
+    },
+    "blue_hour": {
+     "morning": {
+      "begin": "2026-07-21T04:25:08+01:00",
+      "end": "2026-07-21T04:42:34+01:00"
+     },
+     "evening": {
+      "begin": "2026-07-21T21:30:23+01:00",
+      "end": "2026-07-21T21:47:42+01:00"
+     }
+    },
+    "solar_position": {
+     "sunrise_azimuth": 54.53,
+     "sunset_azimuth": 305.23,
+     "solar_noon_azimuth": 180,
+     "solar_noon_altitude": 58.9
+    },
+    "moonrise": "2026-07-21T14:10:26+01:00",
+    "moonset": "2026-07-21T23:30:20+01:00",
+    "moon_phase": "First Quarter",
+    "moon_illumination": 49.95
+   }
+  ]
+ },
+ {
+  "place": "Trondheim",
+  "tzid": "Europe/Oslo",
+  "days": [
+   {
+    "date": "2026-12-21",
+    "utc_offset": "+01:00",
+    "sunrise": "2026-12-21T10:01:25+01:00",
+    "sunset": "2026-12-21T14:31:33+01:00",
+    "solar_noon": "2026-12-21T12:16:29+01:00",
+    "day_length": 16208,
+    "sun_status": "normal",
+    "civil_twilight_begin": "2026-12-21T08:47:23+01:00",
+    "civil_twilight_end": "2026-12-21T15:45:34+01:00",
+    "nautical_twilight_begin": "2026-12-21T07:40:50+01:00",
+    "nautical_twilight_end": "2026-12-21T16:52:07+01:00",
+    "astronomical_twilight_begin": "2026-12-21T06:42:31+01:00",
+    "astronomical_twilight_end": "2026-12-21T17:50:27+01:00",
+    "dawn": "2026-12-21T08:47:23+01:00",
+    "dusk": "2026-12-21T15:45:34+01:00",
+    "first_light": "2026-12-21T06:42:31+01:00",
+    "last_light": "2026-12-21T17:50:27+01:00",
+    "golden_hour": {
+     "morning": {
+      "begin": "2026-12-21T09:13:07+01:00",
+      "end": null
+     },
+     "evening": {
+      "begin": null,
+      "end": "2026-12-21T15:19:50+01:00"
+     }
+    },
+    "blue_hour": {
+     "morning": {
+      "begin": "2026-12-21T08:47:23+01:00",
+      "end": "2026-12-21T09:13:07+01:00"
+     },
+     "evening": {
+      "begin": "2026-12-21T15:19:50+01:00",
+      "end": "2026-12-21T15:45:34+01:00"
+     }
+    },
+    "solar_position": {
+     "sunrise_azimuth": 149.35,
+     "sunset_azimuth": 210.65,
+     "solar_noon_azimuth": 180,
+     "solar_noon_altitude": 3.13
+    },
+    "moonrise": "2026-12-21T11:37:46+01:00",
+    "moonset": "2026-12-21T07:06:22+01:00",
+    "moon_phase": "Waxing Gibbous",
+    "moon_illumination": 89.96
+   }
+  ]
+ },
+ {
+  "place": "Honningsvåg",
+  "tzid": "Europe/Oslo",
+  "days": [
+   {
+    "date": "2026-12-21",
+    "utc_offset": "+01:00",
+    "sunrise": null,
+    "sunset": null,
+    "solar_noon": "2026-12-21T11:14:10+01:00",
+    "day_length": 0,
+    "sun_status": "polar_night",
+    "civil_twilight_begin": "2026-12-21T09:35:06+01:00",
+    "civil_twilight_end": "2026-12-21T12:53:13+01:00",
+    "nautical_twilight_begin": "2026-12-21T07:30:56+01:00",
+    "nautical_twilight_end": "2026-12-21T14:57:22+01:00",
+    "astronomical_twilight_begin": "2026-12-21T06:05:51+01:00",
+    "astronomical_twilight_end": "2026-12-21T16:22:27+01:00",
+    "dawn": "2026-12-21T09:35:06+01:00",
+    "dusk": "2026-12-21T12:53:13+01:00",
+    "first_light": "2026-12-21T06:05:51+01:00",
+    "last_light": "2026-12-21T16:22:27+01:00",
+    "golden_hour": {
+     "morning": {
+      "begin": null,
+      "end": null
+     },
+     "evening": {
+      "begin": null,
+      "end": null
+     }
+    },
+    "blue_hour": {
+     "morning": {
+      "begin": "2026-12-21T09:35:06+01:00",
+      "end": null
+     },
+     "evening": {
+      "begin": null,
+      "end": "2026-12-21T12:53:13+01:00"
+     }
+    },
+    "solar_position": {
+     "sunrise_azimuth": null,
+     "sunset_azimuth": null,
+     "solar_noon_azimuth": 180,
+     "solar_noon_altitude": -4.42
+    },
+    "moonrise": null,
+    "moonset": null,
+    "moon_phase": "Waxing Gibbous",
+    "moon_illumination": 89.96
+   }
+  ]
+ },
+ {
+  "place": "Longyearbyen",
+  "tzid": "Arctic/Longyearbyen",
+  "days": [
+   {
+    "date": "2026-12-21",
+    "utc_offset": "+01:00",
+    "sunrise": null,
+    "sunset": null,
+    "solar_noon": "2026-12-21T11:55:33+01:00",
+    "day_length": 0,
+    "sun_status": "polar_night",
+    "civil_twilight_begin": null,
+    "civil_twilight_end": null,
+    "nautical_twilight_begin": "2026-12-21T10:58:19+01:00",
+    "nautical_twilight_end": "2026-12-21T12:52:45+01:00",
+    "astronomical_twilight_begin": "2026-12-21T07:37:05+01:00",
+    "astronomical_twilight_end": "2026-12-21T16:13:59+01:00",
+    "dawn": null,
+    "dusk": null,
+    "first_light": "2026-12-21T07:37:05+01:00",
+    "last_light": "2026-12-21T16:13:59+01:00",
+    "golden_hour": {
+     "morning": {
+      "begin": null,
+      "end": null
+     },
+     "evening": {
+      "begin": null,
+      "end": null
+     }
+    },
+    "blue_hour": {
+     "morning": {
+      "begin": null,
+      "end": null
+     },
+     "evening": {
+      "begin": null,
+      "end": null
+     }
+    },
+    "solar_position": {
+     "sunrise_azimuth": null,
+     "sunset_azimuth": null,
+     "solar_noon_azimuth": 180,
+     "solar_noon_altitude": -11.66
+    },
+    "moonrise": null,
+    "moonset": null,
+    "moon_phase": "Waxing Gibbous",
+    "moon_illumination": 89.96
+   }
+  ]
+ },
+ {
+  "place": "Anchorage",
+  "tzid": "America/Anchorage",
+  "days": [
+   {
+    "date": "2026-06-21",
+    "utc_offset": "-08:00",
+    "sunrise": "2026-06-21T04:20:15-08:00",
+    "sunset": "2026-06-21T23:42:44-08:00",
+    "solar_noon": "2026-06-21T14:01:31-08:00",
+    "day_length": 69749,
+    "sun_status": "normal",
+    "civil_twilight_begin": null,
+    "civil_twilight_end": null,
+    "nautical_twilight_begin": null,
+    "nautical_twilight_end": null,
+    "astronomical_twilight_begin": null,
+    "astronomical_twilight_end": null,
+    "dawn": null,
+    "dusk": null,
+    "first_light": null,
+    "last_light": null,
+    "golden_hour": {
+     "morning": {
+      "begin": "2026-06-21T03:16:19-08:00",
+      "end": "2026-06-21T05:47:16-08:00"
+     },
+     "evening": {
+      "begin": "2026-06-21T22:15:44-08:00",
+      "end": "2026-06-22T00:46:38-08:00"
+     }
+    },
+    "blue_hour": {
+     "morning": {
+      "begin": null,
+      "end": "2026-06-21T03:16:19-08:00"
+     },
+     "evening": {
+      "begin": "2026-06-22T00:46:38-08:00",
+      "end": null
+     }
+    },
+    "solar_position": {
+     "sunrise_azimuth": 31.5,
+     "sunset_azimuth": 328.49,
+     "solar_noon_azimuth": 180,
+     "solar_noon_altitude": 52.22
+    },
+    "moonrise": "2026-06-21T14:17:21-08:00",
+    "moonset": "2026-06-21T01:39:35-08:00",
+    "moon_phase": "First Quarter",
+    "moon_illumination": 49.15
+   }
+  ]
+ }
+]

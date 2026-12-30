@@ -7,6 +7,13 @@ nonisolated struct ArcGeometry {
     let rise: CGFloat
     let depth: CGFloat
 
+    /// Whether there is room for the names of the Twilight stages.
+    let hasDepthLabels: Bool
+
+    static let normal = ArcGeometry(rise: 260, depth: 120, hasDepthLabels: true)
+    /// Very large text needs the room more than the picture does.
+    static let small = ArcGeometry(rise: 130, depth: 48, hasDepthLabels: false)
+
     var height: CGFloat { rise + depth }
 
     /// The distance from the top of the picture.
@@ -30,14 +37,18 @@ struct SunArc: View {
     let sun: SkyReport.Sun
     let day: DateInterval
     let geometry: ArcGeometry
-    let isDarkMode: Bool
+    let sky: SkyColors
 
     var body: some View {
         GeometryReader { proxy in
+            if geometry.hasDepthLabels {
+                DepthLabels(geometry: geometry, center: center(width: proxy.size.width))
+                    .foregroundStyle(sky.groundInk)
+            }
             let points = sun.path.map { point(for: $0, width: proxy.size.width) }
             let arc = Path { $0.addLines(points) }
             arc.stroke(
-                .black.opacity(isDarkMode ? 0.45 : 0.3),
+                .black.opacity(sky.isDarkMode ? 0.45 : 0.3),
                 style: StrokeStyle(lineWidth: 7.5, lineJoin: .round)
             )
             arc.stroke(light, style: StrokeStyle(lineWidth: 5, lineJoin: .round))
@@ -55,7 +66,11 @@ struct SunArc: View {
 
     /// The color of the light at each moment of the day.
     private var light: LinearGradient {
-        let table = isDarkMode ? Self.darkTable : Self.lightTable
+        let lights = sky.lights
+        let table = ColorTable([
+            (-18, lights.fullDarkness), (-12, lights.astronomical), (-7, lights.nautical), (-5, lights.blue),
+            (-3, lights.golden), (5, lights.golden), (8, RGB(0xFFE05A)),
+        ])
         return LinearGradient(
             stops: sun.path.map {
                 .init(color: table.color(at: $0.altitude), location: day.fraction(at: $0.time))
@@ -64,14 +79,49 @@ struct SunArc: View {
         )
     }
 
-    private static let lightTable = ColorTable([
-        (-18, [0x1F2747]), (-12, [0x3E4680]), (-7, [0x5A63B4]), (-5, [0x2F62E8]),
-        (-3, [0xFFA51F]), (5, [0xFFA51F]), (8, [0xFFE05A]),
-    ])
-    private static let darkTable = ColorTable([
-        (-18, [0x4A5172]), (-12, [0x5A609C]), (-7, [0x6F78C8]), (-5, [0x5B8CFF]),
-        (-3, [0xFFA51F]), (5, [0xFFA51F]), (8, [0xFFE05A]),
-    ])
+    /// The labels are below the part of the arc that is above the horizon, because the arc is not
+    /// there. `nil` when that part is too narrow. The arc is then deep below the horizon at midnight,
+    /// so there is room at the edge.
+    private func center(width: CGFloat) -> CGFloat? {
+        let high = sun.path.filter { $0.altitude > 0 }
+        guard let first = high.first, let last = high.last else { return nil }
+        let (left, right) = (day.fraction(at: first.time) * width, day.fraction(at: last.time) * width)
+        return right - left > 100 ? (left + right) / 2 : nil
+    }
+}
+
+/// The names of the Twilight stages below the horizon, with a line where each one ends.
+private struct DepthLabels: View {
+    let geometry: ArcGeometry
+    let center: CGFloat?
+
+    /// The heights of the center of the Sun in degrees. The last one has no end, so its label is near its line.
+    private let stages: [(name: LocalizedStringKey, start: Double, end: Double)] = {
+        typealias Depth = SkyReport.TwilightDepth
+        return [
+            ("Civil", 0, Depth.civil), ("Nautical", Depth.civil, Depth.nautical),
+            ("Astronomical", Depth.nautical, Depth.astronomical), ("Fully dark", Depth.astronomical, -30),
+        ]
+    }()
+
+    var body: some View {
+        ForEach(stages.indices, id: \.self) { index in
+            let stage = stages[index]
+            let (top, bottom) = (geometry.y(altitude: stage.start), geometry.y(altitude: stage.end))
+            if index > 0 {
+                Rectangle().opacity(0.13).frame(height: 1).offset(y: top)
+            }
+            Text(stage.name)
+                .font(.caption2)
+                .opacity(0.75)
+                .frame(maxWidth: center.map { $0 * 2 } ?? .infinity, alignment: center == nil ? .leading : .center)
+                .padding(.leading, center == nil ? 12 : 0)
+                .frame(height: bottom - top)
+                .offset(y: top)
+        }
+        // They are a part of the picture. The section "Twilight" has the same names in large text.
+        .dynamicTypeSize(...DynamicTypeSize.large)
+    }
 }
 
 struct SunDisc: View {

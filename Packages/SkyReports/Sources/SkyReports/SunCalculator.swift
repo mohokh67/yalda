@@ -9,44 +9,58 @@ struct SunCalculator {
         observer = Astronomy_MakeObserver(place.latitude, place.longitude, 0)
     }
 
+    /// The height of the center of the Sun, in degrees, when its top edge is on the horizon. The top
+    /// edge is 16′ above the center, and near the horizon the air lifts the Sun by 34′. USNO uses the
+    /// same values.
+    static let altitudeAtSunrise = -50.0 / 60
+
     /// The moments when the top edge of the Sun crosses the horizon, in time order. There is no
     /// last one: also at the poles, the Sun rises and sets each year.
-    ///
-    /// Between its lowest and its highest point, the Sun crosses the horizon one time or not at all.
-    /// The search of Astronomy Engine does not use these points. Near the poles, it can miss a
-    /// Daylight or a night that is shorter than about 2 hours. Only less than about 50 km from a pole,
-    /// this search can also miss one, because the seasons move the Sun there more than the day does.
     func horizonCrossings(from start: Date) -> some Sequence<HorizonCrossing> {
-        let isHighestPointFirst = time(atHourAngle: 0, after: start) < time(atHourAngle: 12, after: start)
-        return sequence(state: (start, isHighestPointFirst ? 0.0 : 12)) { state in
-            while true {
-                let (start, hourAngle) = state
-                let end = time(atHourAngle: hourAngle, after: start)
-                state = (end, 12 - hourAngle)
-                let isUpAtEnd = isUp(at: end)
-                if isUp(at: start) != isUpAtEnd {
-                    return HorizonCrossing(
-                        kind: isUpAtEnd ? .sunrise : .sunset, time: horizonCrossing(from: start, to: end)
-                    )
-                }
+        halfDays(from: start).lazy.compactMap { half in
+            crossing(of: Self.altitudeAtSunrise, in: half).map {
+                HorizonCrossing(kind: half.end.altitude >= Self.altitudeAtSunrise ? .sunrise : .sunset, time: $0)
             }
         }
     }
 
-    /// The top edge of the Sun is 16′ above its center, and near the horizon the air lifts the Sun
-    /// by 34′. USNO uses the same values.
-    private func isUp(at date: Date) -> Bool {
-        altitude(at: date) >= -50.0 / 60
+    /// The time from `start` to the lowest or the highest point of the Sun, then from each of these
+    /// points to the next one. There is no last one.
+    ///
+    /// In a half day, the Sun crosses each height one time or not at all. The search of Astronomy
+    /// Engine does not use these points. Near the poles, it can miss two crossings that are less than
+    /// about 2 hours apart. Only less than about 50 km from a pole, this search can also miss them,
+    /// because the seasons move the Sun there more than the day does.
+    func halfDays(from start: Date) -> some Sequence<HalfDay> {
+        let isMorning = time(atHourAngle: 0, after: start) < time(atHourAngle: 12, after: start)
+        return sequence(state: (position(at: start), isMorning)) { state in
+            let (start, isMorning) = state
+            let end = position(at: time(atHourAngle: isMorning ? 0 : 12, after: start.time))
+            state = (end, !isMorning)
+            return HalfDay(isMorning: isMorning, start: start, end: end)
+        }
     }
 
-    /// The Sun must be up at only one of the two times.
-    private func horizonCrossing(from start: Date, to end: Date) -> Date {
-        let isUpAtStart = isUp(at: start)
-        var (start, end) = (start, end)
+    /// The part of the half day when the center of the Sun is at one of these heights.
+    func interval(in heights: Range<Double>, of half: HalfDay) -> DateInterval? {
+        /// The limit that the Sun crosses near this end of the half day.
+        func edge(at point: SkyReport.SunPosition) -> Date? {
+            if heights.contains(point.altitude) { return point.time }
+            return crossing(of: point.altitude < heights.lowerBound ? heights.lowerBound : heights.upperBound, in: half)
+        }
+        guard let start = edge(at: half.start), let end = edge(at: half.end) else { return nil }
+        return DateInterval(start: start, end: end)
+    }
+
+    /// The moment when the center of the Sun crosses this height. `nil` when it stays on one side of it.
+    private func crossing(of altitude: Double, in half: HalfDay) -> Date? {
+        let isAboveAtStart = half.start.altitude >= altitude
+        guard isAboveAtStart != (half.end.altitude >= altitude) else { return nil }
+        var (start, end) = (half.start.time, half.end.time)
         // Daylight Change shows seconds, and it uses four of these times.
         while end.timeIntervalSince(start) > 0.1 {
             let middle = start + end.timeIntervalSince(start) / 2
-            if isUp(at: middle) == isUpAtStart { start = middle } else { end = middle }
+            if (self.altitude(at: middle) >= altitude) == isAboveAtStart { start = middle } else { end = middle }
         }
         return end
     }
@@ -58,8 +72,12 @@ struct SunCalculator {
         return result.time.date
     }
 
+    func position(at date: Date) -> SkyReport.SunPosition {
+        SkyReport.SunPosition(time: date, altitude: altitude(at: date))
+    }
+
     /// The height of the center of the Sun in degrees, without the effect of the air. The altitudes in `GLOSSARY.md` are of the same type.
-    func altitude(at date: Date) -> Double {
+    private func altitude(at date: Date) -> Double {
         var time = astro_time_t(date)
         let position = Astronomy_Equator(BODY_SUN, &time, observer, EQUATOR_OF_DATE, ABERRATION)
         require(position.status)
@@ -70,6 +88,13 @@ struct SunCalculator {
 struct HorizonCrossing {
     let kind: SkyReport.NextEvent.Kind
     let time: Date
+}
+
+/// A morning or an evening: the time between a lowest and a highest point of the Sun. The first one of a search can start later.
+struct HalfDay {
+    let isMorning: Bool
+    let start: SkyReport.SunPosition
+    let end: SkyReport.SunPosition
 }
 
 private let secondsPerDay = 86_400.0

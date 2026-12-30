@@ -12,10 +12,7 @@ struct HorizonScreen: View {
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dynamicTypeSize) private var textSize
 
-    /// Very large text needs the room more than the picture does.
-    private var geometry: ArcGeometry {
-        textSize.isAccessibilitySize ? ArcGeometry(rise: 130, depth: 48) : ArcGeometry(rise: 260, depth: 96)
-    }
+    private var geometry: ArcGeometry { textSize.isAccessibilitySize ? .small : .normal }
 
     var body: some View {
         // With no Place, the picture shows a Sunrise.
@@ -38,9 +35,15 @@ struct HorizonScreen: View {
                     if let sun = report.sun {
                         SunTimes(sun: sun, day: report.day, geometry: geometry, sky: sky)
                             .background(alignment: .top) {
-                                SunArc(sun: sun, day: report.day, geometry: geometry, isDarkMode: sky.isDarkMode)
+                                SunArc(sun: sun, day: report.day, geometry: geometry, sky: sky)
                             }
                             .alignmentGuide(.horizon) { [geometry] _ in geometry.rise }
+                        VStack(alignment: .leading, spacing: 34) {
+                            GoldenAndBlueHour(sun: sun, sky: sky)
+                            Twilight(sun: sun, sky: sky)
+                        }
+                        .padding(.horizontal, Self.sideMargin)
+                        .padding(.top, 26)
                     } else {
                         FirstStart(findPlace: findPlace)
                             .foregroundStyle(sky.groundInk)

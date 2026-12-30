@@ -29,26 +29,23 @@ struct USNODay: Sendable, CustomTestStringConvertible {
     }
 
     /// `nil` when the event does not occur on this day.
-    var sunrise: Date? { time(of: "Rise") }
+    var sunrise: Date? { times(of: "Rise").first }
     /// A day can have two Sunsets. This is the one in the evening.
     var sunset: Date? { sunsets.last }
-    var sunsets: [Date] { events.filter { $0.name == "Set" }.map(\.time) }
+    var sunsets: [Date] { times(of: "Set") }
     /// The center of the Sun is 6° below the horizon.
-    var civilTwilightBegins: Date? { time(of: "Begin Civil Twilight") }
+    var civilTwilightBegins: [Date] { times(of: "Begin Civil Twilight") }
+    var civilTwilightEnds: [Date] { times(of: "End Civil Twilight") }
     /// The Sun is at its highest point.
-    var upperTransit: Date? { time(of: "Upper Transit") }
+    var upperTransit: Date? { times(of: "Upper Transit").first }
 
     /// How long the Sun is up between the first and the last minute of the day, in seconds.
     let daylight: TimeInterval
 
     static let all: [USNODay] = {
         do {
-            let cases = try read("test-cases.json", as: TestCases.self)
-            let places = cases.places + cases.shortDaysAndNights.places
             let days = try ["usno-days.json", "usno-short-days.json", "usno-next-events.json"].flatMap { try read($0, as: [Saved].self) }
-            return try days.map { saved in
-                try USNODay(saved, place: #require(places.first { $0.name == saved.place }))
-            }
+            return try days.map { try USNODay($0, place: TestCases.place(named: $0.place)) }
         } catch {
             fatalError("Cannot read the saved USNO values: \(error)")
         }
@@ -58,15 +55,12 @@ struct USNODay: Sendable, CustomTestStringConvertible {
         try #require(all.first { $0.place.name == place && $0.date == date })
     }
 
-    private init(_ saved: Saved, place: TestCases.Place) throws {
+    private init(_ saved: Saved, place: Place) throws {
         let data = saved.response.properties.data
         func instant(_ time: String) throws -> Date {
             try Self.instant(saved.date, time, offset: data.tz)
         }
-        self.place = Place(
-            name: place.name, latitude: place.latitude, longitude: place.longitude,
-            timeZone: try #require(TimeZone(identifier: place.timeZone))
-        )
+        self.place = place
         date = saved.date
         offset = data.tz
         noon = try instant("12:00")
@@ -93,10 +87,9 @@ struct USNODay: Sendable, CustomTestStringConvertible {
         try Date("\(date)T\(clock):00Z", strategy: .iso8601).addingTimeInterval(-offset * 3600)
     }
 
-    private func time(of event: String) -> Date? {
-        events.first { $0.name == event }?.time
+    private func times(of event: String) -> [Date] {
+        events.filter { $0.name == event }.map(\.time)
     }
-
 }
 
 /// The change of Daylight from the day before, from the saved sunrise-sunset.org values.
@@ -132,23 +125,39 @@ private struct SavedSeconds: Decodable {
     let seconds: [String: TimeInterval]
 }
 
-private func read<Value: Decodable>(_ file: String, as type: Value.Type) throws -> Value {
+/// Reads a saved file. The tests never use the network.
+func read<Value: Decodable>(
+    _ file: String, as type: Value.Type, decoder: JSONDecoder = JSONDecoder()
+) throws -> Value {
     let folder = URL(filePath: #filePath).appending(path: "../../../../AstronomyEngine/Tests/AstronomyEngineTests/Reference")
-    return try JSONDecoder().decode(type, from: Data(contentsOf: folder.appending(path: file).standardizedFileURL))
+    return try decoder.decode(type, from: Data(contentsOf: folder.appending(path: file).standardizedFileURL))
 }
 
-private struct TestCases: Decodable {
-    struct Place: Decodable {
+struct TestCases: Decodable {
+    private struct Place: Decodable {
         let name: String
         let latitude: Double
         let longitude: Double
         let timeZone: String
     }
 
-    struct Group: Decodable { let places: [Place] }
+    private struct Group: Decodable { let places: [Place] }
 
-    let places: [Place]
-    let shortDaysAndNights: Group
+    private let places: [Place]
+    private let shortDaysAndNights: Group
+    private let lightPeriods: Group
+
+    private static let saved = Result { try read("test-cases.json", as: TestCases.self) }
+
+    static func place(named name: String) throws -> SkyReports.Place {
+        let cases = try saved.get()
+        let places = cases.places + cases.shortDaysAndNights.places + cases.lightPeriods.places
+        let place = try #require(places.first { $0.name == name })
+        return SkyReports.Place(
+            name: place.name, latitude: place.latitude, longitude: place.longitude,
+            timeZone: try #require(TimeZone(identifier: place.timeZone))
+        )
+    }
 }
 
 private struct Saved: Decodable {
