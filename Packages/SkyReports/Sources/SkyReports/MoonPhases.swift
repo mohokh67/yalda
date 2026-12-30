@@ -3,13 +3,24 @@ import Foundation
 
 /// The light of the Sun on the Moon. It is the same for all Places.
 enum MoonPhases {
-    /// The part of the visible face of the Moon that is lit, from 0 to 1, and the angle for a picture of it.
-    static func light(at date: Date) -> (illumination: Double, angle: Double) {
+    /// The part of the visible face of the Moon that is lit, in full percent, and the angle for a picture of it.
+    static func light(at date: Date) -> (illumination: Int, angle: Double) {
         let moon = Astronomy_Illumination(BODY_MOON, astro_time_t(date))
         require(moon.status)
         // The angle of the library is 180° at New Moon and 0° at Full Moon, on both sides of them.
         let isBeforeFullMoon = elongation(at: date) < 180
-        return (moon.phase_fraction, isBeforeFullMoon ? 180 - moon.phase_angle : 180 + moon.phase_angle)
+        let angle = isBeforeFullMoon ? 180 - moon.phase_angle : 180 + moon.phase_angle
+        return (Int((moon.phase_fraction * 100).rounded()), angle)
+    }
+
+    /// The first moment after this one when the Illumination is a different full percent.
+    static func changeOfIllumination(after date: Date) -> Date {
+        let present = light(at: date).illumination
+        // Each percent stays for more than 2 hours, so these steps do not miss one.
+        let step = 3600.0
+        var start = date
+        while light(at: start + step).illumination == present { start += step }
+        return firstMoment(from: start, to: start + step, precision: 1) { light(at: $0).illumination != present }
     }
 
     /// The first New Moon, First Quarter, Full Moon or Last Quarter after this moment.
