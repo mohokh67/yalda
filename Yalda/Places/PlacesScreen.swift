@@ -4,14 +4,14 @@ import SwiftUI
 /// The list of Places. The user can search for a new one, select one for the main screen, change the order and delete.
 struct PlacesScreen: View {
     let store: PlaceStore
-    let currentLocation: CurrentLocation
+    let finder: CurrentLocationFinder
 
     @State private var text = ""
     @State private var isSearchFieldActive: Bool
     @Environment(\.dismiss) private var dismiss
 
-    init(store: PlaceStore, currentLocation: CurrentLocation) {
-        (self.store, self.currentLocation) = (store, currentLocation)
+    init(store: PlaceStore, finder: CurrentLocationFinder) {
+        (self.store, self.finder) = (store, finder)
         // A new user can type at once.
         _isSearchFieldActive = State(initialValue: store.places.isEmpty)
     }
@@ -51,13 +51,13 @@ struct PlacesScreen: View {
             ForEach(store.places) { place in
                 PlaceRow(place: place) {
                     store.select(place.id)
-                    if place.isCurrentLocation { currentLocation.select() }
+                    if place.isCurrentLocation { finder.select() }
                     dismiss()
                 }
             }
             .onMove(perform: store.move)
             .onDelete(perform: store.delete)
-            CurrentLocationSection(isInList: store.currentLocation != nil, currentLocation: currentLocation)
+            CurrentLocationSection(isInList: store.currentLocation != nil, finder: finder)
         }
     }
 }
@@ -117,28 +117,32 @@ struct PlaceLabel<Accessory: View>: View {
 /// The button for Current Location when it is not in the list, and the reason when the phone gives no position.
 private struct CurrentLocationSection: View {
     let isInList: Bool
-    let currentLocation: CurrentLocation
+    let finder: CurrentLocationFinder
 
     @Environment(\.openURL) private var openURL
 
     var body: some View {
-        if !isInList || currentLocation.problem != nil {
+        if !isInList || finder.problem != nil {
             Section {
                 if !isInList {
-                    Button(action: currentLocation.select) {
-                        HStack {
-                            Label("Use Current Location", systemImage: "location")
-                            Spacer()
-                            if currentLocation.isSearching { ProgressView() }
-                        }
-                    }
+                    searchButton { Label("Use Current Location", systemImage: "location") }
                 }
-                if let problem = currentLocation.problem { explanation(problem) }
+                if let problem = finder.problem { explanation(problem) }
             }
         }
     }
 
-    @ViewBuilder private func explanation(_ problem: CurrentLocation.Problem) -> some View {
+    private func searchButton(@ViewBuilder label: () -> some View) -> some View {
+        Button(action: finder.select) {
+            HStack {
+                label()
+                Spacer()
+                if finder.isSearching { ProgressView() }
+            }
+        }
+    }
+
+    @ViewBuilder private func explanation(_ problem: CurrentLocationFinder.Problem) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             if isInList { Text("Current Location shows the last known position.") }
             switch problem {
@@ -156,9 +160,10 @@ private struct CurrentLocationSection: View {
         switch problem {
         case .notAllowed, .servicesOff:
             Button("Open Settings") { openURL(URL(string: UIApplication.openSettingsURLString)!) }
-        case .notFound:
-            Button("Try again", action: currentLocation.select)
-        case .restricted:
+        // If it is not in the list, the button above does the same.
+        case .notFound where isInList:
+            searchButton { Text("Try again") }
+        case .restricted, .notFound:
             EmptyView()
         }
     }

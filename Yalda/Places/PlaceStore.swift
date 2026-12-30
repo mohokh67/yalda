@@ -22,11 +22,15 @@ final class PlaceStore {
         if places.contains(where: { $0.id == id }) { selectedID = id }
     }
 
-    /// Adds a Place at the end of the list and shows it. The list does not get a second row for the same Place.
-    func add(_ new: SavedPlace) {
+    /// Whether this is the page that the user sees, and not a page next to it. With no Place, there is only one page.
+    func isOnScreen(_ place: SavedPlace?) -> Bool { place?.id == selectedID }
+
+    /// Adds a Place at the end of the list. The list does not get a second row for the same Place.
+    func add(_ new: SavedPlace, isShown: Bool = true) {
         let index = places.firstIndex { $0.isSame(as: new) }
         if index == nil { places.append(new) }
-        selectedID = places[index ?? places.count - 1].id
+        // The first Place of a list is always on the screen.
+        if isShown || selectedID == nil { selectedID = places[index ?? places.count - 1].id }
     }
 
     /// Changes the position of Current Location, if it is in the list.
@@ -54,6 +58,6 @@ private extension SavedPlace {
     /// have the same name.
     func isSame(as other: SavedPlace) -> Bool {
         if isCurrentLocation || other.isCurrentLocation { return id == other.id }
-        return name == other.name && place.position.distance(from: other.place.position) < 1_000
+        return name == other.name && place.isNear(other.place.position)
     }
 }

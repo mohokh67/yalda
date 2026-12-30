@@ -6,7 +6,7 @@ import SkyReports
 /// Finds Current Location and keeps it up to date in the list. It gets one position at a time, and only while the
 /// app is open. The phone saves only the last position.
 @Observable
-final class CurrentLocation: NSObject {
+final class CurrentLocationFinder: NSObject {
     /// Why there is no new position. The list then keeps the last known one.
     enum Problem {
         /// The user did not give permission to this app.
@@ -25,7 +25,11 @@ final class CurrentLocation: NSObject {
 
     @ObservationIgnored private let store: PlaceStore
     @ObservationIgnored private let manager = CLLocationManager()
-    /// Whether CoreLocation did not answer yet. After a good answer, it can also send a failure for the same request.
+    /// The search adds Current Location to the list, because it was not there.
+    @ObservationIgnored private var isAdding = false
+    /// The Place on the screen when the search started.
+    @ObservationIgnored private var startID: SavedPlace.ID?
+    /// Whether Core Location did not answer yet. After a good answer, it can also send a failure for the same request.
     @ObservationIgnored private var isWaiting = false
 
     init(store: PlaceStore) {
@@ -36,11 +40,12 @@ final class CurrentLocation: NSObject {
         manager.delegate = self
     }
 
-    /// Adds Current Location to the list and shows it. Only this asks for permission, so call it only when the
-    /// user selects Current Location.
+    /// Adds Current Location to the list and shows it, or gets a new position if it is in the list. Only this asks
+    /// for permission, so call it only when the user selects Current Location.
     func select() {
         isSearching = true
-        problem = nil
+        isAdding = store.currentLocation == nil
+        startID = store.selectedID
         if manager.authorizationStatus == .notDetermined {
             manager.requestWhenInUseAuthorization()
         } else {
@@ -81,15 +86,16 @@ final class CurrentLocation: NSObject {
     }
 
     private func found(_ position: CLLocation) {
-        let isSelected = isSearching
+        let isNew = isSearching && isAdding
         stop(nil)
         // At the same position, the saved name and time zone are correct, also without internet.
         let known = store.currentLocation.flatMap {
-            $0.name != nil && $0.position.distance(from: position) < 1_000 ? $0 : nil
+            $0.name != nil && $0.isNear(position) ? $0 : nil
         }
         // Until the name comes, the time zone is the one of the phone. It is correct, because the phone is there now.
         let place = known ?? Place(name: nil, at: position, timeZone: .current)
-        if isSelected { store.add(SavedPlace(currentLocation: place)) }
+        // The answer can take some seconds. If the user selected a different Place in that time, that one stays.
+        if isNew { store.add(SavedPlace(currentLocation: place), isShown: store.selectedID == startID) }
         store.updateCurrentLocation(place)
         if known == nil { Task { await findName(of: place) } }
     }
@@ -107,14 +113,15 @@ final class CurrentLocation: NSObject {
     }
 }
 
-extension CurrentLocation: @MainActor CLLocationManagerDelegate {
-    /// CoreLocation also calls this at the start of the app.
+extension CurrentLocationFinder: @MainActor CLLocationManagerDelegate {
+    /// Core Location also calls this at the start of the app.
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
-        guard manager.authorizationStatus != .notDetermined else { return }
+        // The question is on the screen.
+        if isSearching, manager.authorizationStatus == .notDetermined { return }
         if isSearching || store.currentLocation != nil {
             findPosition()
         } else {
-            // The user changed the permission in Settings.
+            // The user changed the permission or Location Services in Settings.
             problem = nil
         }
     }

@@ -23,7 +23,7 @@ struct PlacePager<Page: View>: View {
                     PageSlot(isReady: center.map { abs($0 - index) <= 1 } ?? false) { page(place) }
                         .containerRelativeFrame(.horizontal)
                         // VoiceOver reads only the page on the screen. The page dots change the page.
-                        .accessibilityHidden(place.id != store.selectedID)
+                        .accessibilityHidden(!store.isOnScreen(place))
                 }
             }
             .scrollTargetLayout()
@@ -32,12 +32,13 @@ struct PlacePager<Page: View>: View {
         .scrollIndicators(.hidden)
         .scrollPosition(id: placeOnScreen)
         .onScrollPhaseChange { isMoving = $1 != .idle }
-        .onChange(of: isMoving ? nil : store.selectedID) { _, stoppedAt in
-            if let stoppedAt { centerID = stoppedAt }
-        }
         // After a change of the order, the scroll view stays at the page with the same number, so it needs a new start
         // at the Place on the screen.
         .id(store.places.map(\.id))
+        // After the `id`, because a new Place changes both the list and the Place on the screen.
+        .onChange(of: isMoving ? nil : store.selectedID) { _, stoppedAt in
+            if let stoppedAt { centerID = stoppedAt }
+        }
     }
 
     private var placeOnScreen: Binding<SavedPlace.ID?> {

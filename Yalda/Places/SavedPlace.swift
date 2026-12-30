@@ -30,16 +30,12 @@ struct SavedPlace: Codable, Identifiable, Equatable {
 extension [SavedPlace] {
     private static let defaults = UserDefaults.standard
     private static let key = "places"
-    private static let unreadableKey = "places-unreadable"
 
-    /// Reads the list from the phone. A damaged Place does not remove the other ones. The app keeps a copy of
-    /// damaged data, because the next save replaces it.
+    /// Reads the list from the phone. A damaged Place does not remove the other ones.
     static func load() -> [SavedPlace] {
         guard let data = defaults.data(forKey: key) else { return [] }
         let rows = try? JSONDecoder().decode([Row].self, from: data)
-        let places = rows?.compactMap(\.place) ?? []
-        if places.count != rows?.count { defaults.set(data, forKey: unreadableKey) }
-        return places
+        return rows?.compactMap(\.place) ?? []
     }
 
     func save() {
@@ -60,4 +56,7 @@ extension [SavedPlace] {
 
 extension Place {
     var position: CLLocation { CLLocation(latitude: latitude, longitude: longitude) }
+
+    /// Whether it is less than 1 km away. The times there are usually only some seconds different.
+    func isNear(_ position: CLLocation) -> Bool { self.position.distance(from: position) < 1_000 }
 }

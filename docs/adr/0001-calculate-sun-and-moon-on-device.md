@@ -1,6 +1,6 @@
 # Calculate Sun and Moon data on the device
 
-Yalda calculates all Sun and Moon data on the phone with [Astronomy Engine](https://github.com/cosinekitty/astronomy) (MIT license, C source). It does not get this data from an API. Widgets then work without a network, the user's coordinates do not go to a sun-data service, and no free service can stop the app. The app needs internet only to search for a Place.
+Yalda calculates all Sun and Moon data on the phone with [Astronomy Engine](https://github.com/cosinekitty/astronomy) (MIT license, C source). It does not get this data from an API. Widgets then work without a network, the user's coordinates do not go to a sun-data service, and no free service can stop the app. The app needs internet only to search for a Place and to get the name of Current Location.
 
 ## Considered options
 

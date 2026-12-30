@@ -356,7 +356,7 @@
       "comment" : "Below \"Coming up worldwide\""
     },
     "Your iPhone can't find its position now." : {
-      "comment" : "The reason why the app cannot use the position. The button \"Try again\" is below it"
+      "comment" : "The reason why the app cannot use the position. A button above or below it repeats the search"
     }
   },
   "version" : "1.0"

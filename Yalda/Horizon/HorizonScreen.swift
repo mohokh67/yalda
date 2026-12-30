@@ -15,13 +15,11 @@ struct HorizonScreen: View {
 
     static let sideMargin: CGFloat = 22
 
-    /// Whether the header is on the screen, so that the sky is behind the status bar.
-    @State private var isAtTop = true
+    /// Whether the sky above the arc is behind the status bar. `skyInk` fits all of it.
+    @State private var isSkyBehindStatusBar = true
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dynamicTypeSize) private var textSize
 
-    /// Whether this page is the one that the user sees, and not a page next to it.
-    private var isOnScreen: Bool { place?.id == store.selectedID }
     private var geometry: ArcGeometry { textSize.isAccessibilitySize ? .small : .normal }
 
     var body: some View {
@@ -49,6 +47,11 @@ struct HorizonScreen: View {
                             .foregroundStyle(sky.skyInk)
                     }
                     Spacer(minLength: 24)
+                        .onGeometryChange(for: Bool.self) { [middleOfBar = proxy.safeAreaInsets.top / 2] in
+                            $0.frame(in: .global).maxY > middleOfBar
+                        } action: {
+                            isSkyBehindStatusBar = $0
+                        }
                     if let place, let sun = report.sun {
                         SunTimes(sun: sun, day: report.day, isToday: report.isToday, geometry: geometry, sky: sky)
                             .background(alignment: .top) {
@@ -86,18 +89,15 @@ struct HorizonScreen: View {
                     Landscape(sky: sky, rise: geometry.rise)
                 }
             }
-            .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top < 60 } action: {
-                isAtTop = $1
-            }
             .background { sky.ground.color.ignoresSafeArea() }
             .background {
-                if isOnScreen { StatusBarInk(isWhite: isAtTop ? sky.isSkyDark : nil) }
+                if store.isOnScreen(place) { StatusBarInk(isWhite: isSkyBehindStatusBar ? sky.isSkyDark : nil) }
             }
             // A new date starts at the top.
             .id(selectedDate)
             .safeAreaBar(edge: .bottom) {
                 // VoiceOver also reads the bars of the pages next to this one, although `PlacePager` hides these pages.
-                if !report.isToday, isOnScreen {
+                if !report.isToday, store.isOnScreen(place) {
                     Button("Back to Today", systemImage: "arrow.uturn.backward") { selectedDate = nil }
                         .buttonStyle(.glass)
                         .controlSize(.large)
