@@ -36,6 +36,14 @@ extension astro_observer_t {
         return (horizon.altitude, position.dist * KM_PER_AU)
     }
 
+    /// The direction and the distance from the Place to the center of the Sun or the Moon.
+    func position(of body: astro_body_t, at date: Date) -> astro_vector_t {
+        var time = astro_time_t(date)
+        let position = Astronomy_Equator(body, &time, self, EQUATOR_J2000, ABERRATION)
+        require(position.status)
+        return position.vec
+    }
+
     /// The next moment when the Sun or the Moon is exactly north or south of the Place.
     /// - Parameter isHighest: Whether it is then near its highest point of the day, or near its lowest one.
     func transit(of body: astro_body_t, isHighest: Bool, after start: Date) -> Date {

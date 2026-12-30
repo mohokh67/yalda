@@ -57,6 +57,7 @@ struct USNODay: Sendable, CustomTestStringConvertible {
         do {
             let days = try [
                 "usno-days.json", "usno-short-days.json", "usno-next-events.json", "usno-moon-days.json",
+                "usno-lunar-eclipse-days.json",
             ].flatMap { try read($0, as: [Saved].self) }
             return try days.map { try USNODay($0, place: TestCases.place(named: $0.place)) }
         } catch {
@@ -165,8 +166,16 @@ let phasesByUSNOName: [String: SkyReport.Moon.Phase] = [
 func read<Value: Decodable>(
     _ file: String, as type: Value.Type, decoder: JSONDecoder = JSONDecoder()
 ) throws -> Value {
+    try decoder.decode(type, from: Data(contentsOf: savedFile(file)))
+}
+
+func readText(_ file: String) throws -> String {
+    try String(contentsOf: savedFile(file), encoding: .utf8)
+}
+
+private func savedFile(_ name: String) -> URL {
     let folder = URL(filePath: #filePath).appending(path: "../../../../AstronomyEngine/Tests/AstronomyEngineTests/Reference")
-    return try decoder.decode(type, from: Data(contentsOf: folder.appending(path: file).standardizedFileURL))
+    return folder.appending(path: name).standardizedFileURL
 }
 
 struct TestCases: Decodable {
@@ -182,12 +191,14 @@ struct TestCases: Decodable {
     private let places: [Place]
     private let shortDaysAndNights: Group
     private let lightPeriods: Group
+    private let solarEclipses: Group
 
     private static let saved = Result { try read("test-cases.json", as: TestCases.self) }
 
     static func place(named name: String) throws -> SkyReports.Place {
         let cases = try saved.get()
-        let places = cases.places + cases.shortDaysAndNights.places + cases.lightPeriods.places
+        let places = cases.places
+            + [cases.shortDaysAndNights, cases.lightPeriods, cases.solarEclipses].flatMap(\.places)
         let place = try #require(places.first { $0.name == name })
         return SkyReports.Place(
             name: place.name, latitude: place.latitude, longitude: place.longitude,

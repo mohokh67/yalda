@@ -96,4 +96,4 @@ An event when the Moon covers all or part of the Sun. It is visible from only pa
 An event when the dark inner shadow of the Earth covers all or part of the Moon. An eclipse where only the faint outer shadow touches the Moon (a penumbral eclipse) is not a Lunar Eclipse in Yalda.
 
 **Visible Eclipse**:
-An eclipse that a person at the Place can see, if the sky is clear.
+An eclipse that a person at the Place can see, if the sky is clear. At least a part of it is above the horizon. Its type is the one that the person sees: a total eclipse is only partial in many Places.

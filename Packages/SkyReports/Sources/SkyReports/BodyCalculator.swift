@@ -25,6 +25,19 @@ extension BodyCalculator {
         }
     }
 
+    /// The parts of this period when the top edge is above the horizon, in time order.
+    func timesAboveHorizon(in period: DateInterval) -> [DateInterval] {
+        // The search starts one day early, because its first half day can miss events.
+        let crossings = halfDays(from: period.start - 24 * 3600)
+            .prefix { $0.start.time < period.end }
+            .compactMap { crossing(of: Self.altitudeAtHorizon, in: $0) }
+            .filter(period.contains)
+        let limits = [period.start] + crossings + [period.end]
+        return zip(limits, limits.dropFirst()).map(DateInterval.init).filter {
+            altitude(at: $0.start + $0.duration / 2) >= Self.altitudeAtHorizon
+        }
+    }
+
     /// The time from `start` to the lowest or the highest point, then from each of these points to the
     /// next one. There is no last one.
     ///

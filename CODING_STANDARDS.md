@@ -33,6 +33,10 @@ Only the standards that no linter or formatter enforces.
   with short days and nights, and with days that start close to an event.
 - **Get the times of Moon Phases from `MoonPhases`.** The times of `Astronomy_SearchMoonPhase` are
   about 40 s late, because it does not include the aberration of the Sun.
+- **Do not find a Solar Eclipse at a Place with `Astronomy_SearchLocalSolarEclipse`.** It ignores an
+  eclipse when the Sun is below the horizon at its start and at its end. On a short winter day, the Sun
+  can be up between them. Use `EclipseCourse`, and test with an eclipse that starts or ends below the
+  horizon.
 - **The time zone of times on the screen** comes from `.environment(\.timeZone, report.timeZone)`.
   `Text` ignores the time zone of a date format, and then shows the time of the phone.
 - **A period can go across midnight.** `Date.IntervalFormatStyle` then adds the dates to the times.
