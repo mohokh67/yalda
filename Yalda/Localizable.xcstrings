@@ -44,7 +44,7 @@
       "comment" : "The percentage of the visible face of the Moon that has light"
     },
     "Add a place" : {
-      "comment" : "A button, and the title of the search screen"
+      "comment" : "A button at the first start. It opens the list of places"
     },
     "Add a place to see its Sunrise, Sunset and Daylight." : {
       "comment" : "At the first start, above the button"
@@ -76,6 +76,12 @@
     "Coming up worldwide" : {
       "comment" : "The title of the list with the next Solstice and eclipses, when there is no place. The eclipses are the next ones on Earth"
     },
+    "Current Location" : {
+      "comment" : "The place where the phone is now. It is the title when its name is not known, the line below its name in the list, and VoiceOver reads it after the name"
+    },
+    "Current Location shows the last known position." : {
+      "comment" : "In the list of places, above the reason why the phone gives no new position"
+    },
     "Date" : {
       "comment" : "VoiceOver reads this for the calendar in which the user selects a date"
     },
@@ -90,9 +96,6 @@
     },
     "Evening, %@" : {
       "comment" : "VoiceOver reads this for a period in the evening. The value is a period, such as \"from 17:26 to 18:30\", or the reason why there is none"
-    },
-    "Find a place" : {
-      "comment" : "VoiceOver reads this for the button with the magnifying glass"
     },
     "First Quarter" : {
       "comment" : "A Moon Phase: half of the Moon has light, and it becomes more"
@@ -121,11 +124,17 @@
     "in %@" : {
       "comment" : "The time until Sunrise or Sunset. The value is a length of time, such as 3 h 50 min"
     },
+    "Last known position" : {
+      "comment" : "On the main screen, when the phone gives no new position for Current Location"
+    },
     "Last Quarter" : {
       "comment" : "A Moon Phase: half of the Moon has light, and it becomes less"
     },
     "less than 1%" : {
       "comment" : "In the place of the percentage in the text \"Partial, 42% of the Sun covered at 10:00\""
+    },
+    "Location Services are off on this iPhone. You can turn them on in Settings > Privacy & Security. Everything else works without them." : {
+      "comment" : "The reason why the app cannot use the position. Settings, Privacy & Security and Location Services are names in the Settings of iOS"
     },
     "Longest Daylight of the year" : {
       "comment" : "Below the date of the Solstice"
@@ -220,11 +229,17 @@
     "One period, from morning to evening" : {
       "comment" : "Below the times of a period such as Golden Hour, when it does not stop at noon"
     },
+    "Open Settings" : {
+      "comment" : "A button that opens the page of this app in the Settings of iOS"
+    },
     "Partial" : {
       "comment" : "The type of an eclipse: only a part of the Sun or the Moon is covered"
     },
     "Pick a date" : {
       "comment" : "The title of the screen with the calendar. VoiceOver also reads it for the button that opens this screen"
+    },
+    "Places" : {
+      "comment" : "The title of the list of saved places. VoiceOver also reads it for the button that opens the list"
     },
     "Search isn't available" : {
       "comment" : "There is no internet, or the search service does not answer"
@@ -289,6 +304,9 @@
     "The Sun sets during the eclipse" : {
       "comment" : "Below the times of a Solar Eclipse that ends after Sunset. The times are only for the part before Sunset"
     },
+    "This iPhone doesn't let apps use its location. Screen Time or a profile of an organization can be the reason." : {
+      "comment" : "The reason why the app cannot use the position. Screen Time is a name in the Settings of iOS"
+    },
     "This place isn't available now" : {
       "comment" : "The title of an alert, after the user selects a place in the list"
     },
@@ -299,13 +317,16 @@
       "comment" : "The type of an eclipse: all of the Sun or the Moon is covered"
     },
     "Try again" : {
-      "comment" : "A button that repeats the search"
+      "comment" : "A button that repeats the search for a place, or gets the position of the phone again"
     },
     "Twilight" : {
       "comment" : "The title of a section. It is the time before Sunrise and after Sunset"
     },
     "until %@" : {
       "comment" : "A period that started in the evening before and goes on all night. The value is the time when it ends"
+    },
+    "Use Current Location" : {
+      "comment" : "A button that adds the place where the phone is now to the list. iOS can then ask for permission"
     },
     "Waning Crescent" : {
       "comment" : "A Moon Phase: less than half of the Moon has light, and it becomes less"
@@ -325,11 +346,17 @@
     "Yalda can't get its position and time zone. Check your internet connection, then try again." : {
       "comment" : "The text of an alert. \"Its\" is the place that the user selected"
     },
+    "Yalda doesn't have permission to use your location. You can change this in Settings > Privacy & Security > Location Services. Everything else works without it." : {
+      "comment" : "The reason why the app cannot use the position. Settings, Privacy & Security and Location Services are names in the Settings of iOS. The button \"Open Settings\" is below it"
+    },
     "Yalda needs the internet to find a place. Check your connection, then try again." : {
       "comment" : "Below \"Search isn't available\""
     },
     "You can see an eclipse from only a part of the Earth." : {
       "comment" : "Below \"Coming up worldwide\""
+    },
+    "Your iPhone can't find its position now." : {
+      "comment" : "The reason why the app cannot use the position. A button above or below it repeats the search"
     }
   },
   "version" : "1.0"

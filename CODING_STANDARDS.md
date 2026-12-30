@@ -56,7 +56,8 @@ Only the standards that no linter or formatter enforces.
   value with the value under test.
 - **Build settings are only in `Config/*.xcconfig`**, not in the project file.
 - **User text is in `Localizable.xcstrings`**, with a comment for the translator. If you use a text in
-  a second location, change its comment, also the one in the code.
+  a second location, change its comment, also the one in the code. Only the reason for a permission is in
+  `Config/Yalda.xcconfig`. Xcode includes it when it exports the texts for translation.
 - **Colors that change with light and dark mode** are in `SkyColors` or `LightColors`, not in a view.
 - **Check text next to a picture on a narrow screen too**: 375 points wide, 12-hour time, and the
   largest text size that is not an accessibility size. The largest size has a different layout, so it
@@ -82,3 +83,15 @@ Only the standards that no linter or formatter enforces.
 - **Give VoiceOver full words** for a short unit, name or sign, such as "3 h 50 min", "Thu 31 Dec"
   or "+3 min 58 s".
   In a combined element, set the label on the view. The label of a `Text` inside a `Text` is lost.
+- **Find a saved Place by the `id` of its `SavedPlace`**, never by its name or its position in the list. Two
+  Places can have the same name, and Current Location can have none.
+- **Only `CurrentLocationFinder.select()` asks for GPS permission.** Each other call works without a question.
+- **Core Location can report an error after it gave a position**, for the same request. Ignore an error when no
+  request is open, as `CurrentLocationFinder` does.
+- **An answer can come some seconds later.** The user can swipe, delete or select a different Place in that
+  time. A late answer must not change the Place on the screen, or bring back a Place that the user deleted.
+- **The color of the status bar text comes from `StatusBarInk`.** iOS selects it from the brightness behind it,
+  but keeps the old color on a sky that is not clearly light or dark. Test with a swipe from a night sky to a
+  sky at dawn, because a new start of the app does not show the fault.
+- **A page next to the page on the screen is alive too.** It must not change the status bar, the date or what
+  VoiceOver reads. Use `PlaceStore.isOnScreen`. VoiceOver reads a button in a `safeAreaBar` also when its page is hidden, so remove it.

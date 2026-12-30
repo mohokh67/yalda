@@ -11,7 +11,7 @@ A point on Earth that the user wants data for. The user finds it by city, postco
 _Avoid_: location, city, address
 
 **Current Location**:
-The Place where the phone is now. It is available only if the user gives GPS permission.
+The Place where the phone is now. It is available only if the user gives GPS permission. Without a new position, it is the last known position. It can have no name, because only the internet gives it.
 _Avoid_: my location, GPS location
 
 ### Sun

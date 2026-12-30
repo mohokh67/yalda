@@ -1,34 +1,77 @@
 import SkyReports
 import SwiftUI
 
-/// One day at the saved Place, or the first start when there is no Place.
+/// The Places of the user next to each other, one page for each. With no Place, it is the first start.
+///
+/// The Place on the screen is in `PlaceStore`, and the date is here. A new layout of a page does not change them.
 struct MainScreen: View {
     let store: PlaceStore
+    let finder: CurrentLocationFinder
     /// `nil` for Today. It is a date and not a moment, so it stays the same date when the user changes the Place.
     @State private var selectedDate: CalendarDate?
-    @State private var isSearching = false
-    @State private var isPickingDate = false
+    @State private var isShowingPlaces = false
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         // The sky changes with the Sun, and Today changes at midnight at the Place.
         TimelineView(.everyMinute) { context in
-            let report = SkyReport(
-                place: store.place, date: selectedDate, now: context.date, phoneTimeZone: .autoupdatingCurrent
-            )
-            HorizonScreen(
-                place: store.place, report: report, selectedDate: $selectedDate,
-                findPlace: { isSearching = true }, pickDate: { isPickingDate = true }
-            )
-            // The user selected the date of Today, or midnight came. The screen then changes again at the next midnight.
-            .onChange(of: selectedDate != nil && report.isToday) { _, isTodaySelected in
-                if isTodaySelected { selectedDate = nil }
-            }
-            .sheet(isPresented: $isPickingDate) {
-                DatePickerScreen(report: report, selectedDate: $selectedDate)
+            if store.places.isEmpty {
+                page(for: nil, now: context.date)
+            } else {
+                PlacePager(store: store) { page(for: $0, now: context.date) }
             }
         }
-        .sheet(isPresented: $isSearching) {
-            PlaceSearchScreen(onSelect: store.save)
+        .sheet(isPresented: $isShowingPlaces) {
+            PlacesScreen(store: store, finder: finder)
+        }
+        .onChange(of: scenePhase) {
+            if scenePhase == .active { finder.update() }
+        }
+        // After the user deletes the last Place, the app is as at the first start.
+        .onChange(of: store.places.isEmpty) { _, isEmpty in
+            if isEmpty { selectedDate = nil }
+        }
+    }
+
+    private func page(for place: SavedPlace?, now: Date) -> some View {
+        PlacePage(
+            store: store, place: place, isLastKnown: place?.isCurrentLocation == true && finder.problem != nil,
+            now: now, selectedDate: $selectedDate, showPlaces: { isShowingPlaces = true }
+        )
+    }
+}
+
+/// One day at one Place, or the first start when there is no Place.
+private struct PlacePage: View {
+    let store: PlaceStore
+    let place: SavedPlace?
+    let isLastKnown: Bool
+    let now: Date
+    @Binding var selectedDate: CalendarDate?
+    let showPlaces: () -> Void
+
+    @State private var isPickingDate = false
+
+    var body: some View {
+        let report = SkyReport(
+            place: place?.place, date: selectedDate, now: now, phoneTimeZone: .autoupdatingCurrent
+        )
+        let today = CalendarDate(of: now, in: report.timeZone)
+        HorizonScreen(
+            store: store, place: place, isLastKnown: isLastKnown, report: report, selectedDate: $selectedDate,
+            showPlaces: showPlaces, pickDate: { isPickingDate = true }
+        )
+        // The user selected the date of Today, or midnight came. The screen then changes again at the next midnight.
+        // A swipe to a Place where this date is Today does not change the selection.
+        .onChange(of: selectedDate != nil && report.isToday) { _, isTodaySelected in
+            if isTodaySelected, store.isOnScreen(place) { selectedDate = nil }
+        }
+        // After such a swipe, midnight must still show the new day.
+        .onChange(of: today) { oldToday, _ in
+            if selectedDate == oldToday, store.isOnScreen(place) { selectedDate = nil }
+        }
+        .sheet(isPresented: $isPickingDate) {
+            DatePickerScreen(report: report, selectedDate: $selectedDate)
         }
     }
 }

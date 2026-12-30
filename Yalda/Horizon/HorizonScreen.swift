@@ -4,14 +4,19 @@ import SwiftUI
 /// A landscape. The sky has its color for this moment, or for noon when the day is not Today. The arc of the Sun
 /// goes through the horizon.
 struct HorizonScreen: View {
-    let place: Place?
+    let store: PlaceStore
+    let place: SavedPlace?
+    /// Whether the phone gives no new position for Current Location.
+    let isLastKnown: Bool
     let report: SkyReport
     @Binding var selectedDate: CalendarDate?
-    let findPlace: () -> Void
+    let showPlaces: () -> Void
     let pickDate: () -> Void
 
     static let sideMargin: CGFloat = 22
 
+    /// Whether the sky above the arc is behind the status bar. `skyInk` fits all of it.
+    @State private var isSkyBehindStatusBar = true
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dynamicTypeSize) private var textSize
 
@@ -28,6 +33,9 @@ struct HorizonScreen: View {
                         VStack(alignment: .leading, spacing: 10) {
                             NextEventHeadline(sun: sun)
                             timeDifference(at: place)
+                            if isLastKnown {
+                                Label("Last known position", systemImage: "location.slash").font(.footnote)
+                            }
                         }
                         .foregroundStyle(sky.skyInk)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -39,6 +47,11 @@ struct HorizonScreen: View {
                             .foregroundStyle(sky.skyInk)
                     }
                     Spacer(minLength: 24)
+                        .onGeometryChange(for: Bool.self) { [middleOfBar = proxy.safeAreaInsets.top / 2] in
+                            $0.frame(in: .global).maxY > middleOfBar
+                        } action: {
+                            isSkyBehindStatusBar = $0
+                        }
                     if let place, let sun = report.sun {
                         SunTimes(sun: sun, day: report.day, isToday: report.isToday, geometry: geometry, sky: sky)
                             .background(alignment: .top) {
@@ -57,13 +70,13 @@ struct HorizonScreen: View {
                         if report.isToday {
                             // Noon does not change each minute, as the present moment does. So SwiftUI calculates the
                             // 7 days only when the day or the Place changes.
-                            Week(place: place, noon: report.date.noon(in: report.timeZone), selectedDate: $selectedDate)
+                            Week(place: place.place, noon: report.date.noon(in: report.timeZone), selectedDate: $selectedDate)
                                 .foregroundStyle(sky.groundInk)
                                 .padding(.horizontal, Self.sideMargin)
                                 .padding(.top, 34)
                         }
                     } else {
-                        FirstStart(findPlace: findPlace)
+                        FirstStart(addPlace: showPlaces)
                             .foregroundStyle(sky.groundInk)
                             .alignmentGuide(.horizon) { $0[.top] }
                     }
@@ -77,10 +90,14 @@ struct HorizonScreen: View {
                 }
             }
             .background { sky.ground.color.ignoresSafeArea() }
+            .background {
+                if store.isOnScreen(place) { StatusBarInk(isWhite: isSkyBehindStatusBar ? sky.isSkyDark : nil) }
+            }
             // A new date starts at the top.
             .id(selectedDate)
             .safeAreaBar(edge: .bottom) {
-                if !report.isToday {
+                // VoiceOver also reads the bars of the pages next to this one, although `PlacePager` hides these pages.
+                if !report.isToday, store.isOnScreen(place) {
                     Button("Back to Today", systemImage: "arrow.uturn.backward") { selectedDate = nil }
                         .buttonStyle(.glass)
                         .controlSize(.large)
@@ -96,7 +113,7 @@ struct HorizonScreen: View {
     }
 
     /// A label, so that nobody reads the times as times of the phone.
-    @ViewBuilder private func timeDifference(at place: Place) -> some View {
+    @ViewBuilder private func timeDifference(at place: SavedPlace) -> some View {
         if report.timeDifference != 0 {
             let length = abs(report.timeDifference).hoursAndMinutesInWords
             Label {
@@ -116,19 +133,36 @@ struct HorizonScreen: View {
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
             : AnyLayout(HStackLayout(alignment: .top))
         return layout {
-            VStack(alignment: .leading, spacing: 3) {
-                title
-                    .font(.title2.weight(.semibold))
-                Text(report.day.start, format: report.isToday ? Self.date : Self.date.year())
-                    .font(.subheadline)
+            VStack(alignment: .leading, spacing: 0) {
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        title
+                            .font(.title2.weight(.semibold))
+                        if let place, place.isCurrentLocation {
+                            Image(systemName: "location.fill")
+                                .font(.subheadline)
+                                .accessibilityLabel("Current Location")
+                                // The title already says it when there is no name.
+                                .accessibilityHidden(place.place.name == nil)
+                        }
+                    }
+                    Text(report.day.start, format: report.isToday ? Self.date : Self.date.year())
+                        .font(.subheadline)
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isHeader)
+                if let place, store.places.count > 1 {
+                    PageDots(store: store, place: place, ink: sky.skyInk)
+                        .fixedSize()
+                        // The control has empty space before the first dot.
+                        .padding(.leading, -15)
+                }
             }
-            .accessibilityElement(children: .combine)
-            .accessibilityAddTraits(.isHeader)
             .frame(maxWidth: .infinity, alignment: .leading)
             HStack(spacing: 8) {
                 Button("Pick a date", systemImage: "calendar", action: pickDate)
                 if place != nil {
-                    Button("Find a place", systemImage: "magnifyingglass", action: findPlace)
+                    Button("Places", systemImage: "list.bullet", action: showPlaces)
                 }
             }
             .labelStyle(.iconOnly)

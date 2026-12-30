@@ -20,7 +20,7 @@ struct USNODay: Sendable, CustomTestStringConvertible {
         let time: Date
     }
 
-    var testDescription: String { "\(place.name) \(date)" }
+    var testDescription: String { "\(place.name ?? "") \(date)" }
     /// 12:00 on the clocks of the Place.
     let noon: Date
 
