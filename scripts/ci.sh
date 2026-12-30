@@ -8,7 +8,9 @@
 #   scripts/ci.sh
 #
 # It works from any folder, on macOS (with Xcode) and on Linux (with Swift).
-# It does not use the network. It stops with a non-zero status at the first failure.
+# Linux cannot build the app, so it runs only the package tests.
+# It does not use the network. The checks run at the same time. The script shows
+# the output of each check that fails, and stops with a non-zero status.
 
 set -euo pipefail
 
@@ -20,5 +22,39 @@ if [[ "$(uname)" == "Darwin" ]]; then
   export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
 fi
 
-echo "==> Astronomy Engine tests"
-swift test --package-path Packages/AstronomyEngine
+logs="$(mktemp -d)"
+# Also stops the checks that still run, for example after Ctrl-C.
+trap 'kill $(jobs -p) 2>/dev/null || true; rm -rf "$logs"' EXIT
+names=()
+pids=()
+
+# start <name> <command...>: runs a check in the background. Each check needs its own build folder.
+start() {
+  echo "==> Start: $1"
+  "${@:2}" >"$logs/${#names[@]}" 2>&1 &
+  names+=("$1")
+  pids+=("$!")
+}
+
+start "Astronomy Engine tests" swift test --package-path Packages/AstronomyEngine
+start "Sky Report tests" swift test --package-path Packages/SkyReports
+if [[ "$(uname)" == "Darwin" ]]; then
+  start "App build for the iOS simulator" xcodebuild build -quiet \
+    -project Yalda.xcodeproj -scheme Yalda -derivedDataPath .build/app \
+    -destination "generic/platform=iOS Simulator" ARCHS="$(uname -m)" CODE_SIGNING_ALLOWED=NO
+else
+  echo "==> SKIPPED: App build. It needs macOS with Xcode, so run this script on a Mac also."
+fi
+
+failed=0
+for i in "${!names[@]}"; do
+  if wait "${pids[$i]}"; then
+    echo "==> Passed: ${names[$i]}"
+    grep "Test run with .* passed" "$logs/$i" || true
+  else
+    failed=1
+    echo "==> FAILED: ${names[$i]}"
+    cat "$logs/$i"
+  fi
+done
+exit "$failed"

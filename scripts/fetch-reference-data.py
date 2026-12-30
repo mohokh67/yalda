@@ -160,6 +160,7 @@ def main():
         save(name, json.dumps(value, indent=1, ensure_ascii=False) + "\n")
 
     save_json("usno-days.json", usno_days(cases))
+    save_json("usno-short-days.json", usno_days(cases["shortDaysAndNights"]))
     save_json("usno-moon-phases.json", usno_moon_phases(cases))
     save_json("usno-solar-eclipses.json", usno_solar_eclipses(cases))
     save_json("sunrise-sunset-days.json", sunrise_sunset_days(cases))

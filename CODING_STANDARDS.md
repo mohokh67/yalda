@@ -18,3 +18,18 @@ Only the standards that no linter or formatter enforces.
   checksums. Mark each approved change with a comment in the source and describe it in `ORIGIN.md`.
 - **`scripts/ci.sh` is the one source of truth for checks.** The GitHub workflow only calls it.
   Pin each GitHub Action to a commit.
+  It must show each check that a system skips.
+- **The Sky Report has the rules.** A screen or a widget shows only values of a Sky Report. If it
+  must compare times or heights to know what to say, that rule goes into the Sky Report.
+- **Tests of Sun and Moon data use the Sky Report.** Do not test its internal types. Only the
+  comparison with USNO and NASA uses Astronomy Engine directly. Do not add UI tests. Check screens
+  by hand in the simulator.
+- **Do not find rise, set or Twilight times with `Astronomy_SearchRiseSetEx` or
+  `Astronomy_SearchAltitude`.** Near the poles, they miss events that are close together. Search
+  between the lowest and the highest point, as `SunCalculator` does. Test with short days and nights.
+- **The time zone of times on the screen** comes from `.environment(\.timeZone, report.timeZone)`.
+  `Text` ignores the time zone of a date format, and then shows the time of the phone.
+- **Build settings are only in `Config/*.xcconfig`**, not in the project file.
+- **User text is in `Localizable.xcstrings`**, with a comment for the translator.
+- **Text on a color that changes** is white or black, the one with more contrast. Only this pair
+  always has the 4.5:1 of WCAG AA.
