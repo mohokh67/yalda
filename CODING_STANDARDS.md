@@ -48,7 +48,7 @@ Only the standards that no linter or formatter enforces.
   `Text` ignores the time zone of a date format, and then shows the time of the phone.
 - **A period can go across midnight.** `Date.IntervalFormatStyle` then adds the dates to the times.
   Do as `PeriodText` in `EventDates.swift` does, and check a Place where Golden Hour ends after
-  midnight, such as Anchorage in June.
+  midnight, such as Anchorage in June, and one where it starts after midnight, such as Utqiagvik in July.
 - **Mark a time that is not on the day of the report**, such as "from 00:36, on the next day". It
   looks like a time of this day. The Sky Report says which periods need the mark.
 - **A test does not skip a case because of the value under test.** Decide with the reference value
@@ -85,7 +85,9 @@ Only the standards that no linter or formatter enforces.
   or "+3 min 58 s".
   In a combined element, set the label on the view. The label of a `Text` inside a `Text` is lost.
 - **Hide a shape in a combined element of a widget with `accessibilityHidden`**, such as the dot before Golden Hour.
-  VoiceOver else marks only the shape, and not the text next to it.
+  Without this, VoiceOver marks only the shape, and not the text next to it.
+- **Combine a name and its value for VoiceOver on one stack.** If a `ViewBuilder` gives two views to
+  `accessibilityElement(children: .combine)`, each view becomes an element of its own, and the value has no name.
 - **Find a saved Place by the `id` of its `SavedPlace`**, never by its name or its position in the list. Two
   Places can have the same name, and Current Location can have none.
 - **Only `CurrentLocationFinder.select()` asks for GPS permission.** Each other call works without a question.
@@ -121,4 +123,5 @@ Only the standards that no linter or formatter enforces.
   closed. After a change of the Place in the widget, iOS can show an old timeline from its cache.
 - **Do not put a flexible frame around text in a `ViewThatFits` without `fixedSize` or a layout priority.** The view then
   fits, but its text is cut off. A stack can also give a column less room than `ViewThatFits` measured, so the columns of
-  `WeekRow` have `fixedSize`. Check a widget at 148 points, the size on the smallest iPhone, with 12-hour time.
+  `WeekRow` have `fixedSize`. `ViewThatFits` ignores `minimumScaleFactor`, so one long text can make all the text small.
+  Give that text more lines and an `idealWidth`. Check a widget at 148 points, the size on the smallest iPhone, with 12-hour time.

@@ -29,7 +29,7 @@ struct MoonWidgetView: View {
     static let groundHeight: CGFloat = 44
 
     var body: some View {
-        let groundInk = hasBackground ? SkyColors.withNoSun(scheme: scheme).groundInk : .primary
+        let groundInk = SkyColors.withNoSun(scheme: scheme).inks(hasBackground: hasBackground).ground
         let moon = entry.report.moon
         Group {
             if textSize.isTooLargeForPicture {
@@ -49,7 +49,7 @@ struct MoonWidgetView: View {
                     .padding(.top, 11)
                     .padding(.bottom, 5)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .overlay(alignment: .bottom) { groundInk.opacity(0.5).frame(height: 1).offset(y: 1) }
+                    .horizonLine(groundInk)
                     NextTime(
                         name: "Next Full Moon", time: moon.nextFullMoon, alignment: .center, font: .caption2,
                         timeFont: .caption2.weight(.semibold)
@@ -76,19 +76,20 @@ struct MoonWidgetView: View {
         let moon = entry.report.moon
         return VStack(alignment: .leading, spacing: 2) {
             if let place = entry.place {
-                PlaceName(place: place, report: entry.report)
-                    .font(.caption2)
-                    // A long name must not make all the text smaller.
-                    .frame(minWidth: 0, idealWidth: 0, maxWidth: .infinity, alignment: .leading)
+                PlaceName(place: place, report: entry.report).inList
             }
             MoonPhaseName(moon: moon, alignment: .leading, font: .headline, detailsFont: .subheadline)
-            // Only as large as the room that the text does not need.
-            picture.frame(minHeight: 0, idealHeight: 0, maxHeight: .infinity)
+            // It gets the room that the text does not need.
+            picture.frame(minHeight: 20, idealHeight: 20, maxHeight: .infinity)
             NextTime(
                 name: "Next Full Moon", time: moon.nextFullMoon, alignment: .leading, font: .caption2,
                 timeFont: .caption2.weight(.semibold)
             )
-            .minimumScaleFactor(0.8)
+            // On a small iPhone, a long date with 12-hour time needs two lines. In one line, it would make all the text
+            // smaller.
+            .lineLimit(2)
+            .frame(idealWidth: 120, maxWidth: .infinity, alignment: .leading)
+            .fixedSize(horizontal: false, vertical: true)
         }
         .lineLimit(1)
     }

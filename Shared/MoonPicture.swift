@@ -128,14 +128,14 @@ struct MoonPicture: View {
     ]
 }
 
-/// A Moon that is not in the night sky.
+/// A Moon in small, on the ground or in the sky of the present moment.
 struct SmallMoonPicture: View {
     let phaseAngle: Double
     let isUpsideDown: Bool
 
     var body: some View {
         MoonPicture(phaseAngle: phaseAngle, isUpsideDown: isUpsideDown)
-            // In light mode, the ground is almost as bright as the Moon.
+            // In light mode, the ground and the sky in Daylight are almost as bright as the Moon.
             .overlay { Circle().strokeBorder(.primary.opacity(0.25), lineWidth: 0.5) }
     }
 }

@@ -17,9 +17,9 @@ public struct SkyReport: Equatable, Sendable {
     public let sun: Sun?
     public let moon: Moon
     /// The first moment when a report for that moment has a different day, Next Event, time difference, Illumination or
-    /// next Full Moon. The Moon Phase changes only with the day. The time until the Next Event and the exact height of
-    /// the Sun always change, so they do not count. `nil` when the day is not Today, because such a report has no
-    /// present moment.
+    /// next Full Moon. The Moon Phase changes only with the day. The time until the Next Event, the exact height of the
+    /// Sun and the angle of the light on the Moon always change, so they do not count. `nil` when the day is not Today,
+    /// because such a report has no present moment.
     public let outOfDateAt: Date?
     let place: Place?
     /// An event that comes up is after this moment. For Today it is the present moment, and for another

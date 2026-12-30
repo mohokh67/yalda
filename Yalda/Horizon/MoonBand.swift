@@ -29,7 +29,7 @@ struct MoonBand: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, HorizonScreen.sideMargin)
         .padding(.vertical, 28)
-        .background(LinearGradient(colors: sky.moonBand.map(\.color), startPoint: .top, endPoint: .bottom))
+        .background(sky.moonGradient)
     }
 }
 

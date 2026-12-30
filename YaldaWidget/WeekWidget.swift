@@ -71,8 +71,7 @@ struct WeekWidgetView: View {
 
     var body: some View {
         let sky = SkyColors(entry.today, scheme: scheme)
-        // Without the background, the color of the text comes from the mode of the phone.
-        let (skyInk, groundInk) = hasBackground ? (sky.skyInk, sky.groundInk) : (.primary, .primary)
+        let (skyInk, groundInk) = sky.inks(hasBackground: hasBackground)
         if let place = entry.today.place {
             VStack(spacing: 0) {
                 PlaceName(place: place, report: entry.today.report)
@@ -82,7 +81,7 @@ struct WeekWidgetView: View {
                     .padding(.horizontal, 16)
                     .frame(height: Self.skyHeight)
                     .foregroundStyle(skyInk)
-                    .overlay(alignment: .bottom) { groundInk.opacity(0.5).frame(height: 1).offset(y: 1) }
+                    .horizonLine(groundInk)
                 FittingText {
                     VStack(spacing: 0) {
                         ForEach(entry.week, id: \.day.start) {

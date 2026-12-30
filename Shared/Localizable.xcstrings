@@ -60,7 +60,7 @@
       "comment" : "In a wide or a large widget, when there is no place: a tap opens the app"
     },
     "all day" : {
-      "comment" : "In the place of the times, when a period such as Golden Hour goes on all day"
+      "comment" : "In the place of the times, when a period such as Golden Hour goes on all day. Also in a widget"
     },
     "Annular" : {
       "comment" : "The type of a Solar Eclipse: the Moon is in front of the Sun, and a ring of the Sun stays visible"
@@ -105,7 +105,7 @@
       "comment" : "The title of the periods in the evening. It is above a column, or above one period when the text is very large"
     },
     "Evening, %@" : {
-      "comment" : "VoiceOver reads this for a period in the evening. The value is a period, such as \"from 17:26 to 18:30\", or the reason why there is none"
+      "comment" : "VoiceOver reads this for a period in the evening. The value is a period, such as \"from 17:26 to 18:30\", or the reason why there is none. It is visible in a widget on a day with no Golden Hour in the morning"
     },
     "First Quarter" : {
       "comment" : "A Moon Phase: half of the Moon has light, and it becomes more. Also in a widget"
@@ -177,7 +177,7 @@
       "comment" : "The title of the periods in the morning. It is above a column, or above one period when the text is very large"
     },
     "Morning, %@" : {
-      "comment" : "VoiceOver reads this for a period in the morning. The value is a period, such as \"from 05:48 to 06:53\", or the reason why there is none"
+      "comment" : "VoiceOver reads this for a period in the morning. The value is a period, such as \"from 05:48 to 06:53\", or the reason why there is none. It is visible in a widget on a day with no Golden Hour in the evening"
     },
     "Nautical" : {
       "comment" : "The second stage of Twilight. In the list, the title above it is \"Twilight\". In the picture of the Sun, it is a label with no title"
@@ -240,10 +240,10 @@
       "comment" : "In the place of the times, when a period such as Golden Hour does not occur. In a widget, only VoiceOver reads it"
     },
     "on the day before" : {
-      "comment" : "Below the times of a period, when all of it is before midnight on the day before. VoiceOver reads it after the times"
+      "comment" : "When all of a period is before midnight on the day before: below the times, and in a widget after the times. VoiceOver reads it after the times"
     },
     "on the next day" : {
-      "comment" : "Below the times of a period, when all of it is after midnight on the next day. VoiceOver reads it after the times"
+      "comment" : "When all of a period is after midnight on the next day: below the times, and in a widget after the times. VoiceOver reads it after the times"
     },
     "One period, from morning to evening" : {
       "comment" : "Below the times of a period such as Golden Hour, when it does not stop at noon. In a widget, only VoiceOver reads it"

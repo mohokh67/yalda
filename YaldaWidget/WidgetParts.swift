@@ -27,6 +27,13 @@ struct PlaceName: View {
         .lineLimit(1)
         .accessibilityElement(children: .combine)
     }
+
+    /// In a `FittingText`.
+    var inList: some View {
+        font(.caption2)
+            // A long name must not make all the text smaller.
+            .frame(minWidth: 0, idealWidth: 0, maxWidth: .infinity, alignment: .leading)
+    }
 }
 
 /// Text as large as the user wants, but all values must be visible.
@@ -126,9 +133,20 @@ extension SkyColors {
         if !isDarkMode, isSkyDark { self.init(altitude: min(altitude, -5.5), scheme: scheme) }
     }
 
-    var moonGradient: LinearGradient {
-        LinearGradient(colors: moonBand.map(\.color), startPoint: .top, endPoint: .bottom)
+    /// The colors of the text. Without the background, they come from the mode of the phone.
+    func inks(hasBackground: Bool) -> (sky: Color, ground: Color) {
+        hasBackground ? (skyInk, groundInk) : (.primary, .primary)
     }
+}
+
+extension View {
+    /// The line between the sky and the ground, directly below this view.
+    func horizonLine(_ ink: Color) -> some View {
+        overlay(alignment: .bottom) { ink.opacity(0.5).frame(height: 1).offset(y: 1) }
+    }
+
+    /// VoiceOver reads the Moon last, as in the app.
+    func readAfterSun() -> some View { accessibilitySortPriority(-1) }
 }
 
 extension DynamicTypeSize {

@@ -26,8 +26,7 @@ import Testing
     func atTheFullMoon(usno: MoonPhaseMoment) throws {
         let fullMoon = try usno.time(offset: 0)
         let outOfDateAt = try #require(report(for: nil, at: fullMoon - 120).outOfDateAt)
-        // USNO gives full minutes too.
-        #expect(abs(outOfDateAt.timeIntervalSince(fullMoon)) <= 60)
+        #expect(abs(outOfDateAt.timeIntervalSince(fullMoon)) <= fullMoonLimit)
     }
 
     /// The report of a different day always stays the same.
@@ -83,8 +82,8 @@ import Testing
         let (usno, nextDay) = (try USNODay.at(place, date), try USNODay.at(place, nextDate))
         for place in [usno.place, nil] {
             let percents = reports(for: place, from: usno.noon, through: nextDay.noon).map(\.report.moon.illumination)
-            #expect(try abs(#require(percents.first) - usno.illumination) <= 1)
-            #expect(try abs(#require(percents.last) - nextDay.illumination) <= 1)
+            #expect(try abs(#require(percents.first) - usno.illumination) <= illuminationLimit)
+            #expect(try abs(#require(percents.last) - nextDay.illumination) <= illuminationLimit)
             #expect(zip(percents, percents.dropFirst()).allSatisfy { abs($0 - $1) <= 1 })
         }
     }
@@ -102,8 +101,10 @@ import Testing
                 illumination: report.moon.illumination, nextFullMoon: report.moon.nextFullMoon
             )
         }
-        let moments = reports(for: place, from: start, through: start + 7 * 24 * 3600).map(\.moment)
-        #expect(moments.count > 7)
+        let end = start + 7 * 24 * 3600
+        let moments = reports(for: place, from: start, through: end).map(\.moment)
+        // Each midnight is one of them, so the last one is on the last day.
+        #expect(try #require(moments.last) > end - 24 * 3600)
         for (moment, next) in zip(moments, moments.dropFirst()) {
             #expect(shown(at: next - 1) == shown(at: moment))
             #expect(shown(at: next) != shown(at: moment))

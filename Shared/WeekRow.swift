@@ -25,7 +25,7 @@ struct WeekRow: View {
             cell(\.shortDayName, rows, weight: report.isToday ? .bold : .regular).fontWeight(.bold)
             if let sun = report.sun {
                 if !hasBar, let text = sun.allDayText {
-                    Text(text).frame(maxWidth: .infinity)
+                    Text(text).fixedSize().frame(maxWidth: .infinity)
                 } else {
                     cell(\.sunriseText, rows).fontWeight(.medium)
                     if hasBar {
@@ -37,10 +37,11 @@ struct WeekRow: View {
                                 .opacity(sun.allDayText == nil ? 1 : 0)
                                 .overlay { sun.allDayText.map { Text($0).fixedSize() } }
                                 .font(.caption)
+                                // With 12-hour time, the column can be too narrow on the smallest iPhone.
                                 .minimumScaleFactor(0.8)
                         }
                     } else {
-                        Text(sun.daylight.narrowHoursAndMinutes).frame(maxWidth: .infinity)
+                        Text(sun.daylight.narrowHoursAndMinutes).fixedSize().frame(maxWidth: .infinity)
                     }
                     cell(\.sunsetText, rows).fontWeight(.medium)
                 }
