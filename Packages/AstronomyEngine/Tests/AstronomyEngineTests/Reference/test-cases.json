@@ -28,6 +28,22 @@
       { "date": "2027-05-26", "reason": "Midnight Sun" }
     ]
   },
+  "nextEvents": {
+    "London": [
+      { "date": "2026-06-22", "reason": "The day after 2026-06-21, for the Sunrise of the next day" }
+    ],
+    "Tromsø": [
+      { "date": "2026-05-16", "reason": "A Sunrise and no Sunset" },
+      { "date": "2026-05-17", "reason": "Sunset 2 minutes after midnight" },
+      { "date": "2026-05-18", "reason": "The last Sunrise before the Midnight Sun" },
+      { "date": "2026-07-25", "reason": "The last day of the Midnight Sun" },
+      { "date": "2026-07-26", "reason": "The first Sunset after the Midnight Sun" },
+      { "date": "2026-07-27", "reason": "Two Sunsets, at 00:13 and 23:59" },
+      { "date": "2026-11-27", "reason": "The last Sunset before the Polar Night" },
+      { "date": "2027-01-14", "reason": "The last day of the Polar Night" },
+      { "date": "2027-01-15", "reason": "The first Sunrise after the Polar Night" }
+    ]
+  },
   "moonPhaseYear": 2026,
   "solarEclipseYears": [2017, 2026]
 }
