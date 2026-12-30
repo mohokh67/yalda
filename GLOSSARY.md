@@ -78,7 +78,7 @@ The moment when the top edge of the Moon appears above the horizon. Some days ha
 The moment when the top edge of the Moon goes below the horizon. Some days have no Moonset.
 
 **Moon Phase**:
-The named shape of the lit part of the Moon, such as Waning Gibbous.
+The named shape of the lit part of the Moon, such as Waning Gibbous. New Moon, First Quarter, Full Moon and Last Quarter are moments. A day has one of these four names only when that moment is on the day.
 
 **Illumination**:
 The percentage of the visible face of the Moon that is lit.

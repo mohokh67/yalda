@@ -129,11 +129,17 @@ import Testing
     func isTheFirstOneAfterThePresentMoment(place: String) throws {
         let place = try TestCases.place(named: place)
         let (first, second) = (try Self.fullMoon("2026-05-01"), try Self.fullMoon("2026-05-31"))
-        let next = report(for: place, at: first - 120).moon.nextFullMoon
-        #expect(abs(next.timeIntervalSince(first)) <= 60)
-        // As for the Next Event, it is over at the start of its own minute.
-        #expect(report(for: place, at: next - 1).moon.nextFullMoon == next)
-        #expect(abs(report(for: place, at: next).moon.nextFullMoon.timeIntervalSince(second)) <= 60)
+        for (now, fullMoon) in [(first - 120, first), (first + 120, second)] {
+            #expect(abs(report(for: place, at: now).moon.nextFullMoon.timeIntervalSince(fullMoon)) <= 60)
+        }
+    }
+
+    /// As for the Next Event.
+    @Test(arguments: fullMoons)
+    func isOverAtTheStartOfItsOwnMinute(usno: MoonPhaseMoment) throws {
+        let fullMoon = report(for: nil, at: try usno.time(offset: 0) - 3600).moon.nextFullMoon
+        #expect(report(for: nil, at: fullMoon - 1).moon.nextFullMoon == fullMoon)
+        #expect(report(for: nil, at: fullMoon).moon.nextFullMoon > fullMoon + 29 * 24 * 3600)
     }
 
     /// The present moment has no meaning for that day.
@@ -160,6 +166,33 @@ import Testing
         let (moonrise, moonset) = times(of: try moonriseAndMoonset(on: usno))
         #expect(isClose(moonrise, usno.moonrises.first))
         #expect(isClose(moonset, usno.moonsets.last))
+    }
+
+    @Test(arguments: USNODay.all)
+    func areFullMinutes(usno: USNODay) throws {
+        let times: [Date] = switch try moonriseAndMoonset(on: usno) {
+        case .risesOrSets(let moonrise, let moonset):
+            [moonrise, moonset].map { event in
+                switch event {
+                case .onThisDay(let time), .notOnThisDay(next: let time): time
+                }
+            }
+        case .staysUp(let next), .staysDown(let next): [next]
+        }
+        for time in times { #expect(time.timeIntervalSince1970.truncatingRemainder(dividingBy: 60) == 0) }
+    }
+
+    /// The Moon is up for only 29 minutes. With these clocks, the day starts a few minutes before that.
+    @Test(arguments: 1...5)
+    func canBeAtTheStartOfTheDay(minutesAfterMidnight: Int) throws {
+        let usno = try USNODay.at("Longyearbyen", "2027-02-07")
+        let moonrise = try #require(usno.moonrises.first)
+        let minuteOfTheDay = Int(moonrise.timeIntervalSince1970 / 60) % (24 * 60)
+        let clocks = try #require(TimeZone(secondsFromGMT: (minutesAfterMidnight - minuteOfTheDay) * 60))
+        let report = report(for: usno.place.with(timeZone: clocks), at: moonrise)
+        let times = times(of: try #require(report.moon.riseAndSet))
+        #expect(isClose(times.moonrise, moonrise))
+        #expect(isClose(times.moonset, usno.moonsets.first))
     }
 
     @Test(arguments: [("London", "2026-04-05", "2026-04-06"), ("Sydney", "2026-06-08", "2026-06-09")])

@@ -33,4 +33,5 @@ USNO rounds most times to the minute, which explains up to 30 s. The unmodified 
 
 - Astronomy Engine has no `Package.swift` at its root, so the project must contain its C source in a local Swift package.
 - Our copy of the library has one changed constant. Apply the change again at each update of the library. `ORIGIN.md` in the package describes it.
+- The Moon Phase times of the library are about 40 s late, because it does not include the aberration of the Sun. The Sky Report corrects them. The largest difference from USNO is then 35 s.
 - With the backup plan, version 1 has no eclipse data, because eclipses need a different source.

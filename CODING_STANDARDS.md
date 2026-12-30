@@ -28,7 +28,11 @@ Only the standards that no linter or formatter enforces.
   by hand in the simulator.
 - **Do not find rise, set or Twilight times with `Astronomy_SearchRiseSetEx` or
   `Astronomy_SearchAltitude`.** Near the poles, they miss events that are close together. Search
-  between the lowest and the highest point, as `SunCalculator` does. Test with short days and nights.
+  between the lowest and the highest point, as `BodyCalculator` does. For the Moon, these points are
+  not the moments when it is exactly north or south: in Tromsø they are up to 15 minutes apart. Test
+  with short days and nights, and with days that start close to an event.
+- **Get the times of Moon Phases from `MoonPhases`.** The times of `Astronomy_SearchMoonPhase` are
+  about 40 s late, because it does not include the aberration of the Sun.
 - **The time zone of times on the screen** comes from `.environment(\.timeZone, report.timeZone)`.
   `Text` ignores the time zone of a date format, and then shows the time of the phone.
 - **A period can go across midnight.** `Date.IntervalFormatStyle` then adds the dates to the times.
@@ -46,5 +50,6 @@ Only the standards that no linter or formatter enforces.
   Check steps of 0.01°, because the lowest contrast is between two rows of the color table.
 - **Count days from noon to noon.** In some time zones, for example in Santiago, a day can start at
   01:00. A difference between two midnights is then one day too small.
-- **Give VoiceOver full words** for a short unit or a sign, such as "3 h 50 min" or "+3 min 58 s".
+- **Give VoiceOver full words** for a short unit, name or sign, such as "3 h 50 min", "Thu 31 Dec"
+  or "+3 min 58 s".
   In a combined element, set the label on the view. The label of a `Text` inside a `Text` is lost.
