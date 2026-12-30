@@ -4,11 +4,15 @@ import Foundation
 public struct SkyReport: Equatable, Sendable {
     /// The time zone of the Place, or of the phone when there is no Place. Show all times in it.
     public let timeZone: TimeZone
-    /// How far the clocks at the Place are ahead of the phone at the present moment, in seconds. It is
-    /// negative when they are behind, and 0 when they show the same time.
+    /// How far the clocks at the Place are ahead of the phone, in seconds, but only full minutes. It is
+    /// negative when they are behind, and 0 when they show the same time. It is the difference at the
+    /// present moment, or at noon when the day is not Today: Tokyo is 9 hours ahead of London in December,
+    /// and 8 hours in June.
     public let timeDifference: TimeInterval
     /// From midnight to midnight in `timeZone`. It is not always 24 hours long.
     public let day: DateInterval
+    /// Whether the present moment is on this day.
+    public let isToday: Bool
     /// `nil` when there is no Place.
     public let sun: Sun?
     public let moon: Moon
@@ -24,8 +28,11 @@ public struct SkyReport: Equatable, Sendable {
         public let sunset: Date?
         /// A Polar Night or a day with Midnight Sun. `nil` on a day with a Sunrise or a Sunset, also if it has only one of them.
         public let allDay: AllDay?
+        /// The parts of this day when the Sun is up, in time order. Midnight can divide a Daylight, so in the
+        /// far north there can be two of them. There is none on a Polar Night, and one on a day with Midnight Sun.
+        public let timesAboveHorizon: [DateInterval]
         /// How long the Sun is up on this day, in seconds. 0 on a Polar Night, the full day on a day with Midnight Sun.
-        public let daylight: TimeInterval
+        public var daylight: TimeInterval { timesAboveHorizon.duration }
         /// `daylight` minus the Daylight of the day before, in full seconds. Close to a Solstice, it is
         /// only some seconds, so it comes from times that are not rounded to the minute.
         public let daylightChange: TimeInterval
@@ -46,8 +53,11 @@ public struct SkyReport: Equatable, Sendable {
         public let astronomicalTwilight: LightPeriods
         /// More than 18° below the horizon. In summer, there are nights when the sky does not get fully dark.
         public let fullDarkness: LightPeriods
-        /// Where the Sun is at the present moment. It gives the color of the sky.
-        public let now: SunPosition
+        /// Where the Sun is at the present moment. `nil` when the day is not Today.
+        public let now: SunPosition?
+        /// The height of the Sun that gives the color of the sky, in degrees: the one at the present moment, or
+        /// at noon when the day is not Today.
+        public let skyAltitude: Double
         /// Where the Sun is during the day, from midnight to midnight, in steps of about 10 minutes.
         public let path: [SunPosition]
     }
@@ -129,21 +139,27 @@ public struct SkyReport: Equatable, Sendable {
     public init(place: Place?, day: Date, now: Date, phoneTimeZone: TimeZone) {
         self.place = place
         timeZone = place?.timeZone ?? phoneTimeZone
-        timeDifference = TimeInterval(timeZone.secondsFromGMT(for: now) - phoneTimeZone.secondsFromGMT(for: now))
         let calendar = Calendar(gregorianIn: timeZone)
         let day = calendar.day(of: day)
         self.day = day
-        let isToday = day.start <= now && now < day.end
+        isToday = day.start <= now && now < day.end
         start = isToday ? now : day.start - 1
+        let now = isToday ? now : nil
+        let moment = now ?? calendar.noon(of: day.start)
+        let secondsAhead = timeZone.secondsFromGMT(for: moment) - phoneTimeZone.secondsFromGMT(for: moment)
+        timeDifference = (Double(secondsAhead) / 60).rounded() * 60
         sun = place.map {
-            Sun(calculator: SunCalculator(place: $0), calendar: calendar, day: day, now: now, isToday: isToday)
+            Sun(calculator: SunCalculator(place: $0), calendar: calendar, day: day, now: now, moment: moment)
         }
-        moon = Moon(place: place, calendar: calendar, day: day, now: now, isToday: isToday, start: start)
+        moon = Moon(place: place, calendar: calendar, day: day, moment: moment, start: start)
     }
 }
 
 private extension SkyReport.Sun {
-    init(calculator: SunCalculator, calendar: Calendar, day: DateInterval, now: Date, isToday: Bool) {
+    /// - Parameters:
+    ///   - now: `nil` when the day is not Today.
+    ///   - moment: The moment that the pictures show.
+    init(calculator: SunCalculator, calendar: Calendar, day: DateInterval, now: Date?, moment: Date) {
         let dayBefore = calendar.day(of: day.start - 1)
         // All events of the two days, and the first one after them.
         var exactEvents: [HorizonCrossing] = []
@@ -169,10 +185,11 @@ private extension SkyReport.Sun {
             allDay = nil
         }
 
-        daylight = events.daylight(in: day)
-        daylightChange = (exactEvents.daylight(in: day) - exactEvents.daylight(in: dayBefore)).rounded()
+        timesAboveHorizon = events.timesAboveHorizon(in: day)
+        let (daylight, daylightBefore) = (exactEvents.timesAboveHorizon(in: day), exactEvents.timesAboveHorizon(in: dayBefore))
+        daylightChange = (daylight.duration - daylightBefore.duration).rounded()
 
-        if isToday, let event = events.first(where: { $0.time > now }) {
+        if let now, let event = events.first(where: { $0.time > now }) {
             nextEvent = SkyReport.NextEvent(
                 kind: event.isRise ? .sunrise : .sunset,
                 time: event.time,
@@ -201,7 +218,9 @@ private extension SkyReport.Sun {
         astronomicalTwilight = periods(Depth.astronomical..<Depth.nautical)
         fullDarkness = periods(-90..<Depth.astronomical)
 
-        self.now = calculator.position(at: now)
+        let position = calculator.position(at: moment)
+        self.now = now == nil ? nil : position
+        skyAltitude = position.altitude
         let steps = 144
         path = (0...steps).map { calculator.position(at: day.start + day.duration * Double($0) / Double(steps)) }
     }
@@ -246,16 +265,21 @@ private extension SkyReport.LightPeriods {
 
 private extension [HorizonCrossing] {
     /// The list must have all events of the day, and the first one after it.
-    func daylight(in day: DateInterval) -> TimeInterval {
+    func timesAboveHorizon(in day: DateInterval) -> [DateInterval] {
         // The Sun is up before each Sunset. Midnight can divide that time, and only the part in this day counts.
-        var (daylight, start) = (0.0, day.start)
+        var (times, start) = ([DateInterval](), day.start)
         for event in self where event.time >= day.start {
             let end = Swift.min(event.time, day.end)
-            if !event.isRise { daylight += end.timeIntervalSince(start) }
+            if !event.isRise, start < end { times.append(DateInterval(start: start, end: end)) }
             start = end
         }
-        return daylight
+        return times
     }
+}
+
+private extension [DateInterval] {
+    /// Of all parts together, in seconds.
+    var duration: TimeInterval { map(\.duration).reduce(0, +) }
 }
 
 extension Calendar {
@@ -269,11 +293,14 @@ extension Calendar {
         dateInterval(of: .day, for: date)!
     }
 
-    /// The last 30 seconds of the day stay in the day, because 00:00 looks like its start.
+    /// The nearest full minute on the clock. Old clocks can have a difference from UTC with a part of a
+    /// minute, such as 9 minutes and 21 seconds in Paris in 1900.
     func nearestMinute(to date: Date) -> Date {
-        let day = day(of: date)
-        let minutes = (date.timeIntervalSince(day.start) / 60).rounded()
-        return day.start + min(minutes * 60, day.duration - 60)
+        let secondsAhead = Double(timeZone.secondsFromGMT(for: date))
+        let minutes = ((date.timeIntervalSinceReferenceDate + secondsAhead) / 60).rounded()
+        let minute = Date(timeIntervalSinceReferenceDate: minutes * 60 - secondsAhead)
+        // The last 30 seconds of the day stay in the day, because 00:00 looks like its start.
+        return minute == day(of: date).end ? minute - 60 : minute
     }
 
     func noon(of date: Date) -> Date {

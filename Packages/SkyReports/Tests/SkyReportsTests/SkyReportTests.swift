@@ -278,6 +278,17 @@ import Testing
         }
     }
 
+    /// Midnight can divide a Daylight, so a day can have two parts. USNO has the same number of parts.
+    @Test(arguments: USNODay.all)
+    func hasThePartsOfTheDayWhenTheSunIsUp(usno: USNODay) throws {
+        let sun = try #require(report(for: usno.place, at: usno.noon).sun)
+        #expect(sun.timesAboveHorizon.count == usno.timesAboveHorizon.count)
+        for (time, saved) in zip(sun.timesAboveHorizon, usno.timesAboveHorizon) {
+            #expect(isClose(time.start, saved.start) && isClose(time.end, saved.end))
+        }
+        #expect(sun.timesAboveHorizon.map(\.duration).reduce(0, +) == sun.daylight)
+    }
+
     @Test(arguments: [("2026-12-21", 0.0), ("2026-06-21", 24)])
     func isNothingOnAPolarNightAndTheFullDayOnAMidnightSunDay(date: String, hours: Double) throws {
         let tromsø = try USNODay.at("Tromsø", date)
@@ -477,9 +488,9 @@ import Testing
     @Test(arguments: USNODay.all)
     func theSunIs6DegreesBelowTheHorizonWhenCivilTwilightBegins(usno: USNODay) throws {
         guard let now = usno.civilTwilightBegins.first else { return }
-        let sun = try #require(report(for: usno.place, at: now).sun)
-        #expect(sun.now.time == now)
-        #expect(abs(sun.now.altitude - -6) <= 0.25)
+        let position = try #require(report(for: usno.place, at: now).sun?.now)
+        #expect(position.time == now)
+        #expect(abs(position.altitude - -6) <= 0.25)
     }
 
     @Test(arguments: USNODay.all)
@@ -519,6 +530,12 @@ func instant(_ text: String) throws -> Date {
 
 /// The limit of issue #1 for times, in seconds.
 let timeLimit = 120.0
+
+/// Whether the clocks in this time zone show a full minute. Old clocks can have a difference from UTC
+/// with a part of a minute.
+func isFullMinute(_ time: Date, in timeZone: TimeZone) -> Bool {
+    (time.timeIntervalSince1970 + Double(timeZone.secondsFromGMT(for: time))).truncatingRemainder(dividingBy: 60) == 0
+}
 
 /// A missing event agrees only with a missing event.
 func isClose(_ time: Date?, _ reference: Date?) -> Bool {

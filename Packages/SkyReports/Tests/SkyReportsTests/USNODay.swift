@@ -46,18 +46,24 @@ struct USNODay: Sendable, CustomTestStringConvertible {
     let isMoonAlwaysUp, isMoonAlwaysDown: Bool
     /// The percentage of the Moon that is lit at noon.
     let illumination: Int
-    /// USNO names the Moon Phase from the Moon at noon. It gives a New Moon, a First Quarter, a Full Moon
-    /// or a Last Quarter with its date. If it is on this day, this day has its name.
+    /// USNO gives the nearest New Moon, First Quarter, Full Moon or Last Quarter with its time. If it is on
+    /// this day, this day has its name. USNO also gives the name Full Moon or New Moon to a day near this
+    /// moment, when the Illumination at noon is 100% or 0%. In `GLOSSARY.md`, that day has the name before or
+    /// after the moment.
     let phase: SkyReport.Moon.Phase
+    /// The Full Moon that is nearer than each other moment of this type. `nil` when a different one is nearer.
+    let nearestFullMoon: Date?
 
-    /// How long the Sun is up between the first and the last minute of the day, in seconds.
-    let daylight: TimeInterval
+    /// The parts of the day when the Sun is up, in time order.
+    let timesAboveHorizon: [DateInterval]
+    /// In seconds.
+    var daylight: TimeInterval { timesAboveHorizon.map(\.duration).reduce(0, +) }
 
     static let all: [USNODay] = {
         do {
             let days = try [
                 "usno-days.json", "usno-short-days.json", "usno-next-events.json", "usno-moon-days.json",
-                "usno-lunar-eclipse-days.json",
+                "usno-lunar-eclipse-days.json", "usno-week-days.json", "usno-first-and-last-years.json",
             ].flatMap { try read($0, as: [Saved].self) }
             return try days.map { try USNODay($0, place: TestCases.place(named: $0.place)) }
         } catch {
@@ -93,20 +99,36 @@ struct USNODay: Sendable, CustomTestStringConvertible {
         let moment = try data.closestphase.time(offset: data.tz)
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = place.timeZone
-        phase = try #require(phasesByUSNOName[calendar.isDate(moment, inSameDayAs: noon) ? data.closestphase.phase : data.curphase])
+        let (nearest, name) = (
+            try #require(phasesByUSNOName[data.closestphase.phase]), try #require(phasesByUSNOName[data.curphase])
+        )
+        nearestFullMoon = nearest == .fullMoon ? moment : nil
+        phase = if calendar.isDate(moment, inSameDayAs: noon) {
+            nearest
+        } else if name == nearest {
+            switch (nearest, moment < noon) {
+            case (.newMoon, false): .waningCrescent
+            case (.newMoon, true): .waxingCrescent
+            case (.fullMoon, false): .waxingGibbous
+            case (.fullMoon, true): .waningGibbous
+            default: throw CocoaError(.formatting)
+            }
+        } else {
+            name
+        }
 
         // The Sun is up before each Sunset, and after a Sunrise that is the last event of the day.
         let horizonEvents = self.events.filter { ["Rise", "Set"].contains($0.name) }
         var isUp = horizonEvents.first?.name == "Set"
             || data.sundata.contains { $0.phen == "Object continuously above the Horizon" }
         let midnight = try instant("00:00")
-        var (daylight, start) = (0.0, midnight)
+        var (times, start) = ([DateInterval](), midnight)
         for event in horizonEvents {
-            if isUp { daylight += event.time.timeIntervalSince(start) }
+            if isUp { times.append(DateInterval(start: start, end: event.time)) }
             (isUp, start) = (event.name == "Rise", event.time)
         }
-        if isUp { daylight += (midnight + 24 * 3600).timeIntervalSince(start) }
-        self.daylight = daylight
+        if isUp { times.append(DateInterval(start: start, end: midnight + 24 * 3600)) }
+        timesAboveHorizon = times
     }
 
     static func instant(_ date: String, _ clock: String, offset: Double) throws -> Date {
@@ -192,13 +214,14 @@ struct TestCases: Decodable {
     private let shortDaysAndNights: Group
     private let lightPeriods: Group
     private let solarEclipses: Group
+    private let firstAndLastYears: Group
 
     private static let saved = Result { try read("test-cases.json", as: TestCases.self) }
 
     static func place(named name: String) throws -> SkyReports.Place {
         let cases = try saved.get()
         let places = cases.places
-            + [cases.shortDaysAndNights, cases.lightPeriods, cases.solarEclipses].flatMap(\.places)
+            + [cases.shortDaysAndNights, cases.lightPeriods, cases.solarEclipses, cases.firstAndLastYears].flatMap(\.places)
         let place = try #require(places.first { $0.name == name })
         return SkyReports.Place(
             name: place.name, latitude: place.latitude, longitude: place.longitude,
