@@ -1,0 +1,51 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%lld h %lld min" : {
+      "comment" : "The length of Daylight in hours and minutes"
+    },
+    "Add a place" : {
+      "comment" : "A button, and the title of the search screen"
+    },
+    "Add a place to see its Sunrise, Sunset and Daylight." : {
+      "comment" : "At the first start, above the button"
+    },
+    "City, postcode or address" : {
+      "comment" : "The hint in the search field"
+    },
+    "Daylight" : {
+      "comment" : "The length of time from Sunrise to Sunset"
+    },
+    "Find a place" : {
+      "comment" : "VoiceOver reads this for the button with the magnifying glass"
+    },
+    "None today" : {
+      "comment" : "In the place of the time, on a day with no Sunrise or no Sunset"
+    },
+    "Search isn't available" : {
+      "comment" : "There is no internet, or the search service does not answer"
+    },
+    "Sunrise" : {
+      "comment" : "The name of the event, above its time"
+    },
+    "Sunset" : {
+      "comment" : "The name of the event, above its time"
+    },
+    "This place isn't available now" : {
+      "comment" : "The title of an alert, after the user selects a place in the list"
+    },
+    "Try again" : {
+      "comment" : "A button that repeats the search"
+    },
+    "Where is your horizon?" : {
+      "comment" : "The title at the first start. It asks the user for a place"
+    },
+    "Yalda can't get its position and time zone. Check your internet connection, then try again." : {
+      "comment" : "The text of an alert. \"Its\" is the place that the user selected"
+    },
+    "Yalda needs the internet to find a place. Check your connection, then try again." : {
+      "comment" : "Below \"Search isn't available\""
+    }
+  },
+  "version" : "1.0"
+}
