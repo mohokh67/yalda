@@ -32,4 +32,9 @@ Only the standards that no linter or formatter enforces.
 - **Build settings are only in `Config/*.xcconfig`**, not in the project file.
 - **User text is in `Localizable.xcstrings`**, with a comment for the translator.
 - **Text on a color that changes** is white or black, the one with more contrast. Only this pair
-  always has the 4.5:1 of WCAG AA.
+  always has the 4.5:1 of WCAG AA. For text on a gradient, compare with the colors at both ends of
+  the text, and select the colors so that one of the two fits both ends for each height of the Sun.
+- **Count days from noon to noon.** In some time zones, for example in Santiago, a day can start at
+  01:00. A difference between two midnights is then one day too small.
+- **Give VoiceOver full words** for a short unit or a sign, such as "3 h 50 min" or "+3 min 58 s".
+  In a combined element, set the label on the view. The label of a `Text` inside a `Text` is lost.
