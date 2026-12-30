@@ -10,9 +10,11 @@ import Testing
 
         let before = report(for: tokyo.place, at: midnight - 1)
         #expect(before.day.end == midnight)
+        #expect(before.sun?.nextEvent?.daysFromToday == 1)
 
         let after = report(for: tokyo.place, at: midnight)
         #expect(after.day.start == midnight)
+        #expect(after.sun?.nextEvent?.daysFromToday == 0)
         #expect(isClose(after.sun?.sunrise, tokyo.sunrise))
     }
 
@@ -71,7 +73,8 @@ import Testing
 }
 
 /// `USNODay.all` has London, Tokyo, Sydney and Tromsø, on both Solstices, on an equinox and on
-/// the days when the clocks change. It also has Inuvik, on days with a very short Daylight or night.
+/// the days when the clocks change. It also has Inuvik, on days with a very short Daylight or night,
+/// and Tromsø, on the first and last days of the Polar Night and the Midnight Sun.
 @Suite struct SunriseAndSunsetTests {
     @Test(arguments: USNODay.all)
     func agreeWithUSNO(usno: USNODay) throws {
@@ -295,16 +298,19 @@ import Testing
     }
 }
 
-/// `SavedDaylight.all` has the same Places and days as `USNODay.all`, but to the second and without Inuvik.
+/// `SavedDaylight.all` has London, Tokyo, Sydney and Tromsø on the days of `usno-days.json`, to the second.
 @Suite struct DaylightChangeTests {
     @Test(arguments: SavedDaylight.all)
     func isTheDifferenceFromTheDayBefore(saved: SavedDaylight) throws {
         let usno = try USNODay.at(saved.place, saved.date)
         let sun = try #require(report(for: usno.place, at: usno.noon).sun)
-        // The source gives full seconds for each of the two days.
-        #expect(abs(sun.daylightChange - saved.change) <= 2)
+        #expect(abs(sun.daylightChange - saved.change) <= changeLimit)
         #expect(sun.daylightChange == sun.daylightChange.rounded())
     }
+
+    /// In seconds. It is only the rounding: the source gives full seconds for each of the two days, and
+    /// the Sky Report rounds the change. The project owner set no limit for Daylight Change.
+    private let changeLimit = 2.0
 }
 
 @Suite struct SunPositionTests {

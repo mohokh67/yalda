@@ -35,7 +35,7 @@ struct SunCalculator {
 
     /// The top edge of the Sun is 16′ above its center, and near the horizon the air lifts the Sun
     /// by 34′. USNO uses the same values.
-    func isUp(at date: Date) -> Bool {
+    private func isUp(at date: Date) -> Bool {
         altitude(at: date) >= -50.0 / 60
     }
 

@@ -82,12 +82,13 @@ private extension SkyReport.Sun {
     init(calculator: SunCalculator, calendar: Calendar, day: DateInterval, now: Date) {
         let dayBefore = calendar.day(of: day.start - 1)
         // All events of the two days, and the first one after them.
-        var crossings: [HorizonCrossing] = []
+        var exactEvents: [HorizonCrossing] = []
         for crossing in calculator.horizonCrossings(from: dayBefore.start) {
-            crossings.append(crossing)
+            exactEvents.append(crossing)
             if crossing.time >= day.end { break }
         }
-        let events = crossings.map {
+        // In full minutes, as the user sees them.
+        let events = exactEvents.map {
             HorizonCrossing(kind: $0.kind, time: calendar.day(of: $0.time).nearestMinute(to: $0.time))
         }
 
@@ -106,7 +107,7 @@ private extension SkyReport.Sun {
         }
 
         daylight = events.daylight(in: day)
-        daylightChange = (crossings.daylight(in: day) - crossings.daylight(in: dayBefore)).rounded()
+        daylightChange = (exactEvents.daylight(in: day) - exactEvents.daylight(in: dayBefore)).rounded()
 
         let isToday = day.start <= now && now < day.end
         if isToday, let event = events.first(where: { $0.time > now }) {

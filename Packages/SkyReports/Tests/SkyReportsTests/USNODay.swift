@@ -111,10 +111,13 @@ struct SavedDaylight: Sendable, CustomTestStringConvertible {
     static let all: [SavedDaylight] = {
         do {
             return try read("sunrise-sunset-daylight.json", as: [SavedSeconds].self).flatMap { saved in
-                let days = saved.seconds.sorted { $0.key < $1.key }
-                // The file has pairs: the day before, and the day.
-                return stride(from: 0, to: days.count, by: 2).map {
-                    SavedDaylight(place: saved.place, date: days[$0 + 1].key, change: days[$0 + 1].value - days[$0].value)
+                try saved.seconds.sorted { $0.key < $1.key }.compactMap { date, seconds in
+                    let day = Date.ISO8601FormatStyle().year().month().day()
+                    let dayBefore = try day.parse(date) - 24 * 3600
+                    // The file also has the day before each test day, and that one has no day before it.
+                    return saved.seconds[dayBefore.formatted(day)].map {
+                        SavedDaylight(place: saved.place, date: date, change: seconds - $0)
+                    }
                 }
             }
         } catch {
