@@ -87,7 +87,7 @@ private struct BelowArc: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .padding(.horizontal, 22)
+            .padding(.horizontal, HorizonScreen.sideMargin)
             .padding(.top, geometry.height + 16)
             .foregroundStyle(sky.groundInk)
     }

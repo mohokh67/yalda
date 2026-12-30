@@ -30,7 +30,7 @@ final class PlaceSearch: NSObject {
         completer.queryFragment = text
         if text.isEmpty {
             status = .idle
-        } else if case .found = status {
+        } else if case .found(let suggestions) = status, !suggestions.isEmpty {
             // Keep the old suggestions until the new ones come, so that the list does not flicker.
         } else {
             status = .searching

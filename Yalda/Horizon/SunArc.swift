@@ -37,7 +37,7 @@ struct SunArc: View {
             let points = sun.path.map { point(for: $0, width: proxy.size.width) }
             let arc = Path { $0.addLines(points) }
             arc.stroke(
-                isDarkMode ? .black.opacity(0.45) : RGB.almostBlack.color.opacity(0.3),
+                .black.opacity(isDarkMode ? 0.45 : 0.3),
                 style: StrokeStyle(lineWidth: 7.5, lineJoin: .round)
             )
             arc.stroke(light, style: StrokeStyle(lineWidth: 5, lineJoin: .round))

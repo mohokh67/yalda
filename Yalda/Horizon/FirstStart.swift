@@ -19,7 +19,7 @@ struct FirstStart: View {
                     .background(RGB(0xFFC94A).color, in: .capsule)
             }
         }
-        .padding(.horizontal, 22)
+        .padding(.horizontal, HorizonScreen.sideMargin)
         .padding(.top, 26)
     }
 }

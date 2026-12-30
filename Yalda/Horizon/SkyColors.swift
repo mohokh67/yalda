@@ -34,10 +34,10 @@ struct SkyColors {
     var horizonInk: Color { Self.ink(isWhite: middle.mixed(with: horizon, by: 0.85).needsWhiteInk) }
     var groundInk: Color { Self.ink(isWhite: isDarkMode) }
 
-    private static func ink(isWhite: Bool) -> Color { (isWhite ? RGB.white : .almostBlack).color }
+    private static func ink(isWhite: Bool) -> Color { isWhite ? .white : .black }
 
     /// The columns are zenith, middle, horizon and ground. The rows are close together where the
-    /// text color changes between white and dark, so that the text is always readable.
+    /// text color changes between white and black, so that the contrast is low only for a short time.
     private static let light = ColorTable([
         (-18, [0x1B2850, 0x2B3B6B, 0x4B5C8C, 0xEEF0F6]),
         (-12, [0x1C2C5C, 0x34467D, 0x62659A, 0xF0F0F6]),
@@ -101,10 +101,11 @@ struct RGB {
     }
 
     static let white = RGB(0xFFFFFF)
-    static let almostBlack = RGB(0x071426)
+    static let black = RGB(0x000000)
 
-    /// Whether white text has more contrast on this color than almost black text.
-    var needsWhiteInk: Bool { contrast(with: .white) > contrast(with: .almostBlack) }
+    /// Whether white text has more contrast on this color than black text. The better one of the two
+    /// always has 4.58:1 or more, and WCAG AA needs 4.5:1. A lighter black is not sufficient.
+    var needsWhiteInk: Bool { contrast(with: .white) > contrast(with: .black) }
 
     /// The contrast ratio of WCAG 2, from 1 to 21.
     private func contrast(with other: RGB) -> Double {

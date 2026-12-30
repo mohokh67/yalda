@@ -7,6 +7,8 @@ struct HorizonScreen: View {
     let report: SkyReport
     let findPlace: () -> Void
 
+    static let sideMargin: CGFloat = 22
+
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dynamicTypeSize) private var textSize
 
@@ -69,7 +71,7 @@ struct HorizonScreen: View {
             }
         }
         .foregroundStyle(sky.skyInk)
-        .padding(.horizontal, 22)
+        .padding(.horizontal, Self.sideMargin)
         .padding(.top, 8)
     }
 }
