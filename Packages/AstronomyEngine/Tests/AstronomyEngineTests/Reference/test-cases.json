@@ -44,6 +44,33 @@
       { "date": "2027-01-15", "reason": "The first Sunrise after the Polar Night" }
     ]
   },
+  "lightPeriods": {
+    "places": [
+      { "name": "Trondheim", "latitude": 63.4305, "longitude": 10.3951, "timeZone": "Europe/Oslo" },
+      { "name": "Honningsvåg", "latitude": 70.9821, "longitude": 25.9704, "timeZone": "Europe/Oslo" },
+      { "name": "Longyearbyen", "latitude": 78.2232, "longitude": 15.6267, "timeZone": "Arctic/Longyearbyen" },
+      { "name": "Anchorage", "latitude": 61.2181, "longitude": -149.9003, "timeZone": "America/Anchorage" }
+    ],
+    "days": {
+      "London": [
+        { "date": "2026-05-21", "reason": "The evening Astronomical Twilight ends after midnight" },
+        { "date": "2026-05-22", "reason": "Only the night before gets fully dark" },
+        { "date": "2026-07-21", "reason": "Only the night after gets fully dark" }
+      ],
+      "Trondheim": [
+        { "date": "2026-12-21", "reason": "Golden Hour from before Sunrise to after Sunset" }
+      ],
+      "Honningsvåg": [
+        { "date": "2026-12-21", "reason": "Blue Hour around noon, and no Golden Hour" }
+      ],
+      "Longyearbyen": [
+        { "date": "2026-12-21", "reason": "Nautical Twilight around noon, and no Civil Twilight" }
+      ],
+      "Anchorage": [
+        { "date": "2026-06-21", "reason": "Blue Hour around the lowest point of the Sun" }
+      ]
+    }
+  },
   "moonPhaseYear": 2026,
   "solarEclipseYears": [2017, 2026]
 }

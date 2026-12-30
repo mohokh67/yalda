@@ -313,6 +313,112 @@ import Testing
     private let changeLimit = 2.0
 }
 
+/// `SavedLight.all` has the days of `usno-days.json`, and days when a period goes on across noon or midnight.
+@Suite struct LightPeriodsTests {
+    typealias Light = KeyPath<SkyReport.Sun, SkyReport.LightPeriods> & Sendable
+
+    @Test(arguments: SavedLight.all)
+    func agreeWithSunriseSunset(saved: SavedLight) throws {
+        let sun = try #require(report(for: saved.place, at: saved.solarNoon).sun)
+        #expect(isClose(sun.goldenHour, saved.goldenHour))
+        #expect(isClose(sun.blueHour, saved.blueHour))
+        #expect(isClose(sun.civilTwilight, saved.civilTwilight))
+        #expect(isClose(sun.nauticalTwilight, saved.nauticalTwilight))
+        #expect(isClose(sun.astronomicalTwilight, saved.astronomicalTwilight))
+        #expect(isClose(sun.fullDarkness, saved.fullDarkness))
+    }
+
+    /// In Trondheim, the Sun rises and sets on this day, but it stays below 6°.
+    @Test(arguments: [
+        ("Tromsø", \.goldenHour), ("Trondheim", \.goldenHour),
+        ("Honningsvåg", \.blueHour), ("Longyearbyen", \.nauticalTwilight),
+    ] as [(String, Light)])
+    func areOneUnbrokenPeriodWhenTheSunDoesNotGoHigher(place: String, light: Light) throws {
+        let periods = try periods(of: light, in: place, on: "2026-12-21")
+        guard case .unbroken = periods else {
+            Issue.record("\(periods)")
+            return
+        }
+    }
+
+    @Test(arguments: [
+        ("London", "2026-06-21", \.astronomicalTwilight),
+        ("Anchorage", "2026-06-21", \.blueHour),
+        ("Tromsø", "2026-06-21", \.goldenHour),
+        ("London", "2026-12-21", \.fullDarkness),
+    ] as [(String, String, Light)])
+    func canGoOnAllNight(place: String, date: String, light: Light) throws {
+        let periods = try periods(of: light, in: place, on: date)
+        guard case .morningAndEvening(let morning?, let evening?) = periods else {
+            Issue.record("\(periods)")
+            return
+        }
+        #expect(morning.start == nil && morning.end != nil)
+        #expect(evening.start != nil && evening.end == nil)
+    }
+
+    /// The Sun goes to 15.1° below the horizon in London, and it stays 3.1° above it in Tromsø.
+    @Test(arguments: [
+        ("London", \.fullDarkness),
+        ("Tromsø", \.blueHour), ("Tromsø", \.civilTwilight), ("Tromsø", \.nauticalTwilight),
+        ("Tromsø", \.astronomicalTwilight), ("Tromsø", \.fullDarkness),
+    ] as [(String, Light)])
+    func doNotOccurWhenTheSunStaysTooHigh(place: String, light: Light) throws {
+        #expect(try periods(of: light, in: place, on: "2026-06-21") == .doesNotOccur(.sunTooHigh))
+    }
+
+    /// At noon, the Sun is 4.4° below the horizon in Honningsvåg, and 11.7° in Longyearbyen.
+    @Test(arguments: [
+        ("Honningsvåg", \.goldenHour),
+        ("Longyearbyen", \.goldenHour), ("Longyearbyen", \.blueHour), ("Longyearbyen", \.civilTwilight),
+    ] as [(String, Light)])
+    func doNotOccurWhenTheSunStaysTooLow(place: String, light: Light) throws {
+        #expect(try periods(of: light, in: place, on: "2026-12-21") == .doesNotOccur(.sunTooLow))
+    }
+
+    /// These are the last and the first night in London that get fully dark.
+    @Test(arguments: [("2026-05-22", true), ("2026-07-21", false)])
+    func canOccurOnlyInTheMorningOrOnlyInTheEvening(date: String, isInTheMorning: Bool) throws {
+        let periods = try periods(of: \.fullDarkness, in: "London", on: date)
+        guard case .morningAndEvening(let morning, let evening) = periods else {
+            Issue.record("\(periods)")
+            return
+        }
+        #expect((morning != nil) == isInTheMorning)
+        #expect((evening != nil) == !isInTheMorning)
+    }
+
+    /// Twilight is the time before Sunrise and after Sunset, so the times on the screen must be equal.
+    @Test(arguments: USNODay.all)
+    func civilTwilightEndsAtSunriseAndStartsAtSunset(usno: USNODay) throws {
+        let sun = try #require(report(for: usno.place, at: usno.noon).sun)
+        guard case .morningAndEvening(let morning, let evening) = sun.civilTwilight,
+              let sunrise = sun.sunrise, let sunset = sun.sunset, sunrise < sunset
+        else { return }
+        #expect(morning?.end == sunrise)
+        #expect(evening?.start == sunset)
+    }
+
+    /// In Anchorage, the Blue Hour goes on all night. The lowest point of the Sun is 12 hours before
+    /// its highest point, at 02:01, and the Blue Hour ends at 03:16.
+    @Test func theDurationIsOnlyThePartOfThisDay() throws {
+        guard case .morningAndEvening(let blue?, _) = try periods(of: \.blueHour, in: "Anchorage", on: "2026-06-21"),
+              case .unbroken(let golden) = try periods(of: \.goldenHour, in: "Tromsø", on: "2026-12-21")
+        else {
+            Issue.record("Both occur")
+            return
+        }
+        #expect(abs(blue.duration - 75 * 60) <= timeLimit)
+        let (start, end) = (try #require(golden.start), try #require(golden.end))
+        #expect(golden.duration == end.timeIntervalSince(start))
+    }
+
+    private func periods(of light: Light, in place: String, on date: String) throws -> SkyReport.LightPeriods {
+        let saved = try SavedLight.at(place, date)
+        return try #require(report(for: saved.place, at: saved.solarNoon).sun)[keyPath: light]
+    }
+}
+
 @Suite struct SunPositionTests {
     /// USNO rounds to the minute, and the Sun moves up to 0.25° in one minute.
     @Test(arguments: USNODay.all)
@@ -365,6 +471,16 @@ private let timeLimit = 120.0
 private func isClose(_ time: Date?, _ reference: Date?) -> Bool {
     guard let time, let reference else { return time == reference }
     return abs(time.timeIntervalSince(reference)) <= timeLimit
+}
+
+private func isClose(_ light: SkyReport.LightPeriods, _ saved: SavedLight.Times) -> Bool {
+    let times = switch light {
+    case .morningAndEvening(let morning, let evening): [morning?.start, morning?.end, evening?.start, evening?.end]
+    case .unbroken(let period): [period.start, nil, nil, period.end]
+    case .doesNotOccur: [nil, nil, nil, nil] as [Date?]
+    }
+    let savedTimes = [saved.morningStart, saved.morningEnd, saved.eveningStart, saved.eveningEnd]
+    return zip(times, savedTimes).allSatisfy(isClose)
 }
 
 private extension Place {

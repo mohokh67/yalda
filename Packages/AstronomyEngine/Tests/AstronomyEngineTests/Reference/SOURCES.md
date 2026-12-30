@@ -12,6 +12,7 @@ Places and days from `test-cases.json`. The tests read only these files.
 | `usno-solar-eclipses.json` | USNO API, Solar Eclipse Calculator | UT1, to 0.1 second. The response has an `error` when the Place cannot see the eclipse. |
 | `sunrise-sunset-days.json` | [sunrise-sunset.org API v2](https://sunrise-sunset.org/api) | Local time with offset, to the second |
 | `sunrise-sunset-daylight.json` | The same API, saved on 2026-12-30. It has the Daylight of each test day and of the day before it. Only the Sky Report tests use it, for Daylight Change. | Seconds, rounded to the full second |
+| `sunrise-sunset-light.json` | The same as `sunrise-sunset-days.json`, saved on 2026-12-30. Only the Sky Report tests use it, for days when Golden Hour, Blue Hour or Twilight goes on across noon or midnight. | The same as `sunrise-sunset-days.json` |
 | `nasa-lunar-eclipses.txt` | [NASA Five Millennium Catalog of Lunar Eclipses](https://eclipse.gsfc.nasa.gov/LEcat5/LE2001-2100.html) | Greatest eclipse in Terrestrial Time, to the second. Subtract the delta T column to get UT. Durations are to 0.1 minute. |
 
 USNO documents local Solar Eclipse data only for 2017 to 2024. It also answers

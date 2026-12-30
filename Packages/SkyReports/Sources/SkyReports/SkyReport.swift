@@ -29,6 +29,18 @@ public struct SkyReport: Equatable, Sendable {
         /// Whether to highlight `sunrise` or `sunset`. After Sunset, the Next Event is on a different day, so both are `false`.
         public var isSunriseNext: Bool { sunrise != nil && sunrise == nextEvent?.time }
         public var isSunsetNext: Bool { sunset != nil && sunset == nextEvent?.time }
+        /// From 4° below to 6° above the horizon.
+        public let goldenHour: LightPeriods
+        /// From 6° to 4° below the horizon.
+        public let blueHour: LightPeriods
+        /// From 6° below the horizon to Sunrise, and from Sunset to 6° below the horizon.
+        public let civilTwilight: LightPeriods
+        /// From 12° to 6° below the horizon.
+        public let nauticalTwilight: LightPeriods
+        /// From 18° to 12° below the horizon.
+        public let astronomicalTwilight: LightPeriods
+        /// More than 18° below the horizon. In summer, there are nights when the sky does not get fully dark.
+        public let fullDarkness: LightPeriods
         /// Where the Sun is at the present moment. It gives the color of the sky.
         public let now: SunPosition
         /// Where the Sun is during the day, from midnight to midnight, in steps of about 10 minutes.
@@ -54,6 +66,35 @@ public struct SkyReport: Equatable, Sendable {
         public let daysFromToday: Int
         /// In full minutes: the time on the clock now plus this value is `time`.
         public let timeLeft: TimeInterval
+    }
+
+    /// When the center of the Sun is at the heights of one kind of light, for example Golden Hour.
+    ///
+    /// For these periods, the day goes from the lowest point of the Sun in the night before to its
+    /// lowest point in the night after. So it has one morning and one evening, and an evening that
+    /// goes on after midnight stays with the day on which it started.
+    public enum LightPeriods: Equatable, Sendable {
+        /// One of them can be `nil`, because the Sun does not go low enough in that night.
+        case morningAndEvening(morning: Period?, evening: Period?)
+        /// One period around noon, because the Sun does not go higher. It can have a Sunrise and a Sunset in it.
+        case unbroken(Period)
+        case doesNotOccur(Reason)
+
+        public enum Reason: Sendable {
+            /// The Sun does not go low enough on this day.
+            case sunTooHigh
+            /// The Sun does not go high enough on this day.
+            case sunTooLow
+        }
+    }
+
+    public struct Period: Equatable, Sendable {
+        /// `nil` when it is the same period as in the evening before, because it goes on all night.
+        public let start: Date?
+        /// `nil` when it goes on all night, until the next morning.
+        public let end: Date?
+        /// In seconds. When the period goes on all night, it is the part before or after the lowest point of the Sun.
+        public let duration: TimeInterval
     }
 
     public struct SunPosition: Equatable, Sendable {
@@ -89,7 +130,7 @@ private extension SkyReport.Sun {
         }
         // In full minutes, as the user sees them.
         let events = exactEvents.map {
-            HorizonCrossing(kind: $0.kind, time: calendar.day(of: $0.time).nearestMinute(to: $0.time))
+            HorizonCrossing(kind: $0.kind, time: calendar.nearestMinute(to: $0.time))
         }
 
         let today = events.filter { day.start <= $0.time && $0.time < day.end }
@@ -121,12 +162,52 @@ private extension SkyReport.Sun {
             nextEvent = nil
         }
 
-        func position(at time: Date) -> SkyReport.SunPosition {
-            SkyReport.SunPosition(time: time, altitude: calculator.altitude(at: time))
+        // The morning and the evening around the highest point of the Sun on this day. The search starts at
+        // the same moment as for the events, so that Civil Twilight ends exactly at Sunrise.
+        let halfDays = Array(
+            calculator.halfDays(from: dayBefore.start).drop { !$0.isMorning || $0.end.time < day.start }.prefix(2)
+        )
+        func periods(_ heights: Range<Double>) -> SkyReport.LightPeriods {
+            SkyReport.LightPeriods(
+                heights: heights, morning: halfDays[0], evening: halfDays[1], calculator: calculator, calendar: calendar
+            )
         }
-        self.now = position(at: now)
+        goldenHour = periods(-4..<6)
+        blueHour = periods(-6 ..< -4)
+        civilTwilight = periods(-6..<SunCalculator.horizon)
+        nauticalTwilight = periods(-12 ..< -6)
+        astronomicalTwilight = periods(-18 ..< -12)
+        fullDarkness = periods(-90 ..< -18)
+
+        self.now = calculator.position(at: now)
         let steps = 144
-        path = (0...steps).map { position(at: day.start + day.duration * Double($0) / Double(steps)) }
+        path = (0...steps).map { calculator.position(at: day.start + day.duration * Double($0) / Double(steps)) }
+    }
+}
+
+private extension SkyReport.LightPeriods {
+    /// - Parameter heights: The heights of the center of the Sun in degrees, as in `GLOSSARY.md`.
+    init(heights: Range<Double>, morning: HalfDay, evening: HalfDay, calculator: SunCalculator, calendar: Calendar) {
+        func period(from start: Date, to end: Date) -> SkyReport.Period {
+            let (firstMinute, lastMinute) = (calendar.nearestMinute(to: start), calendar.nearestMinute(to: end))
+            return SkyReport.Period(
+                start: start == morning.start.time ? nil : firstMinute,
+                end: end == evening.end.time ? nil : lastMinute,
+                duration: lastMinute.timeIntervalSince(firstMinute)
+            )
+        }
+
+        switch (calculator.time(in: heights, of: morning), calculator.time(in: heights, of: evening)) {
+        case let (morningTime?, eveningTime?) where heights.contains(morning.end.altitude):
+            self = .unbroken(period(from: morningTime.start, to: eveningTime.end))
+        case (nil, nil):
+            self = .doesNotOccur(morning.end.altitude < heights.lowerBound ? .sunTooLow : .sunTooHigh)
+        case let (morningTime, eveningTime):
+            self = .morningAndEvening(
+                morning: morningTime.map { period(from: $0.start, to: $0.end) },
+                evening: eveningTime.map { period(from: $0.start, to: $0.end) }
+            )
+        }
     }
 }
 
@@ -150,18 +231,17 @@ private extension Calendar {
         dateInterval(of: .day, for: date)!
     }
 
+    /// The last 30 seconds of the day stay in the day, because 00:00 looks like its start.
+    func nearestMinute(to date: Date) -> Date {
+        let day = day(of: date)
+        let minutes = (date.timeIntervalSince(day.start) / 60).rounded()
+        return day.start + min(minutes * 60, day.duration - 60)
+    }
+
     /// The number of midnights between the two dates. It counts from noon to noon, because in some
     /// time zones a day can start at 01:00, and the full day after it is then too short.
     func days(from start: Date, to end: Date) -> Int {
         func noon(of date: Date) -> Date { self.date(bySettingHour: 12, minute: 0, second: 0, of: date)! }
         return dateComponents([.day], from: noon(of: start), to: noon(of: end)).day!
-    }
-}
-
-private extension DateInterval {
-    /// The last 30 seconds of the day stay in the day, because 00:00 looks like its start.
-    func nearestMinute(to date: Date) -> Date {
-        let minutes = (date.timeIntervalSince(start) / 60).rounded()
-        return start + min(minutes * 60, duration - 60)
     }
 }

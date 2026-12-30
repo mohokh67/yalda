@@ -169,6 +169,16 @@ def sunrise_sunset_daylight(cases):
     ]
 
 
+def sunrise_sunset_light(cases):
+    # Each Place has its own days here.
+    light = cases["lightPeriods"]
+    return [
+        sunrise_sunset_range(place, [day["date"] for day in light["days"][place["name"]]])
+        for place in cases["places"] + light["places"]
+        if place["name"] in light["days"]
+    ]
+
+
 def nasa_lunar_eclipses():
     page = html.unescape(re.sub(r"<[^>]*>", "", fetch(NASA_LUNAR)))
     rows = [line.rstrip() for line in page.splitlines() if re.match(r"\d{5}  \d{4} ", line)]
@@ -191,6 +201,7 @@ def main():
     save_json("usno-moon-phases.json", usno_moon_phases(cases))
     save_json("usno-solar-eclipses.json", usno_solar_eclipses(cases))
     save_json("sunrise-sunset-days.json", sunrise_sunset_days(cases))
+    save_json("sunrise-sunset-light.json", sunrise_sunset_light(cases))
     save_json("sunrise-sunset-daylight.json", sunrise_sunset_daylight(cases))
     save("nasa-lunar-eclipses.txt", nasa_lunar_eclipses())
 

@@ -41,6 +41,10 @@ The Twilight stage when the center of the Sun is from 6° to 12° below the hori
 **Astronomical Twilight**:
 The Twilight stage when the center of the Sun is from 12° to 18° below the horizon.
 
+**Full Darkness**:
+The time when the center of the Sun is more than 18° below the horizon. It comes between the evening and the morning Astronomical Twilight. Some summer nights do not have it.
+_Avoid_: night
+
 **Golden Hour**:
 The time when the center of the Sun is from 6° above to 4° below the horizon, in the morning and in the evening. It overlaps Daylight and Civil Twilight, and it is not always one hour long.
 
