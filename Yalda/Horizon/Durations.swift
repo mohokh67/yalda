@@ -5,7 +5,7 @@ extension Text {
     init(hoursAndMinutes seconds: TimeInterval) {
         let (hours, minutes) = Int(seconds / 60).quotientAndRemainder(dividingBy: 60)
         let text = hours == 0 ? Text("\(minutes) min") : Text("\(hours) h \(minutes) min")
-        self = text.accessibilityLabel(Text(verbatim: seconds.words([.hours, .minutes])))
+        self = text.accessibilityLabel(Text(verbatim: seconds.hoursAndMinutesInWords))
     }
 
     /// The change of Daylight, such as "+3 min 58 s".
@@ -26,8 +26,10 @@ extension Text {
 }
 
 extension TimeInterval {
-    /// In full words, such as "3 hours, 50 minutes".
-    func words(_ units: Set<Duration.UnitsFormatStyle.Unit>) -> String {
+    /// Such as "3 hours, 50 minutes".
+    var hoursAndMinutesInWords: String { words([.hours, .minutes]) }
+
+    fileprivate func words(_ units: Set<Duration.UnitsFormatStyle.Unit>) -> String {
         Duration.seconds(self).formatted(.units(allowed: units, width: .wide))
     }
 }

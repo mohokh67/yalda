@@ -8,7 +8,9 @@ Only the standards that no linter or formatter enforces.
   value with the code that is under test.
 - **Tests do not use the network.** Only `scripts/fetch-reference-data.py` does.
 - **An accuracy limit is a decision of the project owner.** If a value is over the limit, find the
-  cause. Do not increase the limit, remove the case or change the reference value.
+  cause. Do not increase the limit, remove the case or change the reference value. If the owner set
+  no limit, give the limit in the test a name and a reason, and list it as an assumption in the PR.
+- **Find a reference value by its date and Place**, not by its position in the file.
 - **A missing event is a normal value.** Compare it as "no event". Do not skip it, and do not
   remove reference rows before the comparison.
 - **"No event" is not an error.** For Astronomy Engine, only `ASTRO_SEARCH_FAILURE` means "no
@@ -34,6 +36,7 @@ Only the standards that no linter or formatter enforces.
 - **Text on a color that changes** is white or black, the one with more contrast. Only this pair
   always has the 4.5:1 of WCAG AA. For text on a gradient, compare with the colors at both ends of
   the text, and select the colors so that one of the two fits both ends for each height of the Sun.
+  Check steps of 0.01°, because the lowest contrast is between two rows of the color table.
 - **Count days from noon to noon.** In some time zones, for example in Santiago, a day can start at
   01:00. A difference between two midnights is then one day too small.
 - **Give VoiceOver full words** for a short unit or a sign, such as "3 h 50 min" or "+3 min 58 s".

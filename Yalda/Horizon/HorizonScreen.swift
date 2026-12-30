@@ -62,7 +62,7 @@ struct HorizonScreen: View {
     /// A label, so that nobody reads the times as times of the phone.
     @ViewBuilder private func timeDifference(at place: Place) -> some View {
         if report.timeDifference != 0 {
-            let length = abs(report.timeDifference).words([.hours, .minutes])
+            let length = abs(report.timeDifference).hoursAndMinutesInWords
             Label {
                 report.timeDifference > 0
                     ? Text("\(place.name) time, \(length) ahead of your iPhone")

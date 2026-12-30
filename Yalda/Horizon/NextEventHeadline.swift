@@ -44,7 +44,7 @@ struct NextEventHeadline: View {
                 .padding(.vertical, -8)
             Text("in \(Text(hoursAndMinutes: next.timeLeft))")
                 .font(.title3)
-                .accessibilityLabel(Text("in \(next.timeLeft.words([.hours, .minutes]))"))
+                .accessibilityLabel(Text("in \(next.timeLeft.hoursAndMinutesInWords)"))
         }
     }
 

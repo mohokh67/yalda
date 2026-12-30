@@ -33,22 +33,26 @@ struct SkyColors {
     var isSkyDark: Bool { RGB.needWhiteInk([zenith, middle]) }
     /// For text above the arc. The sky goes from `zenith` to `middle` there.
     var skyInk: Color { Self.ink(isWhite: isSkyDark) }
-    /// For text directly above the horizon.
-    var horizonInk: Color { Self.ink(isWhite: RGB.needWhiteInk([middle.mixed(with: horizon, by: 0.85)])) }
+    /// For text on the arc. It covers the last part of the sky, from 72% to 95% of the way from `middle` to `horizon`.
+    var horizonInk: Color {
+        Self.ink(isWhite: RGB.needWhiteInk([0.72, 0.95].map { middle.mixed(with: horizon, by: $0) }))
+    }
     var groundInk: Color { Self.ink(isWhite: isDarkMode) }
 
     private static func ink(isWhite: Bool) -> Color { isWhite ? .white : .black }
 
-    /// The columns are zenith, middle, horizon and ground. Where the text color changes between white
-    /// and black, zenith and middle are equally bright, so that one text color fits both of them.
+    /// The columns are zenith, middle, horizon and ground. Where the text color above the arc changes,
+    /// between -1° and 0.5°, zenith and middle are almost equally bright, so that one text color fits
+    /// both of them. The text on the arc changes at about -8.8°. The rows are close together there,
+    /// because its contrast is then a little lower than 4.5:1 for about one minute.
     private static let light = ColorTable([
         (-18, [0x1B2850, 0x2B3B6B, 0x4B5C8C, 0xEEF0F6]),
         (-12, [0x1C2C5C, 0x34467D, 0x62659A, 0xF0F0F6]),
-        (-9, [0x1F326B, 0x414F8C, 0x84739C, 0xF3F0F3]),
-        (-8, [0x20346F, 0x475393, 0xC48C8E, 0xF4F0F2]),
+        (-9, [0x1F326B, 0x414F8C, 0x7A6C96, 0xF3F0F3]),
+        (-8, [0x20346F, 0x475393, 0xD0989A, 0xF4F0F2]),
         (-6, [0x22387A, 0x55609E, 0xE8A080, 0xF6F0F0]),
         (-3, [0x35508F, 0x6E6AA6, 0xF6B48A, 0xF7F1EF]),
-        (-1, [0x5272AC, 0x7570A5, 0xF9B97C, 0xF8F2ED]),
+        (-1, [0x5272AC, 0x706BA0, 0xF9B97C, 0xF8F2ED]),
         (0.5, [0x7CA0D4, 0xC3B2C8, 0xFABD7A, 0xF8F3EC]),
         (6, [0x7FB2E2, 0xB5D3EA, 0xFBE3B8, 0xF7F5EE]),
         (20, [0x74B6EE, 0xA6D3F5, 0xE4F3FB, 0xF3F7F8]),
