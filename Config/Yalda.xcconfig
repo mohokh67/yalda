@@ -1,8 +1,8 @@
 // The settings of the app and of the widgets. The project file has none, so change them only in this folder.
 
-// The bundle ID of the app. The one of the widgets and the App Group come from it, so change only this line. It is
-// a placeholder: the project owner selects the final one in issue #4.
-APP_ID = com.mohokh67.yalda
+// The bundle ID of the app. The one of the widgets and the App Group come from it, so change only this line. Apple
+// does not accept a different one after the first upload.
+APP_ID = app.koolstuff.yalda
 // The storage that the app and the widgets share. The code reads the name from the Info.plist.
 APP_GROUP = group.$(APP_ID)
 CODE_SIGN_ENTITLEMENTS = Config/Yalda.entitlements
