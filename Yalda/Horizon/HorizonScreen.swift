@@ -19,10 +19,10 @@ struct HorizonScreen: View {
     @State private var isSkyBehindStatusBar = true
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dynamicTypeSize) private var textSize
-    @Environment(\.horizontalSizeClass) private var width
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     /// Very large text needs the full width.
-    private var hasTwoColumns: Bool { width == .regular && !textSize.isAccessibilitySize }
+    private var hasTwoColumns: Bool { sizeClass == .regular && !textSize.isAccessibilitySize }
     private var geometry: ArcGeometry {
         if textSize.isAccessibilitySize { return .small }
         return hasTwoColumns ? .low : .normal
@@ -34,13 +34,13 @@ struct HorizonScreen: View {
         GeometryReader { proxy in
             // The fold of iPhone Duo is at the center of the screen, and the safe area can be larger on one side.
             let insets = proxy.safeAreaInsets
-            let firstWidth = (insets.leading + proxy.size.width + insets.trailing) / 2 - insets.leading
+            let firstWidth = hasTwoColumns ? (insets.leading + proxy.size.width + insets.trailing) / 2 - insets.leading : nil
             let layout = hasTwoColumns
                 ? AnyLayout(HStackLayout(alignment: .top, spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
             ScrollView {
                 layout {
                     VStack(spacing: 0) { picture(sky, middleOfBar: insets.top / 2) }
-                        .frame(width: hasTwoColumns ? firstWidth : nil)
+                        .frame(width: firstWidth)
                         .frame(minHeight: hasTwoColumns ? proxy.size.height : nil)
                         // Without this, the sky becomes as high as the data next to it.
                         .fixedSize(horizontal: false, vertical: hasTwoColumns)
@@ -49,12 +49,14 @@ struct HorizonScreen: View {
                                 .padding(.leading, -insets.leading)
                                 .padding(.trailing, hasTwoColumns ? 0 : -insets.trailing)
                         }
-                        // It stays on the screen while the data scrolls. If it is higher than the screen, its end comes first.
+                        // Without this, VoiceOver mixes the two columns.
+                        .accessibilityElement(children: .contain)
+                        // Next to the data, it stays on the screen while the data scrolls. If it is higher than the
+                        // screen, it first scrolls until its end shows.
                         .visualEffect { [hasTwoColumns, screenHeight = proxy.size.height] column, position in
                             let gapBelow = screenHeight - position.frame(in: .scrollView).maxY
                             return column.offset(y: hasTwoColumns ? max(gapBelow, 0) : 0)
                         }
-                        .accessibilityElement(children: .contain)
                     VStack(spacing: 0) { data(sky) }
                         .padding(.bottom, 24)
                         .frame(maxWidth: .infinity)
@@ -65,7 +67,10 @@ struct HorizonScreen: View {
             }
             .background { sky.ground.color.ignoresSafeArea() }
             .background {
-                if store.isOnScreen(place) { StatusBarInk(isWhite: isSkyBehindStatusBar && !hasTwoColumns ? sky.isSkyDark : nil) }
+                // In two columns, the data is behind the status bar.
+                if store.isOnScreen(place) {
+                    StatusBarInk(isWhite: isSkyBehindStatusBar && !hasTwoColumns ? sky.isSkyDark : nil)
+                }
             }
             // A new date starts at the top.
             .id(selectedDate)
@@ -80,7 +85,7 @@ struct HorizonScreen: View {
                         .accessibilityShowsLargeContentViewer()
                         .padding(.bottom, 8)
                         .frame(maxWidth: .infinity)
-                        .padding(.leading, hasTwoColumns ? firstWidth : 0)
+                        .padding(.leading, firstWidth ?? 0)
                 }
             }
         }

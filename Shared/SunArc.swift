@@ -9,13 +9,16 @@ nonisolated struct ArcGeometry {
 
     /// Whether there is room for the names of the Twilight stages.
     var hasDepthLabels = false
+    /// Whether Sunrise, Daylight and Sunset can be on the arc.
+    var hasRoomForTimes = true
     /// Whether the picture shows where the Sun is now.
     var hasSun = true
     var lineWidth: CGFloat = 5
 
     static let normal = ArcGeometry(rise: 260, depth: 120, hasDepthLabels: true)
-    /// Next to a second column, the picture stays on the screen, so all of it must fit there.
-    static let low = ArcGeometry(rise: 140, depth: 120, hasDepthLabels: true)
+    /// Next to a second column, the picture stays on the screen, so all of it must fit there. Times on this arc would
+    /// be too close to the fold of iPhone Duo, and `horizonInk` does not fit so far above the horizon.
+    static let low = ArcGeometry(rise: 140, depth: 120, hasDepthLabels: true, hasRoomForTimes: false)
     /// Very large text needs the room more than the picture does.
     static let small = ArcGeometry(rise: 130, depth: 48)
     /// A widget changes only some times each day, so the Sun would be at a wrong position most of the time.
