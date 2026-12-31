@@ -4,7 +4,7 @@
 
 App Store Connect asks: "Do you or your third-party partners collect data from this app?"
 
-Recommended answer: **No, we do not collect data from this app.** The App Store then shows "Data Not Collected". The project owner decides this, because the owner is responsible for the answer.
+Answer: **No, we do not collect data from this app.** The App Store then shows "Data Not Collected". The project owner decided this on 2026-12-31.
 
 The reasons are in Apple's [App privacy details](https://developer.apple.com/app-store/app-privacy-details/), read on 2026-12-31.
 

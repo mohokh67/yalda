@@ -104,7 +104,7 @@ The Sun and Moon data comes from Astronomy Engine, an open source library with t
 - Primary: Weather
 - Secondary: Utilities
 
-Yalda does not show weather, but Apple names tides as an example of Weather, and they are the example that is nearest to Sunrise and Moonrise. If that feels wrong, use Utilities as the primary category and Education as the secondary one, because Apple names astronomy as an example of Education. See [Choosing a category](https://developer.apple.com/app-store/categories/). This is a decision of the project owner.
+Yalda does not show weather, but Apple names tides as an example of Weather, and they are the example that is nearest to Sunrise and Moonrise. See [Choosing a category](https://developer.apple.com/app-store/categories/). The project owner chose Weather on 2026-12-31.
 
 ## Addresses and names
 
