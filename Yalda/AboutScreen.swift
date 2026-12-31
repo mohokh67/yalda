@@ -21,7 +21,7 @@ struct AboutScreen: View {
                     Text("If Current Location is in your list, Yalda sends your position to Apple to get the name and time zone of that place.")
                 }
                 Section("License of Astronomy Engine") {
-                    ForEach(Self.license, id: \.self) { Text($0) }
+                    ForEach(Self.licenseParagraphs, id: \.self) { Text($0) }
                         .font(.footnote)
                         .listRowSeparator(.hidden)
                 }
@@ -36,9 +36,12 @@ struct AboutScreen: View {
         }
     }
 
-    /// The paragraphs of the `LICENSE` file in the package of Astronomy Engine, which Xcode copies into the app. The
-    /// lines of the file are longer than the ones on the screen, so they do not keep their ends.
-    private static let license = try! String(contentsOf: Bundle.main.url(forResource: "LICENSE", withExtension: nil)!, encoding: .utf8)
-        .split(separator: "\n\n")
-        .map { $0.split(separator: "\n").joined(separator: " ") }
+    /// From the `LICENSE` file in the package of Astronomy Engine, which Xcode copies into the app. The lines of the
+    /// file are longer than the ones on the screen, so only the paragraphs keep their ends.
+    private static let licenseParagraphs: [String] = {
+        let file = Bundle.main.url(forResource: "LICENSE", withExtension: nil)!
+        return try! String(contentsOf: file, encoding: .utf8)
+            .split(separator: "\n\n")
+            .map { $0.split(separator: "\n").joined(separator: " ") }
+    }()
 }
