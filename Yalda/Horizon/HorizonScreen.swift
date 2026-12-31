@@ -19,79 +19,53 @@ struct HorizonScreen: View {
     @State private var isSkyBehindStatusBar = true
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dynamicTypeSize) private var textSize
+    @Environment(\.horizontalSizeClass) private var width
 
-    private var geometry: ArcGeometry { textSize.isAccessibilitySize ? .small : .normal }
+    /// Very large text needs the full width.
+    private var hasTwoColumns: Bool { width == .regular && !textSize.isAccessibilitySize }
+    private var geometry: ArcGeometry {
+        if textSize.isAccessibilitySize { return .small }
+        return hasTwoColumns ? .low : .normal
+    }
 
     var body: some View {
         // With no Place, the picture shows the Moon at night.
         let sky = SkyColors(altitude: report.sun?.skyAltitude ?? SkyReport.TwilightDepth.astronomical, scheme: scheme)
         GeometryReader { proxy in
+            // The fold of iPhone Duo is at the center of the screen, and the safe area can be larger on one side.
+            let insets = proxy.safeAreaInsets
+            let firstWidth = (insets.leading + proxy.size.width + insets.trailing) / 2 - insets.leading
+            let layout = hasTwoColumns
+                ? AnyLayout(HStackLayout(alignment: .top, spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
             ScrollView {
-                VStack(spacing: 0) {
-                    header(sky)
-                    if let place, let sun = report.sun {
-                        VStack(alignment: .leading, spacing: 10) {
-                            NextEventHeadline(sun: sun)
-                            timeDifference(at: place)
-                            if isLastKnown {
-                                Label("Last known position", systemImage: "location.slash").font(.footnote)
-                            }
+                layout {
+                    VStack(spacing: 0) { picture(sky, middleOfBar: insets.top / 2) }
+                        .frame(width: hasTwoColumns ? firstWidth : nil)
+                        .frame(minHeight: hasTwoColumns ? proxy.size.height : nil)
+                        // Without this, the sky becomes as high as the data next to it.
+                        .fixedSize(horizontal: false, vertical: hasTwoColumns)
+                        .background(alignment: Alignment(horizontal: .center, vertical: .horizon)) {
+                            Landscape(sky: sky, rise: geometry.rise)
+                                .padding(.leading, -insets.leading)
+                                .padding(.trailing, hasTwoColumns ? 0 : -insets.trailing)
                         }
-                        .foregroundStyle(sky.skyInk)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.horizontal, Self.sideMargin)
-                        .padding(.top, 28)
-                    } else {
-                        Spacer(minLength: 24)
-                        MoonHero(moon: report.moon)
-                            .foregroundStyle(sky.skyInk)
-                    }
-                    Spacer(minLength: 24)
-                        .onGeometryChange(for: Bool.self) { [middleOfBar = proxy.safeAreaInsets.top / 2] in
-                            $0.frame(in: .global).maxY > middleOfBar
-                        } action: {
-                            isSkyBehindStatusBar = $0
+                        // It stays on the screen while the data scrolls. If it is higher than the screen, its end comes first.
+                        .visualEffect { [hasTwoColumns, screenHeight = proxy.size.height] column, position in
+                            let gapBelow = screenHeight - position.frame(in: .scrollView).maxY
+                            return column.offset(y: hasTwoColumns ? max(gapBelow, 0) : 0)
                         }
-                    if let place, let sun = report.sun {
-                        SunTimes(sun: sun, day: report.day, isToday: report.isToday, geometry: geometry, sky: sky)
-                            .background(alignment: .top) {
-                                SunArc(sun: sun, day: report.day, geometry: geometry, sky: sky)
-                            }
-                            .alignmentGuide(.horizon) { [geometry] _ in geometry.rise }
-                        VStack(alignment: .leading, spacing: 34) {
-                            GoldenAndBlueHour(sun: sun, sky: sky)
-                            Twilight(sun: sun, sky: sky)
-                        }
-                        .padding(.horizontal, Self.sideMargin)
-                        .padding(.top, 26)
-                        MoonBand(moon: report.moon, isToday: report.isToday, sky: sky)
-                            .padding(.top, 34)
-                        // On a different date, the reader could think that these are the days after that date.
-                        if report.isToday {
-                            // Noon does not change each minute, as the present moment does. So SwiftUI calculates the
-                            // 7 days only when the day or the Place changes.
-                            Week(place: place.place, noon: report.date.noon(in: report.timeZone), selectedDate: $selectedDate)
-                                .foregroundStyle(sky.groundInk)
-                                .padding(.horizontal, Self.sideMargin)
-                                .padding(.top, 34)
-                        }
-                    } else {
-                        FirstStart(addPlace: showPlaces)
-                            .foregroundStyle(sky.groundInk)
-                            .alignmentGuide(.horizon) { $0[.top] }
-                    }
-                    ComingUp(report: report, sky: sky)
-                        .padding(.top, 34)
+                        .accessibilityElement(children: .contain)
+                    VStack(spacing: 0) { data(sky) }
+                        .padding(.bottom, 24)
+                        .frame(maxWidth: .infinity)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityElement(children: .contain)
                 }
-                .padding(.bottom, 24)
-                .frame(minHeight: proxy.size.height)
-                .background(alignment: Alignment(horizontal: .center, vertical: .horizon)) {
-                    Landscape(sky: sky, rise: geometry.rise)
-                }
+                .frame(minHeight: hasTwoColumns ? nil : proxy.size.height)
             }
             .background { sky.ground.color.ignoresSafeArea() }
             .background {
-                if store.isOnScreen(place) { StatusBarInk(isWhite: isSkyBehindStatusBar ? sky.isSkyDark : nil) }
+                if store.isOnScreen(place) { StatusBarInk(isWhite: isSkyBehindStatusBar && !hasTwoColumns ? sky.isSkyDark : nil) }
             }
             // A new date starts at the top.
             .id(selectedDate)
@@ -105,11 +79,81 @@ struct HorizonScreen: View {
                         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                         .accessibilityShowsLargeContentViewer()
                         .padding(.bottom, 8)
+                        .frame(maxWidth: .infinity)
+                        .padding(.leading, hasTwoColumns ? firstWidth : 0)
                 }
             }
         }
         // `Text` shows dates in the time zone of the environment, and ignores the one of a format.
         .environment(\.timeZone, report.timeZone)
+    }
+
+    /// The sky with the Next Event and the arc of the Sun. With no Place, it has the Moon.
+    /// Only the free sky changes its height. The texts have a fixed height, so that they do not become smaller for it.
+    @ViewBuilder private func picture(_ sky: SkyColors, middleOfBar: CGFloat) -> some View {
+        header(sky)
+            .fixedSize(horizontal: false, vertical: true)
+        if let place, let sun = report.sun {
+            VStack(alignment: .leading, spacing: 10) {
+                NextEventHeadline(sun: sun)
+                timeDifference(at: place)
+                if isLastKnown {
+                    Label("Last known position", systemImage: "location.slash").font(.footnote)
+                }
+            }
+            .foregroundStyle(sky.skyInk)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, Self.sideMargin)
+            .padding(.top, 28)
+            .fixedSize(horizontal: false, vertical: true)
+        } else {
+            Spacer(minLength: 24)
+            MoonHero(moon: report.moon)
+                .foregroundStyle(sky.skyInk)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        Spacer(minLength: 24)
+            .onGeometryChange(for: Bool.self) {
+                $0.frame(in: .global).maxY > middleOfBar
+            } action: {
+                isSkyBehindStatusBar = $0
+            }
+        if let sun = report.sun {
+            SunTimes(sun: sun, day: report.day, isToday: report.isToday, geometry: geometry, sky: sky)
+                .fixedSize(horizontal: false, vertical: true)
+                .background(alignment: .top) {
+                    SunArc(sun: sun, day: report.day, geometry: geometry, sky: sky)
+                }
+                .alignmentGuide(.horizon) { [geometry] _ in geometry.rise }
+        }
+    }
+
+    /// All that is on the ground.
+    @ViewBuilder private func data(_ sky: SkyColors) -> some View {
+        if let place, let sun = report.sun {
+            VStack(alignment: .leading, spacing: 34) {
+                GoldenAndBlueHour(sun: sun, sky: sky)
+                Twilight(sun: sun, sky: sky)
+            }
+            .padding(.horizontal, Self.sideMargin)
+            .padding(.top, 26)
+            MoonBand(moon: report.moon, isToday: report.isToday, sky: sky)
+                .padding(.top, 34)
+            // On a different date, the reader could think that these are the days after that date.
+            if report.isToday {
+                // Noon does not change each minute, as the present moment does. So SwiftUI calculates the
+                // 7 days only when the day or the Place changes.
+                Week(place: place.place, noon: report.date.noon(in: report.timeZone), selectedDate: $selectedDate)
+                    .foregroundStyle(sky.groundInk)
+                    .padding(.horizontal, Self.sideMargin)
+                    .padding(.top, 34)
+            }
+        } else {
+            FirstStart(addPlace: showPlaces)
+                .foregroundStyle(sky.groundInk)
+        }
+        ComingUp(report: report, sky: sky)
+            .padding(.top, 34)
     }
 
     /// A label, so that nobody reads the times as times of the phone.

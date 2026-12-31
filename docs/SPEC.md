@@ -36,7 +36,7 @@ The app calculates all Sun and Moon data on the phone. See [ADR 0001](adr/0001-c
 - **Places**: search, add, change the order, delete.
 - **About**: credits and privacy.
 
-The main screen has one column on normal iPhone screens and two columns on the inner screen of iPhone Duo.
+The main screen has one column on normal iPhone screens and two columns on the inner screen of iPhone Duo. In two columns, the Sun today stays on the screen, and the other data scrolls next to it. With the accessibility text sizes, the inner screen has one column too, because this text needs the full width.
 
 ## Widgets
 

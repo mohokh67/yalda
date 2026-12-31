@@ -135,3 +135,16 @@ Only the standards that no linter or formatter enforces.
   fits, but its text is cut off. A stack can also give a column less room than `ViewThatFits` measured, so the columns of
   `WeekRow` have `fixedSize`. `ViewThatFits` ignores `minimumScaleFactor`, so one long text can make all the text small.
   Give that text more lines and an `idealWidth`. Check a widget at 148 points, the size on the smallest iPhone, with 12-hour time.
+- **Select one or two columns with the horizontal size class**, never with the size or the name of a device. Keep one
+  `ScrollView` and one tree of views for both, with `AnyLayout`. An `if` with two layouts makes new views when the user opens
+  or closes iPhone Duo, and the scroll position is then lost.
+- **The safe area of iPhone Duo can be at the side.** The status bar is at the right of its outer screen, and at the right of its
+  inner screen in landscape. The inner screen also rotates, although the app is portrait only. So get the middle of the screen
+  from the width plus both insets, and let a background continue below the status bar.
+- **Keep text away from the fold.** It is at the middle of the inner screen, with a margin of 20 points on each side. The side
+  margin of `HorizonScreen` is larger, so text in a column is never in it.
+- **Give text a fixed height next to a `Spacer` in a frame with a `minHeight`**, with `fixedSize(horizontal: false, vertical: true)`.
+  A stack divides the height between its views, so text can become small or be cut off while there is free space.
+- **Test each change of the main screen while iPhone Duo opens and closes**: in the middle of the scroll, with a sheet, with a
+  search text and with a selected date. The simulator opens and closes with Device Hub, or with `XCUIDevice.shared.hinge` in a
+  temporary UI test that is not in the repo.
