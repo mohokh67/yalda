@@ -112,6 +112,12 @@ Only the standards that no linter or formatter enforces.
   hours, so with an earlier start the report is out of date before that moment.
 - **Calculate the other days of a timeline one time for each day**, as `WeekTimeline` does, not one time for each entry. A
   timeline of 7 days can have more than 80 entries.
+- **Keep a widget far below 30 seconds.** iOS draws all entries of a timeline at once, and stops a widget that needs more
+  time. The widget then keeps its placeholder or its old entries, and iOS tries again an hour later. On iOS 26 a
+  `ViewThatFits` takes about 12 times as long as on iOS 27, so give it only the sizes that can fit. If a widget is still slow,
+  leave out the entries that it draws the same as the one before, as `WeekTimeline.looksTheSame` does. When you show a new
+  value in that widget, add it there. Measure a Release build on an iOS 26 simulator: the messages of `chronod` with "reload:"
+  show the time.
 - **Only the app changes the list of Places.** A widget reads it. If both write, one of them can remove a Place that the
   other one added. A widget keeps the position that it finds under its own key, and `load()` puts it into the list.
 - **Set a time limit when a widget waits for iOS**, such as for a position. With no answer, the widget must show what it
