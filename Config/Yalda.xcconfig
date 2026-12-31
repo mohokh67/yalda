@@ -15,6 +15,8 @@ IPHONEOS_DEPLOYMENT_TARGET = 26.0
 // iPhone only.
 TARGETED_DEVICE_FAMILY = 1
 CODE_SIGN_STYLE = Automatic
+// The Apple Developer team that signs the app. This is not a secret: each signed app contains it.
+DEVELOPMENT_TEAM = LJG29Q67X8
 ALWAYS_SEARCH_USER_PATHS = NO
 
 SWIFT_VERSION = 6.0
