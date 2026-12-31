@@ -84,7 +84,7 @@ Only the standards that no linter or formatter enforces.
 - **A text with "today", "tomorrow" or "now" needs a second version** for a Sky Report that is not Today.
 - **Do not give the present moment to a view that calculates many Sky Reports.** The main screen changes
   each minute, and SwiftUI then calculates the view again. Give it a value that changes only with the day,
-  as `HorizonScreen` does for `Week`.
+  as `HorizonScreen` does for `NextDays`.
 - **Give VoiceOver full words** for a short unit, name or sign, such as "3 h 50 min", "Thu 31 Dec"
   or "+3 min 58 s".
   In a combined element, set the label on the view. The label of a `Text` inside a `Text` is lost.
