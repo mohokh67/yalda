@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs><linearGradient id="moon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF5" stop-opacity="1"/><stop offset="1" stop-color="#DAD3C3" stop-opacity="1"/></linearGradient></defs>
+<path d="M600 120A236 236 0 0 1 600 592A99 236 0 0 0 600 120Z" fill="url(#moon)" transform="rotate(118 600 356)"/>
+</svg>

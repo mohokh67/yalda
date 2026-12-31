@@ -3,8 +3,8 @@
     {
       "value": {
         "linear-gradient": [
-          "extended-srgb:0.07843,0.11373,0.26667,1.00000",
-          "extended-srgb:0.35294,0.41569,0.62745,1.00000"
+          "extended-srgb:0.03922,0.07059,0.18824,1.00000",
+          "extended-srgb:0.20392,0.27059,0.48627,1.00000"
         ],
         "orientation": {
           "start": {
@@ -23,7 +23,7 @@
       "value": {
         "linear-gradient": [
           "extended-srgb:0.01176,0.01961,0.05098,1.00000",
-          "extended-srgb:0.10588,0.15686,0.31373,1.00000"
+          "extended-srgb:0.07843,0.11373,0.23529,1.00000"
         ],
         "orientation": {
           "start": {
@@ -43,8 +43,8 @@
       "layers": [
         {
           "glass": true,
-          "image-name": "5-sun.svg",
-          "name": "5-sun"
+          "image-name": "6-moon.svg",
+          "name": "6-moon"
         }
       ],
       "shadow": {
@@ -59,6 +59,11 @@
     },
     {
       "layers": [
+        {
+          "glass": false,
+          "image-name": "5-moon-dark.svg",
+          "name": "5-moon-dark"
+        },
         {
           "glass": false,
           "image-name": "4-arc-above.svg",
@@ -89,8 +94,8 @@
         },
         {
           "glass": false,
-          "image-name": "1-dawn.svg",
-          "name": "1-dawn"
+          "image-name": "1-dusk.svg",
+          "name": "1-dusk"
         }
       ],
       "shadow": {
