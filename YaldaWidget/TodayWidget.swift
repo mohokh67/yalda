@@ -292,63 +292,6 @@ private struct TodayList: View {
     }
 }
 
-/// The Next Event in large text. On a Polar Night or a day with Midnight Sun, it says why there is none on this day.
-private struct NextEventText: View {
-    let sun: SkyReport.Sun
-    let timeFont: Font
-
-    var body: some View {
-        if let allDay = sun.allDay {
-            Text(allDay.text)
-                .font(.subheadline.weight(.semibold))
-                // The ideal width is for `TodayList`. Without it, large text would become small to fit in one line.
-                .frame(idealWidth: 120, maxWidth: .infinity, alignment: .leading)
-        } else if let next = sun.nextEvent {
-            VStack(alignment: .leading, spacing: 0) {
-                Text(next.title).font(.caption.weight(.semibold))
-                EventTime(next: next).font(timeFont)
-            }
-            .lineLimit(1)
-            .minimumScaleFactor(0.6)
-            .accessibilityElement(children: .combine)
-            .accessibilityValue("Next Event")
-        }
-    }
-}
-
-/// When the Polar Night or the Midnight Sun ends.
-private struct AllDayEnd: View {
-    let sun: SkyReport.Sun
-    var isInOneLine = false
-
-    var body: some View {
-        if let next = sun.nextEvent {
-            let layout = isInOneLine
-                ? AnyLayout(HStackLayout(spacing: 5)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
-            layout {
-                Text(next.title)
-                EventTime(next: next).fontWeight(.semibold)
-            }
-            .lineLimit(1)
-            .accessibilityElement(children: .combine)
-        }
-    }
-}
-
-/// The time, or the date when the event is more than one day away.
-private struct EventTime: View {
-    let next: SkyReport.NextEvent
-
-    var body: some View {
-        if next.isFarAway {
-            Text(next.time, format: .dateTime.weekday().day().month())
-                .accessibilityLabel(Text(next.time, format: .dateTime.weekday(.wide).day().month(.wide)))
-        } else {
-            Text(next.time, format: .dateTime.hour().minute()).monospacedDigit()
-        }
-    }
-}
-
 private func nameAboveValue(_ name: Text, _ value: Text) -> some View {
     VStack(alignment: .leading, spacing: 1) {
         name

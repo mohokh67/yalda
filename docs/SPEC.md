@@ -46,7 +46,8 @@ The main screen has one column on normal iPhone screens and two columns on the i
 | Today | Medium | The same, plus Golden Hour and Moon Phase |
 | Week | Large | 7 days, each with Sunrise, Sunset, Daylight and Moon Phase |
 | Moon | Small | Moon Phase, Illumination, next Full Moon. It works with no Place |
-| Lock Screen | Lock Screen sizes | Next Event and Moon Phase |
+| Next Event | Lock Screen, wide | The Next Event with its time |
+| Moon Phase | Lock Screen, round and wide | Moon Phase, Illumination. It works with no Place |
 
 A new widget uses the first saved Place. The user can change the Place for each widget.
 

@@ -11,11 +11,11 @@ struct MoonPicture: View {
     @Environment(\.widgetRenderingMode) private var renderingMode
 
     var body: some View {
-        if renderingMode == .fullColor {
-            picture
-        } else {
+        if renderingMode == .accented {
             // On a tinted or clear Home Screen, iOS gives all colors the same white. So the dark side must be transparent.
             picture.luminanceToAlpha()
+        } else {
+            picture
         }
     }
 
@@ -28,11 +28,17 @@ struct MoonPicture: View {
             let disc = Path(ellipseIn: CGRect(x: -radius, y: -radius, width: 2 * radius, height: 2 * radius))
             context.clip(to: disc)
 
-            // The dark side is not black: the Earth gives it a little light.
-            context.fill(disc, with: .color(RGB(0x2A3350).color))
-            context.drawLayer { darkSide in
-                darkSide.opacity = 0.13
-                drawSurface(in: &darkSide, disc: disc, radius: radius)
+            if renderingMode == .vibrant {
+                // On a light wallpaper, the Lock Screen makes bright colors dark and dark colors bright. A dark side would
+                // look lit there, and a New Moon would look full. So it has only an edge.
+                context.stroke(disc, with: .color(.gray), lineWidth: 2)
+            } else {
+                // The dark side is not black: the Earth gives it a little light.
+                context.fill(disc, with: .color(RGB(0x2A3350).color))
+                context.drawLayer { darkSide in
+                    darkSide.opacity = 0.13
+                    drawSurface(in: &darkSide, disc: disc, radius: radius)
+                }
             }
             context.drawLayer { lightSide in
                 lightSide.clipToLayer { mask in

@@ -45,13 +45,13 @@
       "comment" : "A length of time that is shorter than one hour, in minutes"
     },
     "%lld%%" : {
-      "comment" : "The percentage of the Sun or the Moon that is covered in an eclipse. It is in the text \"Partial, 42% of the Sun covered at 10:00\""
+      "comment" : "The percentage of the Sun or the Moon that is covered in an eclipse. It is in the text \"Partial, 42% of the Sun covered at 10:00\". Also the percentage of the Moon that has light, below its picture in a Lock Screen widget"
     },
     "%lld%% lit" : {
       "comment" : "The percentage of the visible face of the Moon that has light, also in a widget"
     },
     "Add a place" : {
-      "comment" : "A button at the first start. It opens the list of places. Also in a small widget, when there is no place: a tap opens the app"
+      "comment" : "A button at the first start. It opens the list of places. Also in a small widget and in a Lock Screen widget, when there is no place: a tap opens the app"
     },
     "Add a place to see its Sunrise, Sunset and Daylight." : {
       "comment" : "At the first start, above the button"
@@ -155,6 +155,12 @@
     "Moon" : {
       "comment" : "The name of a widget"
     },
+    "Moon Phase" : {
+      "comment" : "The name of a Lock Screen widget"
+    },
+    "Moon Phase and Illumination. It works without a place too." : {
+      "comment" : "The description of the Lock Screen widget \"Moon Phase\", when the user adds a widget. Illumination is the percentage of the Moon that has light"
+    },
     "Moon Phase, %@" : {
       "comment" : "VoiceOver reads this for the name of the Moon Phase. The value is the name, such as Waxing Gibbous"
     },
@@ -189,7 +195,7 @@
       "comment" : "The title of the list with Today and the 6 days after it"
     },
     "Next Event" : {
-      "comment" : "VoiceOver reads this after the Sunrise or the Sunset that is highlighted or in large text, because it is the next one"
+      "comment" : "VoiceOver reads this after the Sunrise or the Sunset that is highlighted or in large text, because it is the next one. Also the name of a Lock Screen widget"
     },
     "Next Full Moon" : {
       "comment" : "The title above the date and the time of the next Full Moon, when there is no place, and in a widget"
@@ -316,6 +322,9 @@
     },
     "The Moon today" : {
       "comment" : "The title of the main screen when there is no Place"
+    },
+    "The next Sunrise or Sunset for one place." : {
+      "comment" : "The description of the Lock Screen widget \"Next Event\", when the user adds a widget"
     },
     "The sky does not get fully dark" : {
       "comment" : "In the place of the times when the sky is fully dark, on a summer night"
