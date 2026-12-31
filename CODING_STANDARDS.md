@@ -139,8 +139,9 @@ Only the standards that no linter or formatter enforces.
   text sizes always have one column, because this text needs the full width. Keep one `ScrollView` and one tree of views for
   both, with `AnyLayout`. An `if` with two layouts makes new views when the user opens or closes iPhone Duo, and the scroll
   position is then lost.
-- **Make each of two columns an element of its own with `accessibilityElement(children: .contain)`.** VoiceOver goes from top to
-  bottom over the full width, so without this it mixes the columns.
+- **Make each of two columns a container with `accessibilityElement(children: .contain)`.** VoiceOver sorts by position, so without
+  this it mixes the columns. Put it before a background that is higher than the column, such as `Landscape`. With the background in
+  the container, VoiceOver reads the first column last on a normal iPhone. `XCUIDevice.shared.voiceOverService` gives the real order.
 - **The safe area of iPhone Duo can be at the side.** The status bar is at the right of its outer screen, and at the right of its
   inner screen in landscape. The inner screen also rotates, although the app is portrait only. So get the middle of the screen
   from the width plus both insets, and let a background continue below the status bar.

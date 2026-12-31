@@ -44,13 +44,14 @@ struct HorizonScreen: View {
                         .frame(minHeight: hasTwoColumns ? proxy.size.height : nil)
                         // Without this, the sky becomes as high as the data next to it.
                         .fixedSize(horizontal: false, vertical: hasTwoColumns)
+                        // Without this, VoiceOver mixes the two columns. It must be before the background, which is much
+                        // higher, because VoiceOver sorts by position.
+                        .accessibilityElement(children: .contain)
                         .background(alignment: Alignment(horizontal: .center, vertical: .horizon)) {
                             Landscape(sky: sky, rise: geometry.rise)
                                 .padding(.leading, -insets.leading)
                                 .padding(.trailing, hasTwoColumns ? 0 : -insets.trailing)
                         }
-                        // Without this, VoiceOver mixes the two columns.
-                        .accessibilityElement(children: .contain)
                         // Next to the data, it stays on the screen while the data scrolls. If it is higher than the
                         // screen, it first scrolls until its end shows.
                         .visualEffect { [hasTwoColumns, screenHeight = proxy.size.height] column, position in
