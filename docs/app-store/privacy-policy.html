@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!--
+  Before this page goes online, replace the four blanks. Search for "[" to find them:
+    [DATE]           once, for example 5 January 2027
+    [OWNER NAME]     once
+    [CONTACT EMAIL]  twice in the same line: in the link and in the text
+  Delete the <mark> tags around them, and this comment. Do not commit the filled-in page to the Yalda repository.
+-->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy for Yalda</title>
+<meta name="description" content="Yalda has no account, ads, analytics or tracking. What stays on your iPhone and what goes to Apple.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: light-dark(#fbfaf7, #0f1526);
+    --text: light-dark(#1c2233, #e8eaf2);
+    --quiet: light-dark(#596076, #a4abc2);
+    --link: light-dark(#1f4fc4, #9db8ff);
+  }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
+    font: 1.0625rem/1.6 system-ui, sans-serif;
+  }
+  body::before {
+    content: "";
+    display: block;
+    height: 6px;
+    background: linear-gradient(90deg, #2b4fc0, #ffa31a 35%, #ffdf5e 50%, #ffa31a 65%, #2b4fc0);
+  }
+  main { max-width: 38rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  h1 { margin: 0; font-size: 2rem; line-height: 1.2; text-wrap: balance; }
+  h2 { margin: 2.5rem 0 0.5rem; font-size: 1.25rem; line-height: 1.3; }
+  p { margin: 0 0 1rem; }
+  .date { margin: 0.5rem 0 2rem; color: var(--quiet); }
+  a { color: var(--link); overflow-wrap: anywhere; }
+  mark { background: #ffdf5e; color: #1c2233; padding: 0 0.2em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Privacy policy for Yalda</h1>
+  <p class="date">Date: <mark>[DATE]</mark></p>
+
+  <p>Yalda is an iPhone app that shows when the Sun and the Moon rise and set. It is made by <mark>[OWNER NAME]</mark> ("we" on this page).</p>
+  <p>The app doesn't send us any data about you. Yalda has no account, ads, analytics or tracking, and we don't have a server that the app talks to.</p>
+
+  <h2>What stays on your iPhone</h2>
+  <p>Your iPhone calculates all the Sun and Moon data. The list of your saved places is stored on the phone, where the app and its widgets can read it. If you use Current Location, its last known position is in that list too. A backup of your iPhone can include the list. We can't see it.</p>
+
+  <h2>What goes to Apple</h2>
+  <p>Yalda uses Apple's map service for two things.</p>
+  <p>When you search for a place, Apple processes the text that you type and the result that you select.</p>
+  <p>If Current Location is in your list, Yalda sends your position to Apple to get the name and time zone of that place. It asks your iPhone for a position that is accurate to about 1 km, though the one it gets and sends can be more exact. It asks only while you use the app or when one of its widgets needs new times. A widget doesn't send your position. It saves it on the phone. When you open the app, the app gets your position again and asks Apple for the name if you're somewhere new.</p>
+  <p>Apple handles this data under its own <a href="https://www.apple.com/legal/privacy/">privacy policy</a>. We don't get a copy. Yalda sends data to nobody else.</p>
+
+  <h2>Your choices</h2>
+  <p>Current Location is optional, and everything else works without it. To stop it, delete Current Location from your places in Yalda, or turn off the permission in Settings &gt; Apps &gt; Yalda &gt; Location. If you only turn off the permission, the last known position stays in your list until you delete it.</p>
+  <p>You can delete a saved place at any time. If you delete the app, iOS deletes the list from your iPhone. A copy in an old backup stays there until you delete the backup.</p>
+  <p>Because the app sends us nothing, there's no app data for us to show you, correct or delete. If you've written to us, see the part about email below.</p>
+
+  <h2>The App Store and email</h2>
+  <p>Apple runs the App Store and can give us totals, such as the number of downloads. It can also give us crash reports from people who chose to share them with app developers. These don't tell us who you are.</p>
+  <p>If you write to us, we see your email address and what you wrote. We use them only to answer you, and we delete them when you ask.</p>
+
+  <h2>Changes</h2>
+  <p>If Yalda starts to handle data in a different way, we'll change this page and its date before that version comes out.</p>
+
+  <h2>Contact</h2>
+  <p>For help with Yalda or a question about privacy, write to <a href="mailto:[CONTACT EMAIL]"><mark>[CONTACT EMAIL]</mark></a>.</p>
+</main>
+</body>
+</html>
