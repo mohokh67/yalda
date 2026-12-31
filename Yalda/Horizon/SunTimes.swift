@@ -2,7 +2,7 @@ import SkyReports
 import SwiftUI
 
 /// Sunrise, Daylight and Sunset. They are on the arc, as in the design. When the Sun is low, when
-/// the day is long, or when the text is large, there is not sufficient room, so they are below it.
+/// the day is long, when the text is large, or in two columns, there is not sufficient room, so they are below it.
 struct SunTimes: View {
     let sun: SkyReport.Sun
     let day: DateInterval
@@ -58,6 +58,7 @@ struct SunTimes: View {
 
     /// The parts of the width that are free, from 0 to 1: before Sunrise, below the arc, and after Sunset.
     private var columns: [ClosedRange<Double>]? {
+        guard geometry.hasRoomForTimes else { return nil }
         let high = sun.path.filter { geometry.y(altitude: $0.altitude) < geometry.rise - daylightHeight }
         guard let sunrise = sun.sunrise, let sunset = sun.sunset, sunrise < sunset,
               let first = high.first, let last = high.last

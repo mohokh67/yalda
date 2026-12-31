@@ -66,7 +66,7 @@ Only the standards that no linter or formatter enforces.
   always has the 4.5:1 of WCAG AA. For text on a gradient, compare with the colors at both ends of
   the text, and select the colors so that one of the two fits both ends for each height of the Sun.
   Check steps of 0.01°, because the lowest contrast is between two rows of the color table. `skyInk` fits only the
-  sky above `middleLocation`, so measure where the text ends.
+  sky above `middleLocation`, so measure where the text ends. `horizonInk` fits only text on an arc with the `rise` of `normal`.
 - **Count days from noon to noon.** In some time zones, for example in Santiago, a day can start at
   01:00. A difference between two midnights is then one day too small.
 - **Round a time to the minute on the clock of the Place**, not to the minute in UTC. Before 1972, some
@@ -135,3 +135,20 @@ Only the standards that no linter or formatter enforces.
   fits, but its text is cut off. A stack can also give a column less room than `ViewThatFits` measured, so the columns of
   `WeekRow` have `fixedSize`. `ViewThatFits` ignores `minimumScaleFactor`, so one long text can make all the text small.
   Give that text more lines and an `idealWidth`. Check a widget at 148 points, the size on the smallest iPhone, with 12-hour time.
+- **Select one or two columns with the horizontal size class**, never with the size or the name of a device. Accessibility
+  text sizes always have one column, because this text needs the full width. Keep one `ScrollView` and one tree of views for
+  both, with `AnyLayout`. An `if` with two layouts makes new views when the user opens or closes iPhone Duo, and the scroll
+  position is then lost.
+- **Make each of two columns a container with `accessibilityElement(children: .contain)`.** VoiceOver sorts by position, so without
+  this it mixes the columns. Put it before a background that is higher than the column, such as `Landscape`. With the background in
+  the container, VoiceOver reads the first column last on a normal iPhone. `XCUIDevice.shared.voiceOverService` gives the real order.
+- **The safe area of iPhone Duo can be at the side.** The status bar is at the right of its outer screen, and at the right of its
+  inner screen in landscape. The inner screen also rotates, although the app is portrait only. So get the middle of the screen
+  from the width plus both insets, and let a background continue below the status bar.
+- **Keep text in a column away from the fold.** It is at the middle of the inner screen, with a margin of 20 points on each
+  side. `HorizonScreen.sideMargin` is larger, so give it to each text in a column. Text on the arc of the Sun does not have it.
+- **Give text a fixed height next to a `Spacer` in a frame with a `minHeight`**, with `fixedSize(horizontal: false, vertical: true)`.
+  A stack divides the height between its views, so text can become small or be cut off while there is free space.
+- **Test each change of the main screen while iPhone Duo opens and closes**: in the middle of the scroll, with a sheet, with a
+  search text and with a selected date. The simulator opens and closes with Device Hub, or with `XCUIDevice.shared.hinge` in a
+  temporary UI test that is not in the repo.
