@@ -108,6 +108,8 @@ Yalda does not show weather, but Apple names tides as an example of Weather, and
 
 ## Addresses and names
 
+Type the values in square brackets into App Store Connect only, not into this file.
+
 | Field | Value |
 | --- | --- |
 | Support URL | [SUPPORT ADDRESS]. It must start with `https://` and lead to a page that says how to contact you. The page of the privacy policy can do this too |

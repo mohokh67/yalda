@@ -23,7 +23,7 @@ If a later version sends data to a different service, change the answers, the po
 [privacy-policy.md](privacy-policy.md) is a draft and not legal advice. The project owner must:
 
 1. Read it and approve it.
-2. Replace `[DATE]`, `[OWNER NAME]` and `[CONTACT ADDRESS]`.
+2. Replace `[DATE]`, `[OWNER NAME]` and `[CONTACT ADDRESS]` on the web page only. The project owner does not want the name and the address in this repository, so the draft keeps the blanks.
 3. Keep the promise about email, or change that paragraph.
 4. Decide if the text about Apple is enough. [Guideline 5.1.1](https://developer.apple.com/app-store/review/guidelines/#5.1.1) wants the policy to confirm that a company that gets the data protects it equally well. The draft says that Apple handles it under its own policy.
 5. Put it at a public address. The page can also be the Support URL, because it has a contact address.
@@ -31,15 +31,7 @@ If a later version sends data to a different service, change the answers, the po
 
 ## Where to put it
 
-Apple needs an address that anyone can open. This repository is private, so a link to the file here does not work.
-
-| Choice | Cost | Notes |
-| --- | --- | --- |
-| [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site) from a new public repository with only this page | Free | Recommended. The address is `https://<user>.github.io/<repository>/`. The code of Yalda stays private. The user name is visible |
-| GitHub Pages from this private repository | Needs a paid GitHub plan | The page is public, but the code stays private |
-| [Cloudflare Pages](https://developers.cloudflare.com/pages/) | Free | Needs a new account. The address ends with `pages.dev` |
-
-Your own domain is optional and costs money each year.
+Apple needs an address that anyone can open. This repository is private, so a link to the file here does not work. The page goes to `koolstuff.app`, which the project owner owns. Issue #34 tracks this.
 
 ## The link in the app
 
