@@ -26,7 +26,7 @@ struct WeekEntry: TimelineEntry {
     var date: Date { today.date }
 }
 
-/// The entries of `SkyReportTimeline` with the reports of the week.
+/// The entries of `SkyReportTimeline` that change this widget, with the reports of the week.
 struct WeekTimeline: AppIntentTimelineProvider {
     private let reports = SkyReportTimeline()
 
@@ -42,13 +42,20 @@ struct WeekTimeline: AppIntentTimelineProvider {
         for today in timeline.entries {
             // The week changes only with the day.
             if let last = entries.last, last.today.report.day == today.report.day {
-                if last.today.looksTheSame(as: today) { continue }
+                if looksTheSame(last.today, today) { continue }
                 entries.append(WeekEntry(today: today, week: last.week))
             } else {
                 entries.append(entry(for: today))
             }
         }
         return Timeline(entries: entries, policy: timeline.policy)
+    }
+
+    /// Compares two entries of the same Place and the same day. Most entries are only for a new Illumination, which this
+    /// widget shows only when there is no Place. iOS draws all entries at once and stops a widget after 30 seconds.
+    private func looksTheSame(_ one: SkyReportEntry, _ other: SkyReportEntry) -> Bool {
+        one.place != nil && one.report.sun?.nextEvent?.time == other.report.sun?.nextEvent?.time
+            && one.report.timeDifference == other.report.timeDifference
     }
 
     private func entry(for today: SkyReportEntry) -> WeekEntry {
@@ -101,15 +108,6 @@ struct WeekWidgetView: View {
             NoPlace(moon: entry.today.report.moon, hasBackground: hasBackground)
                 .environment(\.timeZone, entry.today.report.timeZone)
         }
-    }
-}
-
-private extension SkyReportEntry {
-    /// For the same day. Most entries are only for a new Illumination, which this widget does not show with a Place. iOS
-    /// draws all entries at once and stops a widget that needs more than 30 seconds, so these entries are too expensive.
-    func looksTheSame(as other: SkyReportEntry) -> Bool {
-        place != nil && report.sun?.nextEvent?.time == other.report.sun?.nextEvent?.time
-            && report.timeDifference == other.report.timeDifference
     }
 }
 
