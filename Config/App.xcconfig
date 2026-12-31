@@ -3,6 +3,8 @@
 PRODUCT_BUNDLE_IDENTIFIER = $(APP_ID)
 PRODUCT_NAME = Yalda
 INFOPLIST_FILE = Config/App-Info.plist
+// `Yalda/AppIcon.icon`. Change it with Icon Composer. The line of the Sun is in two files, above and below the horizon.
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
 
 INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = Yalda uses your location to show the Sun and Moon times where you are. It asks Apple for the name of that place.
 INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES
