@@ -92,7 +92,8 @@ final class CurrentLocationFinder: NSObject {
         // The answer can take some seconds. If the user selected a different Place in that time, that one stays.
         if isNew { store.add(SavedPlace(currentLocation: place), isShown: store.selectedID == startID) }
         store.updateCurrentLocation(place)
-        if place.name == nil { Task { await findName(of: place) } }
+        // If the user deleted Current Location in that time, its position does not go to Apple. `AboutScreen` says so.
+        if place.name == nil, store.currentLocation == place { Task { await findName(of: place) } }
     }
 
     /// Asks Apple for the name and the time zone. Without internet, there is no answer. The next update then tries again.

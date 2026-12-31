@@ -97,7 +97,8 @@ Only the standards that no linter or formatter enforces.
 - **Core Location can report an error after it gave a position**, for the same request. Ignore an error when no
   request is open, as `CurrentLocationFinder` does.
 - **An answer can come some seconds later.** The user can swipe, delete or select a different Place in that
-  time. A late answer must not change the Place on the screen, or bring back a Place that the user deleted.
+  time. A late answer must not change the Place on the screen, or bring back a Place that the user deleted. Check
+  this also before you send data: the position of a Current Location that is not in the list must stay on the phone.
 - **The color of the status bar text comes from `StatusBarInk`.** iOS selects it from the brightness behind it,
   but keeps the old color on a sky that is not clearly light or dark. Test with a swipe from a night sky to a
   sky at dawn, because a new start of the app does not show the fault.
