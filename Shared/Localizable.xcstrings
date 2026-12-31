@@ -155,7 +155,7 @@
     "License of Astronomy Engine" : {
       "comment" : "On the screen \"About Yalda\", the title above the license, which stays in English. Astronomy Engine is the name of a library"
     },
-    "Location Services are off on this iPhone. You can turn them on in Settings > Privacy & Security. Everything else works without them." : {
+    "Location Services are off on this iPhone. To turn them on, open the Settings app and go to Privacy & Security > Location Services. Everything else works without them." : {
       "comment" : "The reason why the app cannot use the position. Settings, Privacy & Security and Location Services are names in the Settings of iOS"
     },
     "Longest Daylight of the year" : {

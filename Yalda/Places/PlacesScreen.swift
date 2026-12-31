@@ -149,7 +149,7 @@ private struct CurrentLocationSection: View {
             case .notAllowed:
                 Text("Yalda doesn't have permission to use your location. You can change this in Settings > Privacy & Security > Location Services. Everything else works without it.")
             case .servicesOff:
-                Text("Location Services are off on this iPhone. You can turn them on in Settings > Privacy & Security. Everything else works without them.")
+                Text("Location Services are off on this iPhone. To turn them on, open the Settings app and go to Privacy & Security > Location Services. Everything else works without them.")
             case .restricted:
                 Text("This iPhone doesn't let apps use its location. Screen Time or a profile of an organization can be the reason.")
             case .notFound:
@@ -158,12 +158,13 @@ private struct CurrentLocationSection: View {
         }
         .font(.subheadline)
         switch problem {
-        case .notAllowed, .servicesOff:
+        case .notAllowed:
             Button("Open Settings") { openURL(URL(string: UIApplication.openSettingsURLString)!) }
         // If it is not in the list, the button above does the same.
         case .notFound where isInList:
             searchButton { Text("Try again") }
-        case .restricted, .notFound:
+        // iOS has a link to the page of this app, but the switch for Location Services is not there.
+        case .servicesOff, .restricted, .notFound:
             EmptyView()
         }
     }
