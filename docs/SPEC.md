@@ -34,7 +34,7 @@ The app calculates all Sun and Moon data on the phone. See [ADR 0001](adr/0001-c
 
 - **Main**: one Place at a time. Swipe to change the Place. A date picker shows any other date. From top to bottom: the Sun today, Golden Hour and Blue Hour, Twilight, Moon, the next 7 days, then the next Full Moon, Solstice and eclipses.
 - **Places**: search, add, change the order, delete.
-- **About**: credits and privacy.
+- **About**: credits and privacy. A button at the end of the main screen opens it.
 
 The main screen has one column on normal iPhone screens and two columns on the inner screen of iPhone Duo. In two columns, the Sun today stays on the screen, and the other data scrolls next to it. With the accessibility text sizes, the inner screen has one column too, because this text needs the full width.
 

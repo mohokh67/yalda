@@ -50,6 +50,9 @@
     "%lld%% lit" : {
       "comment" : "The percentage of the visible face of the Moon that has light, also in a widget"
     },
+    "About Yalda" : {
+      "comment" : "A button at the end of the main screen, and the title of the screen that it opens. The screen says where the data comes from and what the app does with the information of the user"
+    },
     "Add a place" : {
       "comment" : "A button at the first start. It opens the list of places. Also in a small widget and in a Lock Screen widget, when there is no place: a tap opens the app"
     },
@@ -67,6 +70,9 @@
     },
     "Astronomical" : {
       "comment" : "The third stage of Twilight. In the list, the title above it is \"Twilight\". In the picture of the Sun, it is a label with no title"
+    },
+    "Astronomy Engine on GitHub" : {
+      "comment" : "On the screen \"About Yalda\", a link to the website of the library. Astronomy Engine and GitHub are names"
     },
     "Back to Today" : {
       "comment" : "A button that is visible when the user looks at a different date"
@@ -131,6 +137,9 @@
     "Golden Hour and Blue Hour" : {
       "comment" : "The title of a section"
     },
+    "If Current Location is in your list, Yalda sends your position to Apple to get the name and time zone of that place." : {
+      "comment" : "On the screen \"About Yalda\", below \"Privacy\". Current Location is the place where the phone is now, and the list is the one with the saved places"
+    },
     "in %@" : {
       "comment" : "The time until Sunrise or Sunset. The value is a length of time, such as 3 h 50 min"
     },
@@ -142,6 +151,9 @@
     },
     "less than 1%" : {
       "comment" : "In the place of the percentage in the text \"Partial, 42% of the Sun covered at 10:00\""
+    },
+    "License of Astronomy Engine" : {
+      "comment" : "On the screen \"About Yalda\", the title above the license, which stays in English. Astronomy Engine is the name of a library"
     },
     "Location Services are off on this iPhone. You can turn them on in Settings > Privacy & Security. Everything else works without them." : {
       "comment" : "The reason why the app cannot use the position. Settings, Privacy & Security and Location Services are names in the Settings of iOS"
@@ -269,6 +281,9 @@
     "Places" : {
       "comment" : "The title of the list of saved places. VoiceOver also reads it for the button that opens the list"
     },
+    "Privacy" : {
+      "comment" : "On the screen \"About Yalda\", the title above the text about the information of the user"
+    },
     "Search isn't available" : {
       "comment" : "There is no internet, or the search service does not answer"
     },
@@ -280,6 +295,9 @@
     },
     "Solstice" : {
       "comment" : "The name of the event, above its date"
+    },
+    "Sun and Moon data" : {
+      "comment" : "On the screen \"About Yalda\", the title above the text about the source of the data"
     },
     "Sun stays down all day" : {
       "comment" : "The title on a day with no Sunrise, because the Sun stays below the horizon. Also in the list of the next 7 days, in the place of the times, and in a widget"
@@ -310,6 +328,9 @@
     },
     "Sunset tomorrow" : {
       "comment" : "The title above the time of the next Sunset, also in a widget"
+    },
+    "The list of your saved places stays on this iPhone. A backup of your iPhone can include it." : {
+      "comment" : "On the screen \"About Yalda\", below \"Privacy\". \"It\" is the list"
     },
     "The Moon" : {
       "comment" : "The title of the main screen when there is no place, and the user looks at a different date"
@@ -380,17 +401,29 @@
     "Week" : {
       "comment" : "The name of a widget with the next 7 days"
     },
+    "When you search for a place, Apple processes the text that you type and the result that you select." : {
+      "comment" : "On the screen \"About Yalda\", below \"Privacy\""
+    },
     "Where is your horizon?" : {
       "comment" : "The title at the first start. It asks the user for a place"
     },
     "Yalda can't get its position and time zone. Check your internet connection, then try again." : {
       "comment" : "The text of an alert. \"Its\" is the place that the user selected"
     },
+    "Yalda changed one value in Astronomy Engine, the size of the Earth's shadow, so that the times of a Lunar Eclipse are closer to NASA's." : {
+      "comment" : "On the screen \"About Yalda\", below the text about Astronomy Engine. NASA also publishes the times of eclipses"
+    },
     "Yalda doesn't have permission to use your location. You can change this in Settings > Privacy & Security > Location Services. Everything else works without it." : {
       "comment" : "The reason why the app cannot use the position. Settings, Privacy & Security and Location Services are names in the Settings of iOS. The button \"Open Settings\" is below it"
     },
+    "Yalda has no account, ads, analytics or tracking." : {
+      "comment" : "On the screen \"About Yalda\", below \"Privacy\""
+    },
     "Yalda needs the internet to find a place. Check your connection, then try again." : {
       "comment" : "Below \"Search isn't available\""
+    },
+    "Yalda uses Astronomy Engine by Don Cross to calculate all Sun and Moon data on your iPhone." : {
+      "comment" : "On the screen \"About Yalda\". Astronomy Engine is the name of a library, and Don Cross is the person who wrote it"
     },
     "You can see an eclipse from only a part of the Earth." : {
       "comment" : "Below \"Coming up worldwide\""

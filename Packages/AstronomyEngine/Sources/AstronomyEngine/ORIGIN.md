@@ -38,3 +38,6 @@ SHA-256 of `astronomy.c` with the change:
 Make no other edits to these files. To update, copy the same three files from a
 newer release tag, apply the change again, correct this page, and run
 `scripts/ci.sh`. `LunarEclipseTests` fails if the change is missing.
+
+The About screen of the app shows this `LICENSE` file, and says that Yalda
+changed one value. Correct that text if the number of changes is different.

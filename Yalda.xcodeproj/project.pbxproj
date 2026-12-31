@@ -10,6 +10,7 @@
 		A10000000000000000000001 /* SkyReports in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000002 /* SkyReports */; };
 		A10000000000000000000014 /* SkyReports in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000015 /* SkyReports */; };
 		A10000000000000000000016 /* YaldaWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A10000000000000000000017 /* YaldaWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A10000000000000000000024 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000025 /* LICENSE */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -39,6 +40,7 @@
 /* Begin PBXFileReference section */
 		A10000000000000000000003 /* Yalda.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Yalda.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000017 /* YaldaWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = YaldaWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000025 /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; name = LICENSE; path = Packages/AstronomyEngine/Sources/AstronomyEngine/LICENSE; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -75,6 +77,7 @@
 				A1000000000000000000001C /* YaldaWidget */,
 				A1000000000000000000001B /* Shared */,
 				A10000000000000000000005 /* Config */,
+				A10000000000000000000025 /* LICENSE */,
 				A10000000000000000000008 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -178,6 +181,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A10000000000000000000024 /* LICENSE in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

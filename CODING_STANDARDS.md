@@ -58,6 +58,9 @@ Only the standards that no linter or formatter enforces.
 - **User text is in `Localizable.xcstrings`**, with a comment for the translator. If you use a text in
   a second location, change its comment, also the one in the code. Only the reason for a permission is in
   `Config/App.xcconfig`. Xcode includes it when it exports the texts for translation.
+- **Each sentence about privacy in `AboutScreen` must be true for the code.** If the app or a widget sends or saves new
+  data, correct the text in the same PR. Do not write that Apple gets "only" this data, because the code cannot prove it.
+- **Show a license from its `LICENSE` file**, as `AboutScreen` does. Do not copy it into the texts of the app.
 - **Colors that change with light and dark mode** are in `SkyColors` or `LightColors`, not in a view.
 - **Check text next to a picture on a narrow screen too**: 375 points wide, 12-hour time, and the
   largest text size that is not an accessibility size. The largest size has a different layout, so it
