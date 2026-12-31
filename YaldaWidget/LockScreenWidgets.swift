@@ -32,14 +32,13 @@ struct NextEventWidgetView: View {
                         NextEventText(sun: sun, timeFont: .title.weight(.medium))
                         if sun.allDay != nil { AllDayEnd(sun: sun, isInOneLine: true).font(.caption) }
                     }
+                    // For a Polar Night and Midnight Sun, because their texts are long. The time has its own value.
                     .minimumScaleFactor(0.7)
                 }
                 .lineLimit(1)
                 .frame(maxWidth: .infinity, alignment: .leading)
             } else {
-                MoonWithText(moon: entry.report.moon, hasIllumination: false) {
-                    Text("Add a place")
-                }
+                MoonWithText(moon: entry.report.moon, note: "Add a place")
             }
         }
         // `Text` shows times in the time zone of the environment.
@@ -76,28 +75,27 @@ struct MoonPhaseWidgetView: View {
                 MoonPhaseName(moon: moon, alignment: .center, font: .headline, detailsFont: .caption)
             }
         } else {
-            MoonWithText(moon: moon) {}
+            MoonWithText(moon: moon)
         }
     }
 }
 
 /// The Moon in the wide size, with the Moon Phase next to it.
-private struct MoonWithText<Details: View>: View {
+private struct MoonWithText: View {
     let moon: SkyReport.Moon
-    var hasIllumination = true
-    /// Below the Moon Phase.
-    @ViewBuilder let details: Details
+    /// In the place of the Illumination.
+    var note: LocalizedStringKey?
 
     var body: some View {
         HStack(spacing: 8) {
             MoonPicture(phaseAngle: moon.phaseAngle, isUpsideDown: moon.isUpsideDown).frame(maxWidth: 50)
             VStack(alignment: .leading, spacing: 0) {
                 MoonPhaseName(
-                    moon: moon, alignment: .leading, font: .headline, detailsFont: .caption, hasIllumination: hasIllumination
+                    moon: moon, alignment: .leading, font: .headline, detailsFont: .caption, hasIllumination: note == nil
                 )
-                details.font(.caption)
+                if let note { Text(note).font(.caption) }
             }
-            // The name of a Moon Phase needs two lines.
+            // The name of a Moon Phase can need two lines.
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
         }

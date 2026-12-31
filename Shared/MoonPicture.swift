@@ -29,8 +29,8 @@ struct MoonPicture: View {
             context.clip(to: disc)
 
             if renderingMode == .vibrant {
-                // On a light wallpaper, the Lock Screen makes bright colors dark and dark colors bright. A dark side would
-                // look lit there, and a New Moon would look full. So it has only an edge.
+                // On a light wallpaper, the Lock Screen makes bright colors dark, and dark colors almost disappear. The dark
+                // side would then look lit, and a New Moon would look full. So it has only an edge.
                 context.stroke(disc, with: .color(.gray), lineWidth: 2)
             } else {
                 // The dark side is not black: the Earth gives it a little light.
@@ -49,7 +49,7 @@ struct MoonPicture: View {
             }
         }
         .aspectRatio(1, contentMode: .fit)
-        // The Moon Phase next to the picture says the same in words.
+        // The Moon Phase next to the picture, or the label of the widget, says the same in words.
         .accessibilityHidden(true)
     }
 
