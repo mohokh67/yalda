@@ -32,14 +32,14 @@ The limit is in bytes. The words of the name and the subtitle are not here, beca
 golden hour,blue hour,twilight,daylight,eclipse,solstice,moonrise,moonset,widget,photo,astronomy
 ```
 
-## Description (2405 of 4000)
+## Description (2446 of 4000)
 
 Plain text only. App Store Connect does not accept formatting.
 
 ```text
 Yalda shows when the Sun and the Moon rise and set, for any place you pick.
 
-The main screen draws the arc of the Sun for today, with the next Sunrise or Sunset in large text. Below it you'll find Golden Hour and Blue Hour, the three stages of Twilight, Moonrise and Moonset, the Moon Phase and the next 7 days. At the end there's a list of what's coming up: the next Full Moon, the next Solstice, and the next Solar and Lunar Eclipse that you can see from that place if the sky is clear.
+The main screen draws the arc of the Sun for today, with the next Sunrise or Sunset in large text. Below it you'll find Golden Hour and Blue Hour, the three stages of Twilight, Moonrise and Moonset, the Moon Phase and the next 7 days, or 30 if you want to look further ahead. At the end there's a list of what's coming up: the next Full Moon, the next Solstice, and the next Solar and Lunar Eclipse that you can see from that place if the sky is clear.
 
 Find a place by city, postcode or address. Save as many as you like and swipe from one to the next. Times are always in the time zone of the place, and a small label tells you when that's not the time on your iPhone.
 

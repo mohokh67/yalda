@@ -203,6 +203,9 @@
     "New Moon" : {
       "comment" : "A Moon Phase: the Moon has no light. Also in a widget"
     },
+    "Next 30 days" : {
+      "comment" : "The title of the list with Today and the 29 days after it"
+    },
     "Next 7 days" : {
       "comment" : "The title of the list with Today and the 6 days after it"
     },
@@ -289,6 +292,12 @@
     },
     "Shortest Daylight of the year" : {
       "comment" : "Below the date of the Solstice"
+    },
+    "Show 30 days" : {
+      "comment" : "A button below the list of the next 7 days. It makes the list longer"
+    },
+    "Show 7 days" : {
+      "comment" : "A button below the list of the next 30 days. It makes the list short again"
     },
     "Solar Eclipse" : {
       "comment" : "The name of the event, above its date"

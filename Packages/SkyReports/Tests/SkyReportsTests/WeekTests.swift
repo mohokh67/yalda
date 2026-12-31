@@ -46,6 +46,22 @@ import Testing
         }
     }
 
+    /// In London, the clocks go back on 25 October, and November starts on day 13.
+    @Test func has30DaysAcrossTheEndOfAMonth() throws {
+        let london = try USNODay.at("London", "2026-06-21").place
+        let now = try instant("2026-10-20T11:00:00Z")
+        let days = SkyReport.nextDays(30, place: london, now: now, phoneTimeZone: phoneTimeZone)
+        // In UTC, each day has 24 hours.
+        let dates = (0..<30).map { CalendarDate(of: now + Double($0) * 24 * 3600, in: phoneTimeZone) }
+        #expect(days.map(\.date) == dates)
+        #expect(days.last?.date == CalendarDate(of: try instant("2026-11-18T12:00:00Z"), in: phoneTimeZone))
+        #expect(days.map(\.isToday) == [true] + Array(repeating: false, count: 29))
+        let hours = days.map { $0.day.duration / 3600 }
+        #expect(hours == Array(repeating: 24, count: 5) + [25] + Array(repeating: 24, count: 24))
+        let sunrises = days.map { $0.sun?.sunrise }
+        #expect(sunrises.allSatisfy { $0 != nil } && Set(sunrises).count == 30)
+    }
+
     /// It is then 16:00 on 20 June on the phone in London.
     @Test func startsAtMidnightAtThePlace() throws {
         let tokyo = try USNODay.at("Tokyo", "2026-06-21")
@@ -72,6 +88,6 @@ import Testing
     }
 
     private func week(at place: Place?, now: Date) -> [SkyReport] {
-        SkyReport.week(place: place, now: now, phoneTimeZone: phoneTimeZone)
+        SkyReport.nextDays(7, place: place, now: now, phoneTimeZone: phoneTimeZone)
     }
 }

@@ -18,6 +18,8 @@ struct HorizonScreen: View {
 
     /// Whether the sky above the arc is behind the status bar. `skyInk` fits all of it.
     @State private var isSkyBehindStatusBar = true
+    /// Whether the list of the next days is long. It stays so when the user looks at a day and comes back.
+    @State private var hasLongList = false
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dynamicTypeSize) private var textSize
     @Environment(\.horizontalSizeClass) private var sizeClass
@@ -149,11 +151,14 @@ struct HorizonScreen: View {
             // On a different date, the reader could think that these are the days after that date.
             if report.isToday {
                 // Noon does not change each minute, as the present moment does. So SwiftUI calculates the
-                // 7 days only when the day or the Place changes.
-                Week(place: place.place, noon: report.date.noon(in: report.timeZone), selectedDate: $selectedDate)
-                    .foregroundStyle(sky.groundInk)
-                    .padding(.horizontal, Self.sideMargin)
-                    .padding(.top, 34)
+                // days only when the day or the Place changes.
+                NextDays(
+                    place: place.place, noon: report.date.noon(in: report.timeZone), isLong: $hasLongList,
+                    selectedDate: $selectedDate
+                )
+                .foregroundStyle(sky.groundInk)
+                .padding(.horizontal, Self.sideMargin)
+                .padding(.top, 34)
             }
         } else {
             FirstStart(addPlace: showPlaces)

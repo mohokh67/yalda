@@ -61,8 +61,8 @@ struct WeekTimeline: AppIntentTimelineProvider {
     private func entry(for today: SkyReportEntry) -> WeekEntry {
         let report = today.report
         // Noon, and not the present moment, so that the Moon of each row is the one at noon.
-        let week = SkyReport.week(
-            place: today.place?.place, now: report.date.noon(in: report.timeZone), phoneTimeZone: .autoupdatingCurrent
+        let week = SkyReport.nextDays(
+            7, place: today.place?.place, now: report.date.noon(in: report.timeZone), phoneTimeZone: .autoupdatingCurrent
         )
         return WeekEntry(today: today, week: week)
     }
@@ -81,6 +81,7 @@ struct WeekWidgetView: View {
         let sky = SkyColors(entry.today, scheme: scheme)
         let (skyInk, groundInk) = sky.inks(hasBackground: hasBackground)
         if let place = entry.today.place {
+            let columns = WeekColumns(entry.week)
             VStack(spacing: 0) {
                 PlaceName(place: place, report: entry.today.report)
                     .font(.subheadline.weight(.semibold))
@@ -93,7 +94,7 @@ struct WeekWidgetView: View {
                 FittingText {
                     VStack(spacing: 0) {
                         ForEach(entry.week, id: \.day.start) {
-                            WeekRow(report: $0, alignedWith: entry.week, hasBar: !textSize.isTooLargeForPicture)
+                            WeekRow(report: $0, columns: columns, hasBar: !textSize.isTooLargeForPicture)
                                 .frame(maxHeight: .infinity)
                         }
                     }

@@ -46,13 +46,15 @@ extension SkyReport {
         self.init(place: place, day: day, now: now, phoneTimeZone: phoneTimeZone)
     }
 
-    /// The reports of Today and the 6 days after it. This does not depend on the date that the user selected.
-    public static func week(place: Place?, now: Date, phoneTimeZone: TimeZone) -> [SkyReport] {
+    /// The reports of Today and the days after it. This does not depend on the date that the user selected.
+    ///
+    /// - Parameter count: The number of days, with Today.
+    public static func nextDays(_ count: Int, place: Place?, now: Date, phoneTimeZone: TimeZone) -> [SkyReport] {
         let today = SkyReport(place: place, day: now, now: now, phoneTimeZone: phoneTimeZone)
         // The end of one day is the start of the next one, also when the clocks change or when a date does not exist.
         return Array(sequence(first: today) {
             SkyReport(place: place, day: $0.day.end, now: now, phoneTimeZone: phoneTimeZone)
-        }.prefix(7))
+        }.prefix(count))
     }
 
     public var date: CalendarDate { CalendarDate(of: day.start, in: timeZone) }
