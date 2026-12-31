@@ -98,9 +98,12 @@ private struct EventTime: View {
 struct FittingText<Content: View>: View {
     @ViewBuilder let content: Content
 
+    @Environment(\.dynamicTypeSize) private var textSize
+
     var body: some View {
         ViewThatFits {
-            ForEach(DynamicTypeSize.allCases.reversed(), id: \.self) {
+            // Only the sizes that can change something, because each one takes much time on iOS 26.
+            ForEach(DynamicTypeSize.allCases.filter { $0 <= textSize }.reversed(), id: \.self) {
                 content.dynamicTypeSize(...$0)
             }
         }

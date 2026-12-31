@@ -42,6 +42,7 @@ struct WeekTimeline: AppIntentTimelineProvider {
         for today in timeline.entries {
             // The week changes only with the day.
             if let last = entries.last, last.today.report.day == today.report.day {
+                if last.today.looksTheSame(as: today) { continue }
                 entries.append(WeekEntry(today: today, week: last.week))
             } else {
                 entries.append(entry(for: today))
@@ -90,6 +91,8 @@ struct WeekWidgetView: View {
                         }
                     }
                 }
+                // Larger text never fits, and it takes time to find that out.
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 .padding(.horizontal, textSize.isTooLargeForPicture ? 12 : 16)
                 .padding(.vertical, 6)
                 .foregroundStyle(groundInk)
@@ -98,6 +101,15 @@ struct WeekWidgetView: View {
             NoPlace(moon: entry.today.report.moon, hasBackground: hasBackground)
                 .environment(\.timeZone, entry.today.report.timeZone)
         }
+    }
+}
+
+private extension SkyReportEntry {
+    /// For the same day. Most entries are only for a new Illumination, which this widget does not show with a Place. iOS
+    /// draws all entries at once and stops a widget that needs more than 30 seconds, so these entries are too expensive.
+    func looksTheSame(as other: SkyReportEntry) -> Bool {
+        place != nil && report.sun?.nextEvent?.time == other.report.sun?.nextEvent?.time
+            && report.timeDifference == other.report.timeDifference
     }
 }
 
