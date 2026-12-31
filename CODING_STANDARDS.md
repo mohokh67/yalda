@@ -119,6 +119,16 @@ Only the standards that no linter or formatter enforces.
   its dark parts transparent, as `MoonPicture` does.
 - **Calculate the contrast of a widget with a lighter background too.** On the Home Screen of iOS 27, a layer of glass
   adds white to the background: about 13% at the top and 6% at the bottom. White text loses contrast, black text does not.
+- **On the Lock Screen, bright can become dark.** iOS shows a widget there in one color. On a light wallpaper, white becomes
+  dark gray and black disappears, and the widget cannot know it. So do not show with bright and dark what the user must know:
+  draw only the lit side of the Moon, as `MoonPicture` does, and add a text or a number. Check it on a light and on a dark
+  wallpaper.
+- **Check the layout of a Lock Screen widget on the Lock Screen of the simulator.** iOS uses other text sizes there than in the
+  app, and does not change them with the text size of the phone, so `FittingText` has no effect.
+- **A time in a widget needs the Place and the time difference next to it**, as `PlaceName` shows them. If a size has no room
+  for them, do not support it.
+- **The user reads the name and the description of a widget for each of its sizes**, also when adding one to the Lock Screen. If
+  they are not correct for a new size, make a new widget.
 - **To test a new timeline in the simulator, install the app again.** iOS then asks each widget, also when the app is
   closed. After a change of the Place in the widget, iOS can show an old timeline from its cache.
 - **Do not put a flexible frame around text in a `ViewThatFits` without `fixedSize` or a layout priority.** The view then

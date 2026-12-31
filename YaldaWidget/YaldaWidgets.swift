@@ -7,5 +7,7 @@ struct YaldaWidgets: WidgetBundle {
         TodayWidget()
         WeekWidget()
         MoonWidget()
+        NextEventWidget()
+        MoonPhaseWidget()
     }
 }

@@ -46,7 +46,8 @@ The main screen has one column on normal iPhone screens and two columns on the i
 | Today | Medium | The same, plus Golden Hour and Moon Phase |
 | Week | Large | 7 days, each with Sunrise, Sunset, Daylight and Moon Phase |
 | Moon | Small | Moon Phase, Illumination, next Full Moon. It works with no Place |
-| Lock Screen | Lock Screen sizes | Next Event and Moon Phase |
+| Next Event | Lock Screen, wide | The Next Event with its time |
+| Moon Phase | Lock Screen, round and wide | Moon Phase, Illumination. It works with no Place |
 
 A new widget uses the first saved Place. The user can change the Place for each widget.
 
@@ -58,7 +59,7 @@ A new widget uses the first saved Place. The user can change the Place for each 
 - Only a Visible Eclipse shows for a Place. With no Place, the next eclipses worldwide show.
 - The Moon picture is upside down for Places south of the equator.
 - The time format and the light or dark mode follow the phone. Times show to the minute.
-- VoiceOver and large text work on all screens and widgets.
+- VoiceOver and large text work on all screens and widgets. Only on the Lock Screen, iOS does not change the size of the text.
 
 ## Technology
 
