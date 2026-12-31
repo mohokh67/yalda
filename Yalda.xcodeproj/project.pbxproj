@@ -44,10 +44,26 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		A10000000000000000000004 /* Yalda */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Yalda; sourceTree = "<group>"; };
-		A10000000000000000000005 /* Config */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Config; sourceTree = "<group>"; };
-		A1000000000000000000001B /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Shared; sourceTree = "<group>"; };
-		A1000000000000000000001C /* YaldaWidget */ = {isa = PBXFileSystemSynchronizedRootGroup; path = YaldaWidget; sourceTree = "<group>"; };
+		A10000000000000000000004 /* Yalda */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Yalda;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000005 /* Config */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Config;
+			sourceTree = "<group>";
+		};
+		A1000000000000000000001B /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		A1000000000000000000001C /* YaldaWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = YaldaWidget;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -133,8 +149,8 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				A1000000000000000000001C /* YaldaWidget */,
 				A1000000000000000000001B /* Shared */,
+				A1000000000000000000001C /* YaldaWidget */,
 			);
 			name = YaldaWidget;
 			packageProductDependencies = (
