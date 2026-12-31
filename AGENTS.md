@@ -21,7 +21,7 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the root. See `docs/agents/
 - `Shared`: the code and the texts that the app and the widgets use, such as the list of Places and the colors of the sky.
 - `Config`: all build settings. The bundle IDs and the App Group come from `APP_ID` in `Yalda.xcconfig`.
 
-Xcode finds new files in these folders by itself, so do not add them to `project.pbxproj`.
+Xcode finds new files in these folders by itself, so do not add them to `project.pbxproj`. The one exception is the `LICENSE` of Astronomy Engine: the package does not give it to the app, and the About screen shows it.
 
 ### Build and checks
 

@@ -11,6 +11,7 @@ struct MainScreen: View {
     @State private var selectedDate: CalendarDate?
     @State private var isShowingPlaces = false
     @State private var isPickingDate = false
+    @State private var isShowingAbout = false
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
@@ -25,13 +26,16 @@ struct MainScreen: View {
         .sheet(isPresented: $isShowingPlaces) {
             PlacesScreen(store: store, finder: finder)
         }
+        .sheet(isPresented: $isShowingAbout) {
+            AboutScreen()
+        }
         .onChange(of: scenePhase) {
             if scenePhase == .active { finder.update() }
         }
         // A tap on a widget. It shows the same day at the same Place, also when a sheet is open.
         .onOpenURL { link in
             store.select(SavedPlace.id(in: link))
-            (selectedDate, isShowingPlaces, isPickingDate) = (nil, false, false)
+            (selectedDate, isShowingPlaces, isPickingDate, isShowingAbout) = (nil, false, false, false)
         }
         // After the user deletes the last Place, the app is as at the first start.
         .onChange(of: store.places.isEmpty) { _, isEmpty in
@@ -42,7 +46,8 @@ struct MainScreen: View {
     private func page(for place: SavedPlace?, now: Date) -> some View {
         PlacePage(
             store: store, place: place, isLastKnown: place?.isCurrentLocation == true && finder.problem != nil,
-            now: now, selectedDate: $selectedDate, isPickingDate: $isPickingDate, showPlaces: { isShowingPlaces = true }
+            now: now, selectedDate: $selectedDate, isPickingDate: $isPickingDate, showPlaces: { isShowingPlaces = true },
+            showAbout: { isShowingAbout = true }
         )
     }
 }
@@ -56,6 +61,7 @@ private struct PlacePage: View {
     @Binding var selectedDate: CalendarDate?
     @Binding var isPickingDate: Bool
     let showPlaces: () -> Void
+    let showAbout: () -> Void
 
     var body: some View {
         let report = SkyReport(
@@ -64,7 +70,7 @@ private struct PlacePage: View {
         let today = CalendarDate(of: now, in: report.timeZone)
         HorizonScreen(
             store: store, place: place, isLastKnown: isLastKnown, report: report, selectedDate: $selectedDate,
-            showPlaces: showPlaces, pickDate: { isPickingDate = true }
+            showPlaces: showPlaces, pickDate: { isPickingDate = true }, showAbout: showAbout
         )
         // The user selected the date of Today, or midnight came. The screen then changes again at the next midnight.
         // A swipe to a Place where this date is Today does not change the selection.

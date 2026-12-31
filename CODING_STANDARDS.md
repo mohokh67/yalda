@@ -58,6 +58,9 @@ Only the standards that no linter or formatter enforces.
 - **User text is in `Localizable.xcstrings`**, with a comment for the translator. If you use a text in
   a second location, change its comment, also the one in the code. Only the reason for a permission is in
   `Config/App.xcconfig`. Xcode includes it when it exports the texts for translation.
+- **Each sentence about privacy in `AboutScreen` must be true for the code.** If the app or a widget sends or saves new
+  data, correct the text in the same PR. Do not write that Apple gets "only" this data, because the code cannot prove it.
+- **Show a license from its `LICENSE` file**, as `AboutScreen` does. Do not copy it into the texts of the app.
 - **Colors that change with light and dark mode** are in `SkyColors` or `LightColors`, not in a view.
 - **Check text next to a picture on a narrow screen too**: 375 points wide, 12-hour time, and the
   largest text size that is not an accessibility size. The largest size has a different layout, so it
@@ -94,7 +97,8 @@ Only the standards that no linter or formatter enforces.
 - **Core Location can report an error after it gave a position**, for the same request. Ignore an error when no
   request is open, as `CurrentLocationFinder` does.
 - **An answer can come some seconds later.** The user can swipe, delete or select a different Place in that
-  time. A late answer must not change the Place on the screen, or bring back a Place that the user deleted.
+  time. A late answer must not change the Place on the screen, or bring back a Place that the user deleted. Check
+  this also before you send data: the position of a Current Location that is not in the list must stay on the phone.
 - **The color of the status bar text comes from `StatusBarInk`.** iOS selects it from the brightness behind it,
   but keeps the old color on a sky that is not clearly light or dark. Test with a swipe from a night sky to a
   sky at dawn, because a new start of the app does not show the fault.

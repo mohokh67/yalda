@@ -12,6 +12,7 @@ struct HorizonScreen: View {
     @Binding var selectedDate: CalendarDate?
     let showPlaces: () -> Void
     let pickDate: () -> Void
+    let showAbout: () -> Void
 
     static let sideMargin: CGFloat = 22
 
@@ -160,6 +161,17 @@ struct HorizonScreen: View {
         }
         ComingUp(report: report, sky: sky)
             .padding(.top, 34)
+        Button(action: showAbout) {
+            Label("About Yalda", systemImage: "info.circle")
+                .font(.subheadline)
+                .frame(minHeight: 44)
+                .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(sky.groundInk)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, Self.sideMargin)
+        .padding(.top, 24)
     }
 
     /// A label, so that nobody reads the times as times of the phone.
