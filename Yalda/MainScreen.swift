@@ -82,7 +82,13 @@ private struct PlacePage: View {
             if selectedDate == oldToday, store.isOnScreen(place) { selectedDate = nil }
         }
         // Only the page on the screen opens it, and not the pages next to it.
-        .sheet(isPresented: Binding { isPickingDate && store.isOnScreen(place) } set: { isPickingDate = $0 }) {
+        .sheet(
+            isPresented: Binding {
+                isPickingDate && store.isOnScreen(place)
+            } set: {
+                isPickingDate = $0
+            }
+        ) {
             DatePickerScreen(report: report, selectedDate: $selectedDate)
         }
     }

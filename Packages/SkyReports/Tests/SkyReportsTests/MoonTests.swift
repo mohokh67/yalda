@@ -186,15 +186,16 @@ let fullMoonLimit = 60.0
 
     @Test(arguments: USNODay.all)
     func areFullMinutes(usno: USNODay) throws {
-        let times: [Date] = switch try moonriseAndMoonset(on: usno) {
-        case .risesOrSets(let moonrise, let moonset):
-            [moonrise, moonset].map { event in
-                switch event {
-                case .onThisDay(let time), .notOnThisDay(next: let time): time
+        let times: [Date] =
+            switch try moonriseAndMoonset(on: usno) {
+            case .risesOrSets(let moonrise, let moonset):
+                [moonrise, moonset].map { event in
+                    switch event {
+                    case .onThisDay(let time), .notOnThisDay(next: let time): time
+                    }
                 }
+            case .staysUp(let next), .staysDown(let next): [next]
             }
-        case .staysUp(let next), .staysDown(let next): [next]
-        }
         for time in times { #expect(isFullMinute(time, in: usno.place.timeZone)) }
     }
 
@@ -253,11 +254,12 @@ let fullMoonLimit = 60.0
 
     @Test(arguments: USNODay.all)
     func theMoonStaysUpOrDownOnlyWhenUSNOSaysSo(usno: USNODay) throws {
-        let (staysUp, staysDown) = switch try moonriseAndMoonset(on: usno) {
-        case .risesOrSets: (false, false)
-        case .staysUp: (true, false)
-        case .staysDown: (false, true)
-        }
+        let (staysUp, staysDown) =
+            switch try moonriseAndMoonset(on: usno) {
+            case .risesOrSets: (false, false)
+            case .staysUp: (true, false)
+            case .staysDown: (false, true)
+            }
         #expect(staysUp == usno.isMoonAlwaysUp)
         #expect(staysDown == usno.isMoonAlwaysDown)
     }

@@ -61,7 +61,8 @@ private struct ComingEvent<Picture: View, Details: View>: View {
 
     var body: some View {
         // Very large text needs the full width.
-        let layout = textSize.isAccessibilitySize
+        let layout =
+            textSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
             : AnyLayout(HStackLayout(alignment: .top, spacing: 14))
         layout {

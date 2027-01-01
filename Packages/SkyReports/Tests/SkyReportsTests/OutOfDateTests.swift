@@ -66,7 +66,9 @@ import Testing
         let day = SkyReport(place: usno.place, day: usno.noon, now: usno.noon, phoneTimeZone: usno.place.timeZone).day
         let reports = reports(for: usno.place, from: day.start, through: day.end, phoneTimeZone: usno.place.timeZone)
         #expect(reports.last?.moment == day.end)
-        let changes = zip(reports, reports.dropFirst()).filter { $0.report.sun?.nextEvent?.time != $1.report.sun?.nextEvent?.time }
+        let changes = zip(reports, reports.dropFirst()).filter {
+            $0.report.sun?.nextEvent?.time != $1.report.sun?.nextEvent?.time
+        }
         let events = (usno.sunsets + [usno.sunrise].compactMap(\.self)).sorted()
         #expect(changes.count == events.count)
         #expect(zip(changes.map(\.1.moment), events).allSatisfy(isClose))

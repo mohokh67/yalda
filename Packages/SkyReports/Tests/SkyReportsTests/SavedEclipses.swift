@@ -40,17 +40,19 @@ struct CatalogEclipse: Sendable, CustomTestStringConvertible {
     private init(row: Substring) throws {
         let columns = row.split(separator: " ").map(String.init)
         let format = Date.ParseStrategy(
-            format: "\(year: .defaultDigits) \(month: .abbreviated) \(day: .twoDigits) \(hour: .twoDigits(clock: .twentyFourHour, hourCycle: .zeroBased)):\(minute: .twoDigits):\(second: .twoDigits)",
+            format:
+                "\(year: .defaultDigits) \(month: .abbreviated) \(day: .twoDigits) \(hour: .twoDigits(clock: .twentyFourHour, hourCycle: .zeroBased)):\(minute: .twoDigits):\(second: .twoDigits)",
             locale: Locale(identifier: "en_US_POSIX"), timeZone: .gmt
         )
         maximum = try Date(columns[1...4].joined(separator: " "), strategy: format) - #require(Double(columns[5]))
-        kind = switch columns[8].first {
-        case "P": .partial
-        case "A": .annular
-        // "H" is for hybrid: total at the maximum, and annular where the path of the shadow starts or ends.
-        case "T", "H": .total
-        default: nil
-        }
+        kind =
+            switch columns[8].first {
+            case "P": .partial
+            case "A": .annular
+            // "H" is for hybrid: total at the maximum, and annular where the path of the shadow starts or ends.
+            case "T", "H": .total
+            default: nil
+            }
         details = columns[9...].map(Double.init)
     }
 
@@ -107,6 +109,8 @@ struct USNOSolarEclipse: Decodable, Sendable, CustomTestStringConvertible {
         /// The percentage of the Sun that is covered at the maximum, such as "15.2%". USNO also gives it when the
         /// maximum is below the horizon.
         let obscuration: String
+        // The name in the file from USNO.
+        // swift-format-ignore: AlwaysUseLowerCamelCase
         let local_data: [Phenomenon]
     }
 

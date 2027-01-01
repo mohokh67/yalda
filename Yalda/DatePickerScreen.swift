@@ -20,8 +20,8 @@ struct DatePickerScreen: View {
                     in: dates.lowerBound.noon(in: timeZone)...dates.upperBound.noon(in: timeZone),
                     displayedComponents: .date
                 )
-                    .datePickerStyle(.graphical)
-                    .padding(.horizontal)
+                .datePickerStyle(.graphical)
+                .padding(.horizontal)
             }
             .navigationTitle("Pick a date")
             .navigationBarTitleDisplayMode(.inline)

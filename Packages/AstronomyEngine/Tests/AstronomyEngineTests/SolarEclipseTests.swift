@@ -72,7 +72,7 @@ private struct SavedSolarEclipse: Decodable {
 
     func time(of phenomenon: String) throws -> Date? {
         guard let properties = response.properties,
-              let moment = properties.localData.first(where: { $0.phenomenon == phenomenon })
+            let moment = properties.localData.first(where: { $0.phenomenon == phenomenon })
         else { return nil }
         let day = String(format: "%04d-%02d-%02d", properties.year, properties.month, try #require(Int(moment.day)))
         return try Date("\(day)T\(moment.time)Z", strategy: Date.ISO8601FormatStyle(includingFractionalSeconds: true))

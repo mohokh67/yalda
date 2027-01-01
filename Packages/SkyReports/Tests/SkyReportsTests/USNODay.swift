@@ -103,23 +103,25 @@ struct USNODay: Sendable, CustomTestStringConvertible {
             try #require(phasesByUSNOName[data.closestphase.phase]), try #require(phasesByUSNOName[data.curphase])
         )
         nearestFullMoon = nearest == .fullMoon ? moment : nil
-        phase = if calendar.isDate(moment, inSameDayAs: noon) {
-            nearest
-        } else if name == nearest {
-            switch (nearest, moment < noon) {
-            case (.newMoon, false): .waningCrescent
-            case (.newMoon, true): .waxingCrescent
-            case (.fullMoon, false): .waxingGibbous
-            case (.fullMoon, true): .waningGibbous
-            default: throw CocoaError(.formatting)
+        phase =
+            if calendar.isDate(moment, inSameDayAs: noon) {
+                nearest
+            } else if name == nearest {
+                switch (nearest, moment < noon) {
+                case (.newMoon, false): .waningCrescent
+                case (.newMoon, true): .waxingCrescent
+                case (.fullMoon, false): .waxingGibbous
+                case (.fullMoon, true): .waningGibbous
+                default: throw CocoaError(.formatting)
+                }
+            } else {
+                name
             }
-        } else {
-            name
-        }
 
         // The Sun is up before each Sunset, and after a Sunrise that is the last event of the day.
         let horizonEvents = self.events.filter { ["Rise", "Set"].contains($0.name) }
-        var isUp = horizonEvents.first?.name == "Set"
+        var isUp =
+            horizonEvents.first?.name == "Set"
             || data.sundata.contains { $0.phen == "Object continuously above the Horizon" }
         let midnight = try instant("00:00")
         var (times, start) = ([DateInterval](), midnight)
@@ -220,7 +222,8 @@ struct TestCases: Decodable {
 
     static func place(named name: String) throws -> SkyReports.Place {
         let cases = try saved.get()
-        let places = cases.places
+        let places =
+            cases.places
             + [cases.shortDaysAndNights, cases.lightPeriods, cases.solarEclipses, cases.firstAndLastYears].flatMap(\.places)
         let place = try #require(places.first { $0.name == name })
         return SkyReports.Place(

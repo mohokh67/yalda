@@ -152,10 +152,12 @@ struct SunDisc: View {
             .background {
                 let glow = RGB(0xFFF2B8).color
                 Circle()
-                    .fill(RadialGradient(
-                        colors: [glow.opacity(0.75), glow.opacity(0)],
-                        center: .center, startRadius: 8, endRadius: ArcGeometry.sunSize * 1.5
-                    ))
+                    .fill(
+                        RadialGradient(
+                            colors: [glow.opacity(0.75), glow.opacity(0)],
+                            center: .center, startRadius: 8, endRadius: ArcGeometry.sunSize * 1.5
+                        )
+                    )
                     .frame(width: ArcGeometry.sunSize * 3, height: ArcGeometry.sunSize * 3)
                     // The Sun loses its glow while it goes below the horizon.
                     .opacity(min(max(altitude + 2, 0), 2) / 2)

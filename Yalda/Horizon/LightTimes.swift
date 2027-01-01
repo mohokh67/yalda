@@ -46,10 +46,14 @@ private struct LightSection<Content: View>: View {
                 .font(.title3.weight(.semibold))
                 .accessibilityAddTraits(.isHeader)
             if !textSize.isAccessibilitySize {
-                MorningAndEvening { Text("Morning") } evening: { Text("Evening") }
-                    .font(.footnote)
-                    // VoiceOver reads these words in each row.
-                    .accessibilityHidden(true)
+                MorningAndEvening {
+                    Text("Morning")
+                } evening: {
+                    Text("Evening")
+                }
+                .font(.footnote)
+                // VoiceOver reads these words in each row.
+                .accessibilityHidden(true)
             }
             content
         }
@@ -132,7 +136,8 @@ private struct MorningAndEvening<Morning: View, Evening: View>: View {
     @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
-        let layout = textSize.isAccessibilitySize
+        let layout =
+            textSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
             : AnyLayout(HStackLayout(alignment: .top, spacing: columnSpacing))
         layout {

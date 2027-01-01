@@ -49,13 +49,14 @@ extension EclipseCourse {
         let maximum = eclipse.peak.date
         self.maximum = maximum
         period = Self.period(around: maximum, discs: Discs.sunAndMoonWorldwide)
-        let kind: SkyReport.Eclipse.Kind = switch eclipse.kind {
-        case ECLIPSE_TOTAL: .total
-        case ECLIPSE_ANNULAR: .annular
-        // The library looks only at the center of the shadow. When the center misses the Earth, its
-        // edge can still touch the Earth near a pole. This occurs 3 times from 2001 to 2100.
-        default: Discs.sunAndMoonWorldwide(at: maximum).kind
-        }
+        let kind: SkyReport.Eclipse.Kind =
+            switch eclipse.kind {
+            case ECLIPSE_TOTAL: .total
+            case ECLIPSE_ANNULAR: .annular
+            // The library looks only at the center of the shadow. When the center misses the Earth, its
+            // edge can still touch the Earth near a pole. This occurs 3 times from 2001 to 2100.
+            default: Discs.sunAndMoonWorldwide(at: maximum).kind
+            }
         // The coverage is different at each Place.
         view = { _ in (kind, nil) }
     }

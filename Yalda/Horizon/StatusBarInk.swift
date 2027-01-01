@@ -11,11 +11,12 @@ struct StatusBarInk: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> Controller { Controller() }
 
     func updateUIViewController(_ controller: Controller, context: Context) {
-        controller.style = switch isWhite {
-        case true: .lightContent
-        case false: .darkContent
-        case nil: .default
-        }
+        controller.style =
+            switch isWhite {
+            case true: .lightContent
+            case false: .darkContent
+            case nil: .default
+            }
     }
 
     final class Controller: UIViewController {

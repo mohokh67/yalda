@@ -205,7 +205,8 @@ private extension SkyReport.Sun {
         sunset = today.last { !$0.isRise }?.time
         if today.isEmpty, let eventAfterDay = events.last {
             // Until a Sunrise the Sun is down, and until a Sunset it is up.
-            allDay = eventAfterDay.isRise
+            allDay =
+                eventAfterDay.isRise
                 ? .polarNight(nextSunrise: eventAfterDay.time)
                 : .midnightSun(nextSunset: eventAfterDay.time)
         } else {
@@ -261,13 +262,14 @@ private extension SkyReport.LightPeriods {
     ) {
         func period(from start: Date, to end: Date) -> SkyReport.Period {
             let (firstMinute, lastMinute) = (calendar.nearestMinute(to: start), calendar.nearestMinute(to: end))
-            let otherDay: SkyReport.OtherDay? = if lastMinute < day.start {
-                .dayBefore
-            } else if firstMinute >= day.end {
-                .nextDay
-            } else {
-                nil
-            }
+            let otherDay: SkyReport.OtherDay? =
+                if lastMinute < day.start {
+                    .dayBefore
+                } else if firstMinute >= day.end {
+                    .nextDay
+                } else {
+                    nil
+                }
             return SkyReport.Period(
                 start: start == morning.start.time ? nil : firstMinute,
                 end: end == evening.end.time ? nil : lastMinute,

@@ -68,7 +68,8 @@ struct AllDayEnd: View {
 
     var body: some View {
         if let next = sun.nextEvent {
-            let layout = isInOneLine
+            let layout =
+                isInOneLine
                 ? AnyLayout(HStackLayout(spacing: 5)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
             layout {
                 Text(next.title)

@@ -6,7 +6,9 @@ import Testing
     @Test func onlyTheDayWithThePresentMomentIsToday() throws {
         let tokyo = try USNODay.at("Tokyo", "2026-06-21")
         let midnight = try tokyo.time("00:00")
-        for (now, isToday) in [(midnight - 1, false), (midnight, true), (midnight + 24 * 3600 - 1, true), (midnight + 24 * 3600, false)] {
+        for (now, isToday) in [
+            (midnight - 1, false), (midnight, true), (midnight + 24 * 3600 - 1, true), (midnight + 24 * 3600, false),
+        ] {
             let report = SkyReport(place: tokyo.place, day: tokyo.noon, now: now, phoneTimeZone: phoneTimeZone)
             #expect(report.isToday == isToday)
         }
@@ -65,7 +67,8 @@ import Testing
     @Test func withNoDateItIsTheReportOfToday() throws {
         let tokyo = try USNODay.at("Tokyo", "2026-06-21")
         let now = try tokyo.time("00:30")
-        #expect(SkyReport(place: tokyo.place, date: nil, now: now, phoneTimeZone: phoneTimeZone) == report(for: tokyo.place, at: now))
+        #expect(
+            SkyReport(place: tokyo.place, date: nil, now: now, phoneTimeZone: phoneTimeZone) == report(for: tokyo.place, at: now))
     }
 
     /// In Apia, 30 December 2011 did not exist, because the island went across the date line.
@@ -78,9 +81,12 @@ import Testing
 
     @Test(arguments: ["London", "Tokyo", "Sydney", "Tromsø"])
     func canBeFrom1900To2100(place: String) throws {
-        for (date, saved) in [(CalendarDate.selectable.lowerBound, "1900-01-01"), (CalendarDate.selectable.upperBound, "2100-12-31")] {
+        for (date, saved) in [
+            (CalendarDate.selectable.lowerBound, "1900-01-01"), (CalendarDate.selectable.upperBound, "2100-12-31"),
+        ] {
             let usno = try USNODay.at(place, saved)
-            let report = SkyReport(place: usno.place, date: date, now: try instant("2026-12-30T12:00:00Z"), phoneTimeZone: phoneTimeZone)
+            let report = SkyReport(
+                place: usno.place, date: date, now: try instant("2026-12-30T12:00:00Z"), phoneTimeZone: phoneTimeZone)
             #expect(try report.day.start == usno.time("00:00"))
         }
     }
@@ -112,13 +118,16 @@ import Testing
 @Suite struct OldClocksTests {
     /// In Paris, the clocks were 9 minutes and 21 seconds ahead of UTC until 11 March 1911. In Kolkata, they were
     /// 5 h 21 min 10 s ahead of UTC until 1 January 1906, and then 5 h 30 min. So that day started at 00:08:50.
-    @Test(arguments: [("Paris", "Europe/Paris", 48.8566, 2.3522, "1900-01-01"), ("Kolkata", "Asia/Kolkata", 22.5726, 88.3639, "1906-01-01")])
+    @Test(arguments: [
+        ("Paris", "Europe/Paris", 48.8566, 2.3522, "1900-01-01"), ("Kolkata", "Asia/Kolkata", 22.5726, 88.3639, "1906-01-01"),
+    ])
     func timesAreFullMinutesOnTheClock(name: String, zone: String, latitude: Double, longitude: Double, date: String) throws {
-        let place = try Place(name: name, latitude: latitude, longitude: longitude, timeZone: #require(TimeZone(identifier: zone)))
+        let place = try Place(
+            name: name, latitude: latitude, longitude: longitude, timeZone: #require(TimeZone(identifier: zone)))
         let report = report(for: place, at: try instant("\(date)T12:00:00Z"))
         let sun = try #require(report.sun)
         guard case .morningAndEvening(let morning?, let evening?) = sun.goldenHour,
-              case .risesOrSets(.onThisDay(let moonrise), .onThisDay(let moonset)) = report.moon.riseAndSet
+            case .risesOrSets(.onThisDay(let moonrise), .onThisDay(let moonset)) = report.moon.riseAndSet
         else {
             Issue.record("\(report)")
             return

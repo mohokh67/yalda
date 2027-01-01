@@ -90,10 +90,11 @@ private func altitudeCrossing(
 ) throws -> Date? {
     let noon = Astronomy_SearchHourAngleEx(BODY_SUN, place.observer, 0, astro_time_t(try midnight(date, at: place)), 1)
     try #require(noon.status == ASTRO_SUCCESS)
-    let crossing = switch half {
-    case .morning: Astronomy_SearchAltitude(BODY_SUN, place.observer, DIRECTION_RISE, noon.time, -0.5, altitude)
-    case .evening: Astronomy_SearchAltitude(BODY_SUN, place.observer, DIRECTION_SET, noon.time, 0.5, altitude)
-    }
+    let crossing =
+        switch half {
+        case .morning: Astronomy_SearchAltitude(BODY_SUN, place.observer, DIRECTION_RISE, noon.time, -0.5, altitude)
+        case .evening: Astronomy_SearchAltitude(BODY_SUN, place.observer, DIRECTION_SET, noon.time, 0.5, altitude)
+        }
     return try crossing.eventDate
 }
 

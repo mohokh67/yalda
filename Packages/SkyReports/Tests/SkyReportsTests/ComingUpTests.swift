@@ -15,17 +15,18 @@ import Testing
     /// In Tromsø, the Sun stays up for weeks around the June Solstice, so many days have the longest
     /// Daylight. Kampala and Quito are so close to the equator that their shortest Daylight is months away
     /// from the Solstice. Singapore is a little farther north.
-    @Test(arguments: [
-        ("London", 51.5, .longestDaylight, .shortestDaylight),
-        ("Tokyo", 35.7, .longestDaylight, .shortestDaylight),
-        ("Sydney", -33.9, .shortestDaylight, .longestDaylight),
-        ("Tromsø", 69.6, .sunFarthestNorth, .sunFarthestSouth),
-        ("McMurdo", -77.8, .sunFarthestNorth, .sunFarthestSouth),
-        ("Pontianak", 0, .sunFarthestNorth, .sunFarthestSouth),
-        ("Quito", -0.18, .sunFarthestNorth, .sunFarthestSouth),
-        ("Kampala", 0.35, .sunFarthestNorth, .sunFarthestSouth),
-        ("Singapore", 1.3, .longestDaylight, .shortestDaylight),
-    ] as [(String, Double, SkyReport.Solstice.Effect, SkyReport.Solstice.Effect)])
+    @Test(
+        arguments: [
+            ("London", 51.5, .longestDaylight, .shortestDaylight),
+            ("Tokyo", 35.7, .longestDaylight, .shortestDaylight),
+            ("Sydney", -33.9, .shortestDaylight, .longestDaylight),
+            ("Tromsø", 69.6, .sunFarthestNorth, .sunFarthestSouth),
+            ("McMurdo", -77.8, .sunFarthestNorth, .sunFarthestSouth),
+            ("Pontianak", 0, .sunFarthestNorth, .sunFarthestSouth),
+            ("Quito", -0.18, .sunFarthestNorth, .sunFarthestSouth),
+            ("Kampala", 0.35, .sunFarthestNorth, .sunFarthestSouth),
+            ("Singapore", 1.3, .longestDaylight, .shortestDaylight),
+        ] as [(String, Double, SkyReport.Solstice.Effect, SkyReport.Solstice.Effect)])
     func givesTheLongestOrTheShortestDaylightAtThePlace(
         name: String, latitude: Double, inJune: SkyReport.Solstice.Effect, inDecember: SkyReport.Solstice.Effect
     ) throws {
@@ -213,7 +214,8 @@ private func nextSolarEclipse(at place: String, from date: String) throws -> Sky
     func isTheHighestOneAboveTheHorizon(nasa: LocalSolarEclipse) throws {
         let moments = try #require(nasa.eclipse)
         let next = try nextSolarEclipse(at: nasa.place, from: nasa.date)
-        let (time, coverage) = try moments.coverageAt.map { ($0.time, $0.coverage) }
+        let (time, coverage) =
+            try moments.coverageAt.map { ($0.time, $0.coverage) }
             ?? (moments.maximum, #require(moments.coverage))
         #expect(isClose(next.maximum, time))
         #expect(abs(Double(try #require(next.coverage)) - coverage) <= coverageLimit)
@@ -240,11 +242,12 @@ private func nextSolarEclipse(at place: String, from date: String) throws -> Sky
     typealias Eclipse = KeyPath<SkyReport.ComingUp, SkyReport.Eclipse> & Sendable
 
     /// An eclipse in progress stays. In Rome and London, the horizon ends these eclipses, and not the shadow.
-    @Test(arguments: [
-        (nil, "2027-02-01", \.solarEclipse), (nil, "2026-08-27", \.lunarEclipse),
-        ("London", "2026-08-01", \.solarEclipse), ("Rome", "2026-08-01", \.solarEclipse),
-        ("London", "2026-08-01", \.lunarEclipse), ("Tokyo", "2026-03-01", \.lunarEclipse),
-    ] as [(String?, String, Eclipse)])
+    @Test(
+        arguments: [
+            (nil, "2027-02-01", \.solarEclipse), (nil, "2026-08-27", \.lunarEclipse),
+            ("London", "2026-08-01", \.solarEclipse), ("Rome", "2026-08-01", \.solarEclipse),
+            ("London", "2026-08-01", \.lunarEclipse), ("Tokyo", "2026-03-01", \.lunarEclipse),
+        ] as [(String?, String, Eclipse)])
     func staysUntilThePersonSeesNothingOfIt(place: String?, date: String, eclipse: Eclipse) throws {
         let place = try place.map(TestCases.place)
         func next(at now: Date) -> SkyReport.Eclipse { report(for: place, at: now).comingUp()[keyPath: eclipse] }
