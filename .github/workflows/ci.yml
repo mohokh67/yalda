@@ -1,7 +1,8 @@
 name: CI
 
-# Runs for each pull request, also for a draft, and again for each new commit.
-# You can also start it by hand from the Actions tab.
+# Runs for each pull request, also for a draft, and again after each push. For an
+# outside contributor, the maintainer must approve each run first. You can also start
+# it by hand from the Actions tab, but that run does not count for a required check.
 on:
   pull_request:
   workflow_dispatch:
@@ -9,15 +10,15 @@ on:
 permissions:
   contents: read
 
-# A new commit stops the run of the commit before it. The group uses the number of
-# the pull request, because two forks can have branches with the same name.
+# A new push stops the run of the push before it. For a pull request, the ref has its
+# number. Do not use the branch name, because two forks can have the same one.
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.ref }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   ci:
-    # Linux, because a macOS runner uses 10 times the minutes in a private repo.
+    # Linux runs only the package tests. It cannot build the app, so run the script on a Mac too.
     runs-on: ubuntu-24.04
     container: swift:6.4.4-noble
     timeout-minutes: 10

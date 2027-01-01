@@ -22,6 +22,8 @@ Only the standards that no linter or formatter enforces.
 - **`scripts/ci.sh` is the one source of truth for checks.** The GitHub workflow only calls it.
   Pin each GitHub Action to a commit.
   It must show each check that a system skips.
+- **CI must report on each PR.** Do not limit its `pull_request` trigger to some types or paths. A
+  required check that does not run blocks the merge, and a run by hand does not count.
 - **The Sky Report has the rules.** A screen or a widget shows only values of a Sky Report. If it
   must compare times or heights to know what to say, that rule goes into the Sky Report.
 - **Tests of Sun and Moon data use the Sky Report.** Do not test its internal types. Only the
