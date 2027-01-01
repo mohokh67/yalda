@@ -287,6 +287,9 @@
     "Privacy" : {
       "comment" : "On the screen \"About Yalda\", the title above the text about the information of the user"
     },
+    "Privacy policy" : {
+      "comment" : "On the screen \"About Yalda\", below \"Privacy\". A link to the privacy policy on the web"
+    },
     "Search isn't available" : {
       "comment" : "There is no internet, or the search service does not answer"
     },

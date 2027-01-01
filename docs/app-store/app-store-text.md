@@ -112,9 +112,9 @@ Type the values in square brackets into App Store Connect only, not into this fi
 
 | Field | Value |
 | --- | --- |
-| Support URL | [SUPPORT ADDRESS]. It must start with `https://` and lead to a page that says how to contact you. The page of the privacy policy can do this too |
+| Support URL | `https://koolstuff.app/products/yalda/privacy/`. It must lead to a page that says how to contact you, and the privacy policy does |
 | Marketing URL | Leave it empty |
-| Privacy Policy URL | [PRIVACY POLICY ADDRESS] |
+| Privacy Policy URL | `https://koolstuff.app/products/yalda/privacy/` |
 | Copyright | 2026 [OWNER NAME]. Use the year of the release |
 | Primary language | English (U.K.), because the text uses "postcode" |
 | Price | Free |
