@@ -10,7 +10,8 @@ struct MoonBand: View {
     @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
-        let layout = textSize.isAccessibilitySize
+        let layout =
+            textSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 18))
             : AnyLayout(HStackLayout(spacing: 22))
         layout {

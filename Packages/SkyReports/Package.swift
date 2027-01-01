@@ -5,10 +5,10 @@ let package = Package(
     name: "SkyReports",
     platforms: [.iOS(.v26), .macOS(.v26)],
     products: [
-        .library(name: "SkyReports", targets: ["SkyReports"]),
+        .library(name: "SkyReports", targets: ["SkyReports"])
     ],
     dependencies: [
-        .package(path: "../AstronomyEngine"),
+        .package(path: "../AstronomyEngine")
     ],
     targets: [
         .target(name: "SkyReports", dependencies: ["AstronomyEngine"]),

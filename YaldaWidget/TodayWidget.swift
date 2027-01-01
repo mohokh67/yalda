@@ -319,14 +319,16 @@ private struct GoldenHour<Row: View>: View {
             let (morning, evening) = (morning.map { PeriodText($0, in: timeZone) }, evening.map { PeriodText($0, in: timeZone) })
             let tooHigh = String(localized: "None, because the Sun stays too high")
             let spoken = [
-                String(localized: "Morning, \(morning?.spoken ?? tooHigh)"), String(localized: "Evening, \(evening?.spoken ?? tooHigh)"),
+                String(localized: "Morning, \(morning?.spoken ?? tooHigh)"),
+                String(localized: "Evening, \(evening?.spoken ?? tooHigh)"),
             ]
-            let text = switch (morning, evening) {
-            case let (morning?, evening?): Text("\(morning.inOneLine) and \(evening.inOneLine)")
-            case let (morning?, nil): Text("Morning, \(morning.inOneLine)")
-            case let (nil, evening?): Text("Evening, \(evening.inOneLine)")
-            case (nil, nil): Text("None")
-            }
+            let text =
+                switch (morning, evening) {
+                case let (morning?, evening?): Text("\(morning.inOneLine) and \(evening.inOneLine)")
+                case let (morning?, nil): Text("Morning, \(morning.inOneLine)")
+                case let (nil, evening?): Text("Evening, \(evening.inOneLine)")
+                case (nil, nil): Text("None")
+                }
             return text.accessibilityLabel(Text(verbatim: spoken.joined(separator: ", ")))
         case .unbroken(let period):
             let text = PeriodText(period, in: timeZone)

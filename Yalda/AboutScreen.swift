@@ -11,14 +11,18 @@ struct AboutScreen: View {
             List {
                 Section("Sun and Moon data") {
                     Text("Yalda uses Astronomy Engine by Don Cross to calculate all Sun and Moon data on your iPhone.")
-                    Text("Yalda changed one value in Astronomy Engine, the size of the Earth's shadow, so that the times of a Lunar Eclipse are closer to NASA's.")
+                    Text(
+                        "Yalda changed one value in Astronomy Engine, the size of the Earth's shadow, so that the times of a Lunar Eclipse are closer to NASA's."
+                    )
                     Link("Astronomy Engine on GitHub", destination: URL(string: "https://github.com/cosinekitty/astronomy")!)
                 }
                 Section("Privacy") {
                     Text("Yalda has no account, ads, analytics or tracking.")
                     Text("The list of your saved places stays on this iPhone. A backup of your iPhone can include it.")
                     Text("When you search for a place, Apple processes the text that you type and the result that you select.")
-                    Text("If Current Location is in your list, Yalda sends your position to Apple to get the name and time zone of that place.")
+                    Text(
+                        "If Current Location is in your list, Yalda sends your position to Apple to get the name and time zone of that place."
+                    )
                     Link("Privacy policy", destination: URL(string: "https://koolstuff.app/products/yalda/privacy/")!)
                 }
                 Section("License of Astronomy Engine") {

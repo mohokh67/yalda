@@ -40,8 +40,12 @@ struct NextDays: View {
                 if report.isToday {
                     row
                 } else {
-                    Button { selectedDate = report.date } label: { row }
-                        .buttonStyle(.plain)
+                    Button {
+                        selectedDate = report.date
+                    } label: {
+                        row
+                    }
+                    .buttonStyle(.plain)
                 }
             }
         }

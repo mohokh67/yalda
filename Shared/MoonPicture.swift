@@ -70,10 +70,12 @@ struct MoonPicture: View {
     }
 
     private func drawSurface(in context: inout GraphicsContext, disc: Path, radius: CGFloat) {
-        context.fill(disc, with: .radialGradient(
-            Gradient(colors: [RGB(0xFBF7EC).color, RGB(0xEDE7D8).color, RGB(0xC9C3B6).color]),
-            center: .zero, startRadius: 0, endRadius: radius * 1.05
-        ))
+        context.fill(
+            disc,
+            with: .radialGradient(
+                Gradient(colors: [RGB(0xFBF7EC).color, RGB(0xEDE7D8).color, RGB(0xC9C3B6).color]),
+                center: .zero, startRadius: 0, endRadius: radius * 1.05
+            ))
         context.addFilter(.blur(radius: radius * 0.04))
         context.fill(path(of: Self.plains, radius: radius), with: .color(RGB(0x8F8C8A).color.opacity(0.6)))
         context.fill(path(of: Self.craters, radius: radius), with: .color(.white.opacity(0.85)))

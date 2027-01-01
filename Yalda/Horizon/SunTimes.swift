@@ -61,7 +61,7 @@ struct SunTimes: View {
         guard geometry.hasRoomForTimes else { return nil }
         let high = sun.path.filter { geometry.y(altitude: $0.altitude) < geometry.rise - daylightHeight }
         guard let sunrise = sun.sunrise, let sunset = sun.sunset, sunrise < sunset,
-              let first = high.first, let last = high.last
+            let first = high.first, let last = high.last
         else { return nil }
         return [
             0...day.fraction(at: sunrise),

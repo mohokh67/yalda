@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   ci:
-    # Linux runs only the package tests. It cannot build the app, so run the script on a Mac too.
+    # Linux shows a difference between macOS and Linux. It cannot build the app, so ci-mac does.
     runs-on: ubuntu-24.04
     container: swift:6.4.4-noble
     timeout-minutes: 10
@@ -26,4 +26,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - run: scripts/ci.sh
+
+  ci-mac:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      # The format check can give other results with another version of Swift. Use the
+      # Xcode with the Swift version of the container above. GitHub can remove an old
+      # Xcode from its image. Then change this path, and the container too.
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: brew install shellcheck actionlint
       - run: scripts/ci.sh

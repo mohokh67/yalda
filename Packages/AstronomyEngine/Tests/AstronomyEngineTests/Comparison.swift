@@ -38,9 +38,10 @@ struct Comparison {
             return
         }
         for (expected, actual) in zip(reference, calculated) {
-            results.append(Result(
-                difference: abs(expected - actual), label: label, decidesResult: decidesResult, details: details
-            ))
+            results.append(
+                Result(
+                    difference: abs(expected - actual), label: label, decidesResult: decidesResult, details: details
+                ))
         }
     }
 

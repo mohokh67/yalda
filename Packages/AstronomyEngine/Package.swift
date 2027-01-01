@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
     name: "AstronomyEngine",
     products: [
-        .library(name: "AstronomyEngine", targets: ["AstronomyEngine"]),
+        .library(name: "AstronomyEngine", targets: ["AstronomyEngine"])
     ],
     targets: [
         .target(

@@ -48,7 +48,11 @@ struct PlacePager<Page: View>: View {
     }
 
     private var placeOnScreen: Binding<SavedPlace.ID?> {
-        Binding { store.selectedID } set: { if let id = $0 { store.select(id) } }
+        Binding {
+            store.selectedID
+        } set: {
+            if let id = $0 { store.select(id) }
+        }
     }
 }
 

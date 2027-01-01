@@ -31,9 +31,10 @@ import Testing
 
     @Test func theDayCanBeDifferentFromToday() throws {
         let london = try USNODay.at("London", "2026-06-21")
-        let sun = try #require(SkyReport(
-            place: london.place, day: london.noon, now: instant("2026-12-30T12:00:00Z"), phoneTimeZone: phoneTimeZone
-        ).sun)
+        let sun = try #require(
+            SkyReport(
+                place: london.place, day: london.noon, now: instant("2026-12-30T12:00:00Z"), phoneTimeZone: phoneTimeZone
+            ).sun)
         #expect(isClose(sun.sunrise, london.sunrise))
     }
 
@@ -337,10 +338,11 @@ import Testing
     }
 
     /// In Trondheim, the Sun rises and sets on this day, but it stays below 6°.
-    @Test(arguments: [
-        ("Tromsø", \.goldenHour), ("Trondheim", \.goldenHour),
-        ("Honningsvåg", \.blueHour), ("Longyearbyen", \.nauticalTwilight),
-    ] as [(String, Light)])
+    @Test(
+        arguments: [
+            ("Tromsø", \.goldenHour), ("Trondheim", \.goldenHour),
+            ("Honningsvåg", \.blueHour), ("Longyearbyen", \.nauticalTwilight),
+        ] as [(String, Light)])
     func areOneUnbrokenPeriodWhenTheSunDoesNotGoHigher(place: String, light: Light) throws {
         let periods = try periods(of: light, in: place, on: "2026-12-21")
         guard case .unbroken = periods else {
@@ -349,12 +351,13 @@ import Testing
         }
     }
 
-    @Test(arguments: [
-        ("London", "2026-06-21", \.astronomicalTwilight),
-        ("Anchorage", "2026-06-21", \.blueHour),
-        ("Tromsø", "2026-06-21", \.goldenHour),
-        ("London", "2026-12-21", \.fullDarkness),
-    ] as [(String, String, Light)])
+    @Test(
+        arguments: [
+            ("London", "2026-06-21", \.astronomicalTwilight),
+            ("Anchorage", "2026-06-21", \.blueHour),
+            ("Tromsø", "2026-06-21", \.goldenHour),
+            ("London", "2026-12-21", \.fullDarkness),
+        ] as [(String, String, Light)])
     func canGoOnAllNight(place: String, date: String, light: Light) throws {
         let periods = try periods(of: light, in: place, on: date)
         guard case .morningAndEvening(let morning?, let evening?) = periods else {
@@ -366,20 +369,22 @@ import Testing
     }
 
     /// The Sun goes to 15.1° below the horizon in London, and it stays 3.1° above it in Tromsø.
-    @Test(arguments: [
-        ("London", \.fullDarkness),
-        ("Tromsø", \.blueHour), ("Tromsø", \.civilTwilight), ("Tromsø", \.nauticalTwilight),
-        ("Tromsø", \.astronomicalTwilight), ("Tromsø", \.fullDarkness),
-    ] as [(String, Light)])
+    @Test(
+        arguments: [
+            ("London", \.fullDarkness),
+            ("Tromsø", \.blueHour), ("Tromsø", \.civilTwilight), ("Tromsø", \.nauticalTwilight),
+            ("Tromsø", \.astronomicalTwilight), ("Tromsø", \.fullDarkness),
+        ] as [(String, Light)])
     func doNotOccurWhenTheSunStaysTooHigh(place: String, light: Light) throws {
         #expect(try periods(of: light, in: place, on: "2026-06-21") == .doesNotOccur(.sunTooHigh))
     }
 
     /// At noon, the Sun is 4.4° below the horizon in Honningsvåg, and 11.7° in Longyearbyen.
-    @Test(arguments: [
-        ("Honningsvåg", \.goldenHour),
-        ("Longyearbyen", \.goldenHour), ("Longyearbyen", \.blueHour), ("Longyearbyen", \.civilTwilight),
-    ] as [(String, Light)])
+    @Test(
+        arguments: [
+            ("Honningsvåg", \.goldenHour),
+            ("Longyearbyen", \.goldenHour), ("Longyearbyen", \.blueHour), ("Longyearbyen", \.civilTwilight),
+        ] as [(String, Light)])
     func doNotOccurWhenTheSunStaysTooLow(place: String, light: Light) throws {
         #expect(try periods(of: light, in: place, on: "2026-12-21") == .doesNotOccur(.sunTooLow))
     }
@@ -426,7 +431,9 @@ import Testing
     }
 
     /// In London, the sky gets fully dark at 00:36 on 22 May. In Tromsø, the Sun sets at 00:13 on 27 July.
-    @Test(arguments: [("London", "2026-05-21", \.fullDarkness), ("Tromsø", "2026-07-26", \.civilTwilight)] as [(String, String, Light)])
+    @Test(
+        arguments: [("London", "2026-05-21", \.fullDarkness), ("Tromsø", "2026-07-26", \.civilTwilight)]
+            as [(String, String, Light)])
     func anEveningThatStartsAfterMidnightIsOnTheNextDay(place: String, date: String, light: Light) throws {
         let usno = try USNODay.at(place, "2026-06-21")
         let sun = try #require(report(for: usno.place, at: try instant("\(date)T12:00:00Z")).sun)
@@ -464,7 +471,7 @@ import Testing
     /// its highest point, at 02:01, and the Blue Hour ends at 03:16.
     @Test func theDurationIsOnlyThePartOfThisDay() throws {
         guard case .morningAndEvening(let blue?, _) = try periods(of: \.blueHour, in: "Anchorage", on: "2026-06-21"),
-              case .unbroken(let golden) = try periods(of: \.goldenHour, in: "Tromsø", on: "2026-12-21")
+            case .unbroken(let golden) = try periods(of: \.goldenHour, in: "Tromsø", on: "2026-12-21")
         else {
             Issue.record("Both occur")
             return

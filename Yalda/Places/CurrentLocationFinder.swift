@@ -99,11 +99,11 @@ final class CurrentLocationFinder: NSObject {
     /// Asks Apple for the name and the time zone. Without internet, there is no answer. The next update then tries again.
     private func findName(of place: Place) async {
         guard let item = try? await MKReverseGeocodingRequest(location: place.position)?.mapItems.first,
-              let address = item.addressRepresentations,
-              // On the sea, there is no city, but a name such as "North Atlantic Ocean".
-              let name = [address.cityName, address.cityWithContext].compactMap({ $0 }).first(where: { !$0.isEmpty }),
-              // The phone can be at a new position when the answer comes.
-              store.currentLocation == place
+            let address = item.addressRepresentations,
+            // On the sea, there is no city, but a name such as "North Atlantic Ocean".
+            let name = [address.cityName, address.cityWithContext].compactMap({ $0 }).first(where: { !$0.isEmpty }),
+            // The phone can be at a new position when the answer comes.
+            store.currentLocation == place
         else { return }
         store.updateCurrentLocation(Place(name: name, at: place.position, timeZone: item.timeZone ?? place.timeZone))
     }

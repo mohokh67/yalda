@@ -10,10 +10,11 @@ struct PageDots: UIViewRepresentable {
 
     func makeUIView(context: Context) -> UIPageControl {
         let dots = UIPageControl()
-        dots.addAction(UIAction { [store] action in
-            guard let dots = action.sender as? UIPageControl, store.places.indices.contains(dots.currentPage) else { return }
-            withAnimation { store.select(store.places[dots.currentPage].id) }
-        }, for: .valueChanged)
+        dots.addAction(
+            UIAction { [store] action in
+                guard let dots = action.sender as? UIPageControl, store.places.indices.contains(dots.currentPage) else { return }
+                withAnimation { store.select(store.places[dots.currentPage].id) }
+            }, for: .valueChanged)
         return dots
     }
 

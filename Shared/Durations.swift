@@ -17,7 +17,8 @@ extension Text {
         let sign = seconds > 0 ? "+" : "\u{2212}"
         let words = abs(seconds).words([.minutes, .seconds])
         let text = minutes == 0 ? Text("\(sign)\(rest) s") : Text("\(sign)\(minutes) min \(rest) s")
-        let label = seconds > 0
+        let label =
+            seconds > 0
             ? Text("\(words) longer than the day before")
             : Text("\(words) shorter than the day before")
         self = text.accessibilityLabel(label)

@@ -38,7 +38,8 @@ struct HorizonScreen: View {
             // The fold of iPhone Duo is at the center of the screen, and the safe area can be larger on one side.
             let insets = proxy.safeAreaInsets
             let firstWidth = hasTwoColumns ? (insets.leading + proxy.size.width + insets.trailing) / 2 - insets.leading : nil
-            let layout = hasTwoColumns
+            let layout =
+                hasTwoColumns
                 ? AnyLayout(HStackLayout(alignment: .top, spacing: 0)) : AnyLayout(VStackLayout(spacing: 0))
             ScrollView {
                 layout {
@@ -193,7 +194,8 @@ struct HorizonScreen: View {
 
     private func header(_ sky: SkyColors) -> some View {
         // Next to the buttons, there is no room for very large text.
-        let layout = textSize.isAccessibilitySize
+        let layout =
+            textSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
             : AnyLayout(HStackLayout(alignment: .top))
         return layout {

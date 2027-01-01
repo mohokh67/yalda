@@ -52,9 +52,10 @@ extension SkyReport {
     public static func nextDays(_ count: Int, place: Place?, now: Date, phoneTimeZone: TimeZone) -> [SkyReport] {
         let today = SkyReport(place: place, day: now, now: now, phoneTimeZone: phoneTimeZone)
         // The end of one day is the start of the next one, also when the clocks change or when a date does not exist.
-        return Array(sequence(first: today) {
-            SkyReport(place: place, day: $0.day.end, now: now, phoneTimeZone: phoneTimeZone)
-        }.prefix(count))
+        return Array(
+            sequence(first: today) {
+                SkyReport(place: place, day: $0.day.end, now: now, phoneTimeZone: phoneTimeZone)
+            }.prefix(count))
     }
 
     public var date: CalendarDate { CalendarDate(of: day.start, in: timeZone) }

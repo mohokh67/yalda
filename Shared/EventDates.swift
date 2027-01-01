@@ -65,11 +65,12 @@ struct PeriodText {
         func time(_ date: Date) -> String {
             date.formatted(Date.FormatStyle(timeZone: timeZone).hour().minute())
         }
-        let otherDay: String? = switch period.otherDay {
-        case .dayBefore: String(localized: "on the day before")
-        case .nextDay: String(localized: "on the next day")
-        case nil: nil
-        }
+        let otherDay: String? =
+            switch period.otherDay {
+            case .dayBefore: String(localized: "on the day before")
+            case .nextDay: String(localized: "on the next day")
+            case nil: nil
+            }
         self.otherDay = otherDay
 
         let spoken: String
@@ -77,7 +78,8 @@ struct PeriodText {
         case let (start?, end?):
             let calendar = Calendar.current(in: timeZone)
             // The interval style writes "AM" only one time. But it adds the dates when midnight is in the period.
-            visible = calendar.isDate(start, inSameDayAs: end)
+            visible =
+                calendar.isDate(start, inSameDayAs: end)
                 ? (start..<end).formatted(Date.IntervalFormatStyle(calendar: calendar, timeZone: timeZone).hour().minute())
                 : String(localized: "\(time(start)) – \(time(end))")
             spoken = String(localized: "from \(time(start)) to \(time(end))")
@@ -113,7 +115,8 @@ struct DatedPeriodText {
         let (start, end) = (period.start.formatted(dateAndTime), period.end.formatted(isOneDay ? time : dateAndTime))
         spoken = String(
             localized: "from \(start) to \(end)",
-            comment: "VoiceOver reads this for a period. The values are the times when it starts and ends. They can have a date, such as \"Monday 2 August 2027 at 09:04\""
+            comment:
+                "VoiceOver reads this for a period. The values are the times when it starts and ends. They can have a date, such as \"Monday 2 August 2027 at 09:04\""
         )
     }
 }
