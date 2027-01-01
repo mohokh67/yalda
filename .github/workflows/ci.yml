@@ -1,18 +1,18 @@
 name: CI
 
-# Uses as few Actions minutes as possible. Run scripts/ci.sh on your own computer
-# first. This workflow runs one time, when a draft pull request becomes ready. It
-# does not run again for later commits: start it by hand from the Actions tab.
+# Runs for each pull request, also for a draft, and again for each new commit.
+# You can also start it by hand from the Actions tab.
 on:
   pull_request:
-    types: [ready_for_review]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# A new commit stops the run of the commit before it. The group uses the number of
+# the pull request, because two forks can have branches with the same name.
 concurrency:
-  group: ci-${{ github.head_ref || github.ref }}
+  group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
