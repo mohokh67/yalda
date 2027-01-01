@@ -14,7 +14,7 @@ Follow the [Code of Conduct](CODE_OF_CONDUCT.md) in issues, pull requests (PRs) 
 ## What you need
 
 - **For the app:** a Mac with macOS 26 or later, and Xcode 26 or later.
-- **For the packages only:** Linux with Swift 6.2 or later is sufficient. Linux can run the package tests, but it cannot build the app.
+- **For the packages only:** Linux with Swift 6.2 or later is sufficient. Linux can run the package tests and the format check, but it cannot build the app.
 
 ## Build and run
 
@@ -52,7 +52,17 @@ Run this script before you open a PR:
 scripts/ci.sh
 ```
 
-It runs the tests of the two packages. On a Mac, it also builds the app for the simulator. GitHub runs the same script on Linux, so it does not build the app. If you change the app or the widgets, run the script on a Mac.
+It runs the tests of the two packages and checks the format of the Swift code. On a Mac, it also builds the app for the simulator. GitHub runs the same script on Linux and on a Mac. If you change the app or the widgets, run the script on a Mac.
+
+To correct the format, run this command:
+
+```sh
+swift format --in-place --recursive Yalda YaldaWidget Shared Packages
+```
+
+The settings are in [.swift-format](.swift-format). GitHub uses the Swift version of Xcode 27.3, and another version can give other results.
+
+The script also checks the scripts and the GitHub workflow, if `shellcheck` and `actionlint` are installed. To install them on a Mac, run `brew install shellcheck actionlint`.
 
 If Xcode is not in `/Applications/Xcode.app`, set `DEVELOPER_DIR` to the `Contents/Developer` folder of your Xcode.
 

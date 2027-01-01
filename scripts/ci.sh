@@ -8,7 +8,10 @@
 #   scripts/ci.sh
 #
 # It works from any folder, on macOS (with Xcode) and on Linux (with Swift).
-# Linux cannot build the app, so it runs only the package tests.
+# Linux cannot build the app, so it runs all the other checks.
+# The lint of the scripts needs shellcheck, and the lint of the GitHub workflow needs
+# actionlint. Without them, the script skips these checks and says so. To install
+# them on a Mac: brew install shellcheck actionlint
 # It does not use the network. The checks run at the same time. The script shows
 # the output of each check that fails, and stops with a non-zero status.
 
@@ -36,6 +39,19 @@ start() {
   pids+=("$!")
 }
 
+# start_tool <name> <tool> <arguments...>: as start, but skips the check if the tool is not installed.
+start_tool() {
+  if command -v "$2" >/dev/null; then
+    start "$@"
+  else
+    echo "==> SKIPPED: $1. Install $2 to run it."
+  fi
+}
+
+# To correct the format: swift format --in-place --recursive Yalda YaldaWidget Shared Packages
+start "Swift format" swift format lint --strict --recursive --parallel Yalda YaldaWidget Shared Packages
+start_tool "Script lint" shellcheck scripts/*.sh
+start_tool "Workflow lint" actionlint
 start "Astronomy Engine tests" swift test --package-path Packages/AstronomyEngine
 start "Sky Report tests" swift test --package-path Packages/SkyReports
 if [[ "$(uname)" == "Darwin" ]]; then

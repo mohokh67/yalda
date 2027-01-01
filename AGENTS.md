@@ -25,6 +25,6 @@ Xcode finds new files in these folders by itself, so do not add them to `project
 
 ### Build and checks
 
-Run `scripts/ci.sh`. It runs all checks at the same time, and GitHub Actions only calls this script. CI runs for each PR, also for a draft, and again after each push. For an outside contributor, the maintainer must approve each run first. It uses Linux, so only a Mac builds the app. For a command that needs Xcode, set `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`, because `xcode-select` can point to the Command Line Tools.
+Run `scripts/ci.sh`. It runs all checks at the same time, and GitHub Actions only calls this script. CI runs for each PR, also for a draft, and again after each push. For an outside contributor, the maintainer must approve each run first. It uses Linux (`ci`) and a Mac (`ci-mac`), because only a Mac builds the app. To correct the format of the Swift code, run `swift format --in-place --recursive Yalda YaldaWidget Shared Packages`. For a command that needs Xcode, set `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`, because `xcode-select` can point to the Command Line Tools.
 
 Read `CODING_STANDARDS.md` before you write code.
