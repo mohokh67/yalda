@@ -18,25 +18,15 @@ The careful choice is to declare Precise Location and Search History for "App Fu
 
 If a later version sends data to a different service, change the answers, the policy, the description and the review notes in [app-store-text.md](app-store-text.md), `Shared/PrivacyInfo.xcprivacy` and `Yalda/AboutScreen.swift` together.
 
-## Before the policy goes online
+## The privacy policy
 
-[privacy-policy.html](privacy-policy.html) is a draft and not legal advice. The project owner must:
+The policy is online at [koolstuff.app/products/yalda/privacy](https://koolstuff.app/products/yalda/privacy/) since 2027-01-01. [privacy-policy.html](privacy-policy.html) is the same page, without the link to the icon of the website. It is not legal advice.
 
-1. Read it and approve it.
-2. Make sure that `support@koolstuff.app` gets email, and change the date if the policy changes before it goes online. The page names "the developer of koolstuff.app", because the project owner does not want a personal name or a personal email address in this repository.
-3. Keep the promise about email, or change that paragraph.
-4. Decide if the text about Apple is enough. [Guideline 5.1.1](https://developer.apple.com/app-store/review/guidelines/#5.1.1) wants the policy to confirm that a company that gets the data protects it equally well. The draft says that Apple handles it under its own policy.
-5. Put it at a public address. The page can also be the Support URL, because it has a contact address.
-6. Put the address into App Store Connect, and into the app as described below.
+Apple needs the address in App Store Connect and a link [in the app too](https://developer.apple.com/app-store/review/guidelines/#5.1.1). The link is on the About screen. An app that is on a phone keeps its link, so do not remove the page or change its address.
 
-## Where to put it
+If you change the policy, change its date, the file here and the page online together. Two parts need care:
 
-Apple needs an address that anyone can open. This repository is private, so a link to the file here does not work. The page goes to `koolstuff.app`, which the project owner owns. Issue #34 tracks this.
+- The policy promises to delete the emails of a person who asks for it.
+- [Guideline 5.1.1](https://developer.apple.com/app-store/review/guidelines/#5.1.1) wants the policy to confirm that a company that gets the data protects it equally well. The policy says that Apple handles it under its own policy. If App Review asks for more, this is the part to change.
 
-## The link in the app
-
-Apple needs a link to the policy [in the app too](https://developer.apple.com/app-store/review/guidelines/#5.1.1). When the address exists, add this line at the end of `Section("Privacy")` in `Yalda/AboutScreen.swift`, after the sentence about Current Location. Do this before the build for the App Store. The text also needs a comment for the translator in `Shared/Localizable.xcstrings`.
-
-```swift
-Link("Privacy policy", destination: URL(string: "[PRIVACY POLICY ADDRESS]")!)
-```
+The page names "the developer of koolstuff.app", because the project owner does not want a personal name or a personal email address in this repository.

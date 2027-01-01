@@ -19,6 +19,7 @@ struct AboutScreen: View {
                     Text("The list of your saved places stays on this iPhone. A backup of your iPhone can include it.")
                     Text("When you search for a place, Apple processes the text that you type and the result that you select.")
                     Text("If Current Location is in your list, Yalda sends your position to Apple to get the name and time zone of that place.")
+                    Link("Privacy policy", destination: URL(string: "https://koolstuff.app/products/yalda/privacy/")!)
                 }
                 Section("License of Astronomy Engine") {
                     ForEach(Self.licenseParagraphs, id: \.self) { Text($0) }
