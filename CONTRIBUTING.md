@@ -63,9 +63,9 @@ The `main` branch accepts changes only through a PR.
 1. Make a branch in your fork.
 2. Push your commits to it.
 3. Open a **draft** PR to `main`. Tell what you changed and why. If there is an issue, add a link to it.
-4. When the work is complete, select **Ready for review**. The checks on GitHub run one time, at this step.
+4. When the work is complete, select **Ready for review**.
 
-The maintainer must approve each run of the checks for a PR from an outside contributor. Thus the checks do not start immediately.
+GitHub runs the checks on your PR. The maintainer must approve each run for a PR from an outside contributor. Thus the checks do not start immediately.
 
 ## License
 
