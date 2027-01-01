@@ -14,7 +14,7 @@ Follow the [Code of Conduct](CODE_OF_CONDUCT.md) in issues, pull requests (PRs) 
 ## What you need
 
 - **For the app:** a Mac with macOS 26 or later, and Xcode 26 or later.
-- **For the packages only:** Linux with Swift 6.2 or later is sufficient. Linux can run the package tests and the format check, but it cannot build the app.
+- **For the packages only:** Linux with Swift 6.2 or later is sufficient for the tests, and the format check needs Swift 6.4.4. Linux cannot build the app.
 
 ## Build and run
 
@@ -57,12 +57,12 @@ It runs the tests of the two packages and checks the format of the Swift code. O
 To correct the format, run this command:
 
 ```sh
-swift format --in-place --recursive Yalda YaldaWidget Shared Packages
+swift format --in-place --recursive .
 ```
 
-The settings are in [.swift-format](.swift-format). GitHub uses the Swift version of Xcode 27.3, and another version can give other results.
+The settings are in [.swift-format](.swift-format). GitHub uses Swift 6.4.4, the version in Xcode 27.3. Another version can give other results.
 
-The script also checks the scripts and the GitHub workflow, if `shellcheck` and `actionlint` are installed. To install them on a Mac, run `brew install shellcheck actionlint`.
+The script also checks the shell scripts and the GitHub workflow, if `shellcheck` and `actionlint` are installed. To install them on a Mac, run `brew install shellcheck actionlint`.
 
 If Xcode is not in `/Applications/Xcode.app`, set `DEVELOPER_DIR` to the `Contents/Developer` folder of your Xcode.
 

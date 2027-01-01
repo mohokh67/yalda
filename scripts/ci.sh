@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 #
 # Runs all checks of this repo. This is the one source of truth: GitHub Actions
-# only calls this script. GitHub uses Linux, so a difference between macOS and
-# Linux shows only there.
+# only installs tools and calls this script. GitHub runs it on Linux and on a Mac,
+# so it also finds a difference between the two.
 #
 # Usage:
 #   scripts/ci.sh
 #
 # It works from any folder, on macOS (with Xcode) and on Linux (with Swift).
-# Linux cannot build the app, so it runs all the other checks.
-# The lint of the scripts needs shellcheck, and the lint of the GitHub workflow needs
-# actionlint. Without them, the script skips these checks and says so. To install
-# them on a Mac: brew install shellcheck actionlint
-# It does not use the network. The checks run at the same time. The script shows
+# Linux cannot build the app, so it skips that check.
+# The lint of the shell scripts needs shellcheck, and the lint of the GitHub workflow
+# needs actionlint. Without them, the script skips these checks and says so. To
+# install them on a Mac: brew install shellcheck actionlint
+# The script does not use the network. The checks run at the same time. The script shows
 # the output of each check that fails, and stops with a non-zero status.
 
 set -euo pipefail
@@ -48,9 +48,10 @@ start_tool() {
   fi
 }
 
-# To correct the format: swift format --in-place --recursive Yalda YaldaWidget Shared Packages
-start "Swift format" swift format lint --strict --recursive --parallel Yalda YaldaWidget Shared Packages
-start_tool "Script lint" shellcheck scripts/*.sh
+# To correct the format: swift format --in-place --recursive .
+# Do not give it a list of folders, because it does not report a folder that is missing.
+start "Swift format" swift format lint --strict --recursive --parallel .
+start_tool "Shell script lint" shellcheck scripts/*.sh
 start_tool "Workflow lint" actionlint
 start "Astronomy Engine tests" swift test --package-path Packages/AstronomyEngine
 start "Sky Report tests" swift test --package-path Packages/SkyReports

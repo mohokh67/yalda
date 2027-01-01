@@ -19,9 +19,10 @@ Only the standards that no linter or formatter enforces.
 - **Outside source code stays unmodified**, unless the project owner approves a change. Keep it in
   its own package, with its license and an `ORIGIN.md` that gives the release, the commit and the
   checksums. Mark each approved change with a comment in the source and describe it in `ORIGIN.md`.
-- **`scripts/ci.sh` is the one source of truth for checks.** The GitHub workflow only calls it.
+- **`scripts/ci.sh` is the one source of truth for checks.** The GitHub workflow only
+  installs tools and calls it.
   Pin each GitHub Action to a commit.
-  It must show each check that a system skips.
+  It must show each check that a system skips, and a check must fail if the files that it checks are missing.
 - **CI must report on each PR.** Do not limit its `pull_request` trigger to some types or paths. A
   required check that does not run blocks the merge, and a run by hand does not count.
 - **The Sky Report has the rules.** A screen or a widget shows only values of a Sky Report. If it
