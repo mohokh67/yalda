@@ -23,7 +23,7 @@ If a later version sends data to a different service, change the answers, the po
 [privacy-policy.html](privacy-policy.html) is a draft and not legal advice. The project owner must:
 
 1. Read it and approve it.
-2. Replace `[DATE]`, `[OWNER NAME]` and `[CONTACT EMAIL]` in the copy that goes online only. The project owner does not want the name and the address in this repository, so the draft keeps the blanks.
+2. Make sure that `support@koolstuff.app` gets email, and change the date if the policy changes before it goes online. The page names "the developer of koolstuff.app", because the project owner does not want a personal name or a personal email address in this repository.
 3. Keep the promise about email, or change that paragraph.
 4. Decide if the text about Apple is enough. [Guideline 5.1.1](https://developer.apple.com/app-store/review/guidelines/#5.1.1) wants the policy to confirm that a company that gets the data protects it equally well. The draft says that Apple handles it under its own policy.
 5. Put it at a public address. The page can also be the Support URL, because it has a contact address.
