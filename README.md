@@ -21,3 +21,10 @@ The name comes from Yalda Night, when Persians celebrate the longest night of th
 To help with Yalda, read [how to contribute](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md).
 
 The code has the [MIT license](LICENSE).
+
+## Support Yalda
+
+If you like Yalda and want to help, you can support it here:
+
+- [Sponsor on GitHub](https://github.com/sponsors/mohokh67)
+- [Buy me a coffee](https://buymeacoffee.com/mohokhaleqi)
