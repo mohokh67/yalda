@@ -7,6 +7,7 @@ struct WeekWidget: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: "Week", intent: PlaceSelection.self, provider: WeekTimeline()) { entry in
             WeekWidgetView(entry: entry)
+                .normalLines()
                 .containerBackground(for: .widget) { WeekWidgetBackground(today: entry.today) }
                 .widgetURL(entry.today.place?.link)
         }
@@ -75,7 +76,7 @@ struct WeekWidgetView: View {
     @Environment(\.dynamicTypeSize) private var textSize
     @Environment(\.showsWidgetContainerBackground) private var hasBackground
 
-    static let skyHeight: CGFloat = 40
+    static let skyHeight: CGFloat = 44
 
     var body: some View {
         let sky = SkyColors(entry.today, scheme: scheme)
@@ -102,7 +103,8 @@ struct WeekWidgetView: View {
                 // Larger text never fits, and it takes time to find that out.
                 .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 .padding(.horizontal, textSize.isTooLargeForPicture ? 12 : 16)
-                .padding(.vertical, 6)
+                .padding(.top, 6)
+                .padding(.bottom, 12)
                 .foregroundStyle(groundInk)
             }
         } else {

@@ -41,6 +41,8 @@ struct PlaceName: View {
 struct NextEventText: View {
     let sun: SkyReport.Sun
     let timeFont: Font
+    /// Negative for a very large time, because its line has free space above the digits.
+    var timeSpacing: CGFloat = 0
 
     var body: some View {
         if let allDay = sun.allDay {
@@ -49,7 +51,7 @@ struct NextEventText: View {
                 // The ideal width is for `TodayList`. Without it, large text would become small to fit in one line.
                 .frame(idealWidth: 120, maxWidth: .infinity, alignment: .leading)
         } else if let next = sun.nextEvent {
-            VStack(alignment: .leading, spacing: 0) {
+            VStack(alignment: .leading, spacing: timeSpacing) {
                 Text(next.title).font(.caption.weight(.semibold))
                 EventTime(next: next).font(timeFont)
             }
@@ -119,11 +121,12 @@ struct NoPlace: View {
     @Environment(\.widgetFamily) private var family
     @Environment(\.dynamicTypeSize) private var textSize
 
-    private static let buttonHeight: CGFloat = 38
+    private static let buttonHeight: CGFloat = 46
 
     var body: some View {
         VStack(spacing: 0) {
             content
+                .padding(.vertical, 8)
                 .foregroundStyle(hasBackground ? .white : .primary)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             Label(family == .systemSmall ? "Add a place" : "Add a place to see Sunrise and Sunset", systemImage: "plus")
@@ -138,27 +141,30 @@ struct NoPlace: View {
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 
+    /// The Moon gets the room that the text does not need.
     @ViewBuilder private var content: some View {
         let picture = MoonPicture(phaseAngle: moon.phaseAngle, isUpsideDown: moon.isUpsideDown)
         switch family {
         case .systemSmall:
             VStack(spacing: 6) {
-                picture.frame(width: 62, height: 62)
+                picture.frame(maxHeight: 62)
                 MoonPhaseName(
                     moon: moon, alignment: .center, font: .footnote.weight(.semibold), detailsFont: .caption2,
                     hasIllumination: !textSize.isTooLargeForPicture
                 )
+                .layoutPriority(1)
             }
+            .padding(.horizontal, 12)
         case .systemMedium:
             HStack(spacing: 16) {
-                picture.frame(width: 88, height: 88)
-                details(alignment: .leading).frame(maxWidth: .infinity, alignment: .leading)
+                picture.frame(maxHeight: 88)
+                FittingText { details(alignment: .leading) }.frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(.horizontal, 14)
         default:
             VStack(spacing: 16) {
-                picture.frame(width: 160, height: 160)
-                details(alignment: .center)
+                picture.frame(maxHeight: 160)
+                details(alignment: .center).layoutPriority(1)
             }
         }
     }
@@ -206,6 +212,10 @@ extension View {
     func horizonLine(_ ink: Color) -> some View {
         overlay(alignment: .bottom) { ink.opacity(0.5).frame(height: 1).offset(y: 1) }
     }
+
+    /// Lines that do not depend on the languages of the phone. Without this, iOS makes each line of a widget 4 to 7 points
+    /// higher when one of these languages has a tall script, such as Arabic, Hindi or Thai, also when the app is in English.
+    func normalLines() -> some View { lineHeight(.normal) }
 
     /// VoiceOver reads the Moon last, as in the app.
     func readAfterSun() -> some View { accessibilitySortPriority(-1) }

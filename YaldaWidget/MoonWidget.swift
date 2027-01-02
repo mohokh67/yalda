@@ -8,6 +8,7 @@ struct MoonWidget: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: "Moon", intent: PlaceSelection.self, provider: SkyReportTimeline()) { entry in
             MoonWidgetView(entry: entry)
+                .normalLines()
                 .containerBackground(for: .widget) { MoonWidgetBackground() }
                 .widgetURL(entry.place?.link)
         }
@@ -26,7 +27,7 @@ struct MoonWidgetView: View {
     @Environment(\.dynamicTypeSize) private var textSize
     @Environment(\.showsWidgetContainerBackground) private var hasBackground
 
-    static let groundHeight: CGFloat = 44
+    static let groundHeight: CGFloat = 52
 
     var body: some View {
         let groundInk = SkyColors.withNoSun(scheme: scheme).inks(hasBackground: hasBackground).ground
@@ -46,7 +47,7 @@ struct MoonWidgetView: View {
                         MoonPhaseName(moon: moon, alignment: .center, font: .footnote.weight(.semibold), detailsFont: .caption2)
                     }
                     .padding(.horizontal, 13)
-                    .padding(.top, 11)
+                    .padding(.top, 10)
                     .padding(.bottom, 5)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .horizonLine(groundInk)
@@ -55,7 +56,7 @@ struct MoonWidgetView: View {
                         timeFont: .caption2.weight(.semibold)
                     )
                     .minimumScaleFactor(0.8)
-                    .padding(.horizontal, 8)
+                    .padding(.horizontal, 12)
                     .frame(height: Self.groundHeight)
                     .foregroundStyle(groundInk)
                 }
