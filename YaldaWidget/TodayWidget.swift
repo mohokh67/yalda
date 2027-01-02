@@ -8,6 +8,7 @@ struct TodayWidget: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: "Today", intent: PlaceSelection.self, provider: SkyReportTimeline()) { entry in
             TodayWidgetView(entry: entry)
+                .normalLines()
                 .containerBackground(for: .widget) { TodayWidgetBackground(entry: entry) }
                 .widgetURL(entry.place?.link)
         }
@@ -70,7 +71,7 @@ struct TodayWidgetBackground: View {
         } else {
             VStack(spacing: 0) {
                 let isWide = family == .systemMedium
-                // On a small iPhone, the time ends at 89% of the sky in the wide size, and at 70% in the small one.
+                // On a small iPhone, the time ends at 89% of the sky in the wide size, and at 73% in the small one.
                 sky.gradient(middleLocation: isWide ? 0.9 : 0.85)
                 sky.ground.color.frame(height: TodayPicture.groundHeight(isWide: isWide))
             }
@@ -88,7 +89,7 @@ private struct TodayPicture: View {
     let groundInk: Color
     let isWide: Bool
 
-    static func groundHeight(isWide: Bool) -> CGFloat { isWide ? 70 : 50 }
+    static func groundHeight(isWide: Bool) -> CGFloat { isWide ? 70 : 52 }
     private var groundHeight: CGFloat { Self.groundHeight(isWide: isWide) }
     private var isPolarNight: Bool { if case .polarNight = sun.allDay { true } else { false } }
 
@@ -108,7 +109,7 @@ private struct TodayPicture: View {
             // The text of all columns has the same size.
             ViewThatFits(in: .horizontal) {
                 // Small steps, so that 12-hour time is not smaller than necessary.
-                ForEach([1, 0.95, 0.9, 0.85, 0.8], id: \.self) {
+                ForEach([1, 0.975, 0.95, 0.925, 0.9, 0.875, 0.85, 0.825, 0.8], id: \.self) {
                     if isWide { wideGround(textScale: $0) } else { ground.font(.caption2.scaled(by: $0)) }
                 }
                 if isWide { wideGroundInRows }
@@ -123,7 +124,7 @@ private struct TodayPicture: View {
         HStack(alignment: .top, spacing: 8) {
             VStack(alignment: .leading, spacing: 0) {
                 PlaceName(place: place, report: report).font(.caption)
-                NextEventText(sun: sun, timeFont: .largeTitle.weight(.light), timeSpacing: -5)
+                NextEventText(sun: sun, timeFont: .largeTitle.weight(.light), timeSpacing: -7)
             }
             if isWide {
                 Spacer(minLength: 0)

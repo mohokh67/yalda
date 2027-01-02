@@ -7,6 +7,7 @@ struct WeekWidget: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: "Week", intent: PlaceSelection.self, provider: WeekTimeline()) { entry in
             WeekWidgetView(entry: entry)
+                .normalLines()
                 .containerBackground(for: .widget) { WeekWidgetBackground(today: entry.today) }
                 .widgetURL(entry.today.place?.link)
         }

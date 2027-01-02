@@ -213,6 +213,10 @@ extension View {
         overlay(alignment: .bottom) { ink.opacity(0.5).frame(height: 1).offset(y: 1) }
     }
 
+    /// Lines that do not depend on the languages of the phone. Without this, iOS makes each line of a widget 4 to 7 points
+    /// higher when one of these languages has a tall script, such as Arabic, Hindi or Thai, also when the app is in English.
+    func normalLines() -> some View { lineHeight(.normal) }
+
     /// VoiceOver reads the Moon last, as in the app.
     func readAfterSun() -> some View { accessibilitySortPriority(-1) }
 }
