@@ -1,7 +1,7 @@
 import SkyReports
 import SwiftUI
 
-/// The next Full Moon, Solstice and eclipses. With no Place, the Full Moon is already below the large Moon.
+/// The next Full Moon, Solstice, Yalda Night and eclipses. With no Place, the Full Moon is already below the large Moon.
 struct ComingUp: View {
     let report: SkyReport
     let sky: SkyColors
@@ -33,6 +33,13 @@ struct ComingUp: View {
             } details: {
                 DayAndTime(time: next.solstice.time)
                 Text(next.solstice.effect.text).font(.footnote)
+            }
+            ComingEvent(name: "Yalda Night") {
+                PomegranatePicture()
+            } details: {
+                // Noon is on this date in each time zone.
+                Text(next.yaldaNight.noon(in: report.timeZone), format: .dateTime.day().month(.wide).year())
+                Text("Persians celebrate the longest night of the year").font(.footnote)
             }
             ComingEvent(name: "Solar Eclipse") {
                 SolarEclipsePicture(kind: next.solarEclipse.kind)

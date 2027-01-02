@@ -21,6 +21,7 @@ The app calculates all Sun and Moon data on the phone. See [ADR 0001](adr/0001-c
 - Moonrise, Moonset, Moon Phase and Illumination
 - The next Full Moon, with date and time
 - The next Solstice
+- The next Yalda Night, with its date
 - The next Solar Eclipse and the next Lunar Eclipse
 
 ## Places
@@ -28,11 +29,11 @@ The app calculates all Sun and Moon data on the phone. See [ADR 0001](adr/0001-c
 - The user finds a Place by city, postcode or address with Apple MapKit. Only this search and the name of Current Location need internet.
 - The user can save more than one Place.
 - GPS permission is optional. If the user gives it, Current Location is also available.
-- With no Place, the app shows only the Moon Phase, Illumination, Full Moon, Solstice and worldwide eclipses, and an "Add a place" button.
+- With no Place, the app shows only the Moon Phase, Illumination, Full Moon, Solstice, Yalda Night and worldwide eclipses, and an "Add a place" button.
 
 ## Screens
 
-- **Main**: one Place at a time. Swipe to change the Place. A date picker shows any other date. From top to bottom: the Sun today, Golden Hour and Blue Hour, Twilight, Moon, the next 7 days (or 30, with a button), then the next Full Moon, Solstice and eclipses.
+- **Main**: one Place at a time. Swipe to change the Place. A date picker shows any other date. From top to bottom: the Sun today, Golden Hour and Blue Hour, Twilight, Moon, the next 7 days (or 30, with a button), then the next Full Moon, Solstice, Yalda Night and eclipses.
 - **Places**: search, add, change the order, delete.
 - **About**: credits and privacy. A button at the end of the main screen opens it.
 

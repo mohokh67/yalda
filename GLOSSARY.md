@@ -63,6 +63,10 @@ The moment when the Sun is at its farthest point north or south. It gives the lo
 
 ### Days and events
 
+**Yalda Night**:
+The evening before 1 Dey, the first day of the tenth month of the Persian calendar. Persians celebrate the longest night of the year on it. From 1960 to 2100, it is on 20 or 21 December, and it is the same date at each Place. It is not the longest night at the Place, which can be one day later, or in June in the Southern Hemisphere.
+_Avoid_: winter solstice, Yalda (this is the app)
+
 **Today**:
 The current calendar day at the Place, from midnight to midnight in the time zone of the Place. It is not the calendar day of the phone.
 

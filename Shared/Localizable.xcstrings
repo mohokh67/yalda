@@ -87,10 +87,10 @@
       "comment" : "The first stage of Twilight. In the list, the title above it is \"Twilight\". In the picture of the Sun, it is a label with no title"
     },
     "Coming up" : {
-      "comment" : "The title of the list with the next Full Moon, Solstice and eclipses"
+      "comment" : "The title of the list with the next Full Moon, Solstice, Yalda Night and eclipses"
     },
     "Coming up worldwide" : {
-      "comment" : "The title of the list with the next Solstice and eclipses, when there is no place. The eclipses are the next ones on Earth"
+      "comment" : "The title of the list with the next Solstice, Yalda Night and eclipses, when there is no place. The eclipses are the next ones on Earth"
     },
     "Current Location" : {
       "comment" : "The place where the phone is now. It is the title when its name is not known, the line below its name in the list and in the settings of a widget, and VoiceOver reads it after the name"
@@ -275,6 +275,9 @@
     "Partial" : {
       "comment" : "The type of an eclipse: only a part of the Sun or the Moon is covered"
     },
+    "Persians celebrate the longest night of the year" : {
+      "comment" : "Below the date of Yalda Night"
+    },
     "Pick a date" : {
       "comment" : "The title of the screen with the calendar. VoiceOver also reads it for the button that opens this screen"
     },
@@ -433,6 +436,9 @@
     },
     "Yalda needs the internet to find a place. Check your connection, then try again." : {
       "comment" : "Below \"Search isn't available\""
+    },
+    "Yalda Night" : {
+      "comment" : "The name of the event, above its date. It is the Persian celebration of the longest night of the year, and the app has its name from it. Use the name that Persians use in your language"
     },
     "Yalda uses Astronomy Engine by Don Cross to calculate all Sun and Moon data on your iPhone." : {
       "comment" : "On the screen \"About Yalda\". Astronomy Engine is the name of a library, and Don Cross is the person who wrote it"
