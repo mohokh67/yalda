@@ -149,6 +149,9 @@ Only the standards that no linter or formatter enforces.
   fits, but its text is cut off. A stack can also give a column less room than `ViewThatFits` measured, so the columns of
   `WeekRow` have `fixedSize`. `ViewThatFits` ignores `minimumScaleFactor`, so one long text can make all the text small.
   Give that text more lines and an `idealWidth`. Check a widget at 148 points, the size on the smallest iPhone, with 12-hour time.
+- **Keep all text of a Home Screen widget at least 12 points from each edge.** These widgets have no margins from iOS, so each
+  layout sets its own: with a Place, with no Place, and the list for large text. Measure the gap in a picture, with the longest
+  texts, such as "Waning Crescent" and "10:04 AM". Take the room from the sky or the Moon, and not from the size of the text.
 - **Select one or two columns with the horizontal size class**, never with the size or the name of a device. Accessibility
   text sizes always have one column, because this text needs the full width. Keep one `ScrollView` and one tree of views for
   both, with `AnyLayout`. An `if` with two layouts makes new views when the user opens or closes iPhone Duo, and the scroll

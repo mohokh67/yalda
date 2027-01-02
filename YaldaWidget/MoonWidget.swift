@@ -26,7 +26,7 @@ struct MoonWidgetView: View {
     @Environment(\.dynamicTypeSize) private var textSize
     @Environment(\.showsWidgetContainerBackground) private var hasBackground
 
-    static let groundHeight: CGFloat = 44
+    static let groundHeight: CGFloat = 50
 
     var body: some View {
         let groundInk = SkyColors.withNoSun(scheme: scheme).inks(hasBackground: hasBackground).ground
@@ -55,7 +55,7 @@ struct MoonWidgetView: View {
                         timeFont: .caption2.weight(.semibold)
                     )
                     .minimumScaleFactor(0.8)
-                    .padding(.horizontal, 8)
+                    .padding(.horizontal, 12)
                     .frame(height: Self.groundHeight)
                     .foregroundStyle(groundInk)
                 }
