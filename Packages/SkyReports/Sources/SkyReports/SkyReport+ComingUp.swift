@@ -2,9 +2,11 @@ internal import AstronomyEngine
 import Foundation
 
 extension SkyReport {
-    /// The next Solstice and eclipses. The next Full Moon is in `Moon`, because it is quick to find.
+    /// The next Solstice, Yalda Night and eclipses. The next Full Moon is in `Moon`, because it is quick to find.
     public struct ComingUp: Equatable, Sendable {
         public let solstice: Solstice
+        /// The date of the evening. It can be the day of the report, and it is the same at each Place.
+        public let yaldaNight: CalendarDate
         public let solarEclipse: Eclipse
         public let lunarEclipse: Eclipse
     }
@@ -52,6 +54,7 @@ extension SkyReport {
         let calendar = Calendar(gregorianIn: timeZone)
         return ComingUp(
             solstice: Solstice(after: start, place: place, calendar: calendar),
+            yaldaNight: date.nextYaldaNight,
             solarEclipse: .first(
                 of: EclipseCourse.solar(from: start, at: place), after: start, body: place.map(SunCalculator.init),
                 calendar: calendar
@@ -60,6 +63,20 @@ extension SkyReport {
                 of: EclipseCourse.lunar(from: start), after: start, body: place.map(MoonCalculator.init), calendar: calendar
             )
         )
+    }
+}
+
+private extension CalendarDate {
+    /// The first Yalda Night on this date or after it. It is the day before 1 Dey, the first day of the tenth month of
+    /// the Persian calendar, and not the longest night at the Place, which can be a different one.
+    var nextYaldaNight: CalendarDate {
+        var calendar = Calendar(identifier: .persian)
+        // One time zone for all Places, because this is a date and not a moment.
+        calendar.timeZone = .gmt
+        let firstOfDey = calendar.nextDate(
+            after: noon(in: .gmt), matching: DateComponents(month: 10, day: 1, hour: 12), matchingPolicy: .nextTime
+        )!
+        return CalendarDate(of: firstOfDey - 24 * 3600, in: .gmt)
     }
 }
 

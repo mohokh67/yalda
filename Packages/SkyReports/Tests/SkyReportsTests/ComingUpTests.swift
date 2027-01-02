@@ -52,6 +52,75 @@ import Testing
     }
 }
 
+/// The date comes from the Persian calendar, so the Place and the time zone do not change it.
+@Suite struct YaldaNightTests {
+    /// The dates in issue #55. The rule of the calendar gives the same ones: a year starts on the day of the March
+    /// equinox, or one day later when the equinox is after noon in Iran.
+    private static let dates = [
+        "2026-12-21", "2027-12-21", "2028-12-20", "2029-12-20", "2030-12-21", "2031-12-21", "2032-12-20",
+    ]
+    /// Sydney is in the Southern Hemisphere, where December has the shortest nights. In Tromsø, it is a Polar Night.
+    private static let places = [nil, "London", "Sydney", "Tromsø"]
+
+    @Test(arguments: dates, places)
+    func isTheEveningBeforeTheTenthMonth(date: String, place: String?) throws {
+        let place = try place.map(TestCases.place)
+        let noon = try instant("\(date)T12:00:00Z")
+        for daysBefore in [300.0, 30, 1, 0] {
+            #expect(report(for: place, at: noon - daysBefore * 24 * 3600).comingUp().yaldaNight == (try calendarDate(date)))
+        }
+    }
+
+    /// The clocks in Auckland are 23 hours ahead of the ones in Honolulu.
+    @Test(arguments: dates, ["Pacific/Auckland", "Pacific/Honolulu"])
+    func isTheSameDateInAllTimeZones(date: String, timeZone: String) throws {
+        let clocks = try #require(TimeZone(identifier: timeZone))
+        let date = try calendarDate(date)
+        for place in [nil, try TestCases.place(named: "London").with(timeZone: clocks)] {
+            let now = date.noon(in: clocks) - 24 * 3600
+            let report = SkyReport(place: place, day: now, now: now, phoneTimeZone: clocks)
+            #expect(report.comingUp().yaldaNight == date)
+        }
+    }
+
+    @Test(arguments: places)
+    func staysUntilMidnight(place: String?) throws {
+        let place = try place.map(TestCases.place)
+        for (date, nextDate) in zip(Self.dates, Self.dates.dropFirst()) {
+            let day = report(for: place, at: try instant("\(date)T12:00:00Z")).day
+            #expect(report(for: place, at: day.start).comingUp().yaldaNight == (try calendarDate(date)))
+            #expect(report(for: place, at: day.end - 1).comingUp().yaldaNight == (try calendarDate(date)))
+            #expect(report(for: place, at: day.end).comingUp().yaldaNight == (try calendarDate(nextDate)))
+        }
+    }
+
+    /// The present moment has no meaning for that day.
+    @Test(arguments: ["2025-12-30T12:00:00Z", "2035-12-30T12:00:00Z"], places)
+    func ofAnotherDayIsTheFirstOneOnThatDayOrAfterIt(now: String, place: String?) throws {
+        let place = try place.map(TestCases.place)
+        func next(on day: String) throws -> CalendarDate {
+            SkyReport(
+                place: place, date: try calendarDate(day), now: try instant(now), phoneTimeZone: phoneTimeZone
+            ).comingUp().yaldaNight
+        }
+        #expect(try next(on: "2028-12-19") == calendarDate("2028-12-20"))
+        #expect(try next(on: "2028-12-20") == calendarDate("2028-12-20"))
+        #expect(try next(on: "2028-12-21") == calendarDate("2029-12-20"))
+    }
+
+    /// The screen has dates from 1900 to 2100. The night is always in the week of the December Solstice.
+    @Test func isThereForEachYearOfTheCalendar() throws {
+        for year in 1900...2100 {
+            let next = report(for: nil, at: try instant("\(year)-01-01T12:00:00Z")).comingUp().yaldaNight
+            #expect(try calendarDate("\(year)-12-19") < next && next < calendarDate("\(year)-12-23"), "\(year)")
+        }
+    }
+
+    private func calendarDate(_ text: String) throws -> CalendarDate {
+        CalendarDate(of: try instant("\(text)T12:00:00Z"), in: .gmt)
+    }
+}
+
 /// All eclipses from 2001 to 2100, compared with the NASA catalogs.
 @Suite struct WorldwideEclipseTests {
     /// NASA also gives penumbral eclipses. They must not show, so the next one of the other types does.
